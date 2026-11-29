@@ -2220,19 +2220,29 @@ function level44PaginateMessage(text){
  const words=document.getElementById('words'),frame=document.querySelector('.home .message-marquee');
  if(!words||!frame)return;
  const font=parseFloat(getComputedStyle(document.getElementById('messagePrompt')).fontSize)||24;
- const style=getComputedStyle(words),canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');
+ const style=getComputedStyle(words),ctx=document.createElement('canvas').getContext('2d');
  ctx.font=style.fontWeight+' '+font+'px '+style.fontFamily;
- const limit=Math.max(110,frame.clientWidth-65),lines=[];let line='';
- for(const token of text.split(/\s+/u)){
-  const next=line?line+' '+token:token;
-  if(ctx.measureText(next).width>limit&&line){lines.push(line);line=token}else line=next;
+ const limit=Math.max(100,frame.clientWidth-95),lines=[];
+ for(const paragraph of String(text).split(/\n/u)){
+  let line='';
+  for(const token of paragraph.split(/\s+/u).filter(Boolean)){
+   const next=line?line+' '+token:token;
+   if(ctx.measureText(next).width>limit&&line){lines.push(line);line=''}
+   if(ctx.measureText(token).width>limit){
+    let part='';for(const glyph of Array.from(token)){if(part&&ctx.measureText(part+glyph).width>limit){lines.push(part);part=''}part+=glyph}
+    line=part;
+   }else line=line?line+' '+token:token;
+  }
+  if(line)lines.push(line);
  }
- if(line)lines.push(line);
  const pages=[];for(let i=0;i<lines.length;i+=2)pages.push(lines.slice(i,i+2).join('\n'));
  if(!pages.length)pages.push(text);
+ const totalDuration=Math.max(9000,Math.min(45000,5000+text.length*135));
+ const pageDuration=Math.max(2600,Math.ceil(totalDuration/pages.length));
+ if(activeMessage){messageEnd=performance.now()+Math.max(totalDuration,pageDuration*pages.length)+400;clearTimeout(messageRotationTimer);messageRotationTimer=setTimeout(finishMessage,Math.max(totalDuration,pageDuration*pages.length)+400)}
  const render=(i)=>{if(version!==level44PageVersion)return;words.textContent=pages[i];words.style.setProperty('white-space','pre-line','important');words.style.setProperty('overflow','hidden','important');words.classList.remove('level44-long-message')};
  render(0);
- if(pages.length>1){let page=0;const duration=Math.max(7000,Math.min(30000,5000+text.length*135));level44PageTimer=setInterval(()=>{if(version!==level44PageVersion||!document.getElementById('home').classList.contains('showing-message')){clearInterval(level44PageTimer);return}page=(page+1)%pages.length;render(page)},Math.max(2400,duration/pages.length))}
+ if(pages.length>1){let page=0;level44PageTimer=setInterval(()=>{if(version!==level44PageVersion||!document.getElementById('home').classList.contains('showing-message')){clearInterval(level44PageTimer);return}page++;if(page>=pages.length){clearInterval(level44PageTimer);return}render(page)},pageDuration)}
 }
 window.addEventListener('resize',()=>requestAnimationFrame(level44FitGuestMessage));
 function showMessage(){const m=messages[msgIndex++%messages.length];enqueueMessage(m[0],m[1])}
