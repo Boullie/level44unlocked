@@ -2071,6 +2071,12 @@ body>h1,body>.intro,body>.foot{display:none!important}
 
 /* Saturated, vivid arcade LEDs: no pastel or dark bulbs. */
 .music .music-bulbs{height:8px!important;opacity:1!important;background:repeating-linear-gradient(90deg,#ffe600 0 8px,transparent 8px 22px,#ff32b6 22px 30px,transparent 30px 44px,#00f5ff 44px 52px,transparent 52px 66px,#a77aff 66px 74px,transparent 74px 88px)!important;filter:drop-shadow(0 0 7px #ff00b3)!important;animation:none!important}
+
+/* Remove the old translucent footer strip entirely, including its legacy pseudo-layer. */
+.home .scanplay:before,.home .scanplay::before,.home .scanplay:after,.home .scanplay::after{content:none!important;display:none!important}
+.home .scanplay,.home .scanplay>div{background:none!important;background-color:transparent!important;background-image:none!important;box-shadow:none!important;backdrop-filter:none!important}
+/* Requested track indicator next to NOW PLAYING in both playlist sizes. */
+.music .playing-badge .level44-now-request{display:inline-block;margin-left:9px;font-size:1.15em;vertical-align:middle;line-height:1;filter:drop-shadow(0 0 4px #ff5fb8)}
 </style><link href="https://fonts.googleapis.com/css2?family=Jersey+10&family=Press+Start+2P&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet"></head><body><h1>★ LEVEL 44 UNLOCKED ★</h1><p class="intro">PARTY TV · ORIGINELE ARCADE LOOK · 20 UNIEKE ACHTERGRONDEN · 50 POWER-UPS</p><main class="layout"><section><div class="tv" id="tv"><canvas id="ambient" width="1280" height="720"></canvas><div class="scan"></div><div class="home" id="home"><div class="arcade-corners"><span>★ LEVEL 44 • PARTY ARCADE ★</span><span>● PARTY ONLINE</span></div><div class="hero-stack"><div class="achievement">★ ACHIEVEMENT UNLOCKED ★</div><div class="hero"><div class="topline"><span class="hero-first">LEVEL <span class="age">44</span></span><span class="hero-second">UNLOCKED!</span></div></div><div class="insertcake" id="cakePrompt">INSERT CAKE TO CONTINUE</div></div><div class="message-marquee"><div class="caption"><div class="ticker-track" aria-label="PARTY MESSAGE FEED"><span class="ticker-copy">PARTY MESSAGE FEED ★ PARTY MESSAGE FEED ★ PARTY MESSAGE FEED ★ PARTY MESSAGE FEED ★ </span><span class="ticker-copy" aria-hidden="true">PARTY MESSAGE FEED ★ PARTY MESSAGE FEED ★ PARTY MESSAGE FEED ★ PARTY MESSAGE FEED ★ </span></div></div><div class="insert" id="messagePrompt">✦ INSERT MESSAGE ✦</div><div class="msg" id="message"><div class="name-line"><span class="message-symbol" id="symbolBefore" aria-hidden="true">✦</span><div class="who" id="who"></div><span class="message-symbol" id="symbolAfter" aria-hidden="true">✦</span></div><div class="message-line"><div class="words" id="words"></div></div></div></div><div class="below-feed-prompt" id="belowFeedPrompt">INSERT CAKE TO CONTINUE</div><div class="scanplay"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJQAAACUAQAAAABdRz15AAABS0lEQVR4nM2WQW4kQQgEg5HvyQ/6/8/qHyQvyD3U2LK88sHLSOuqUyMRokigqfD1zOMvE/w/W1X1VPX00FXVS54SmvjiAiW7+N6ghIbK0O7SmgcMTQ/uH/l+bzOG0H4FL0YePFET73iVAn18Duje8EiSQCwrSRLveEokITtGZstLFBsb+0S644EJxiGJlrw3COlMirTrJ77fvFfCJnaQYm3jg5SN2qZpLeNDJ4MKQlnmr9JwiwZgUmJVzw/gvqqZG8PgF+jh6DRdZO30ILLlAMRiz0sIKLJIWPMISuzg2CzrjzxDlBNsadtvmgIqM4hObfWV5CCESMIL3qszSxVgPU+T5FkwVrTU9/w/DNOhBHi1v5x573NRWObvAdUAc92tKZb7xrtNui/f+F98P5+zb4ge3QI06/pL5EhRElj2x9F3/AzSoJW+9cv33T+Au/yGE9/wPgAAAABJRU5ErkJggg==" alt="QR-code voor gastbediening"><div><strong>SCAN &amp; PLAY</strong><span>🎵 Vraag je plaatje aan of voeg het toe aan de playlist!<small>💬 Stuur een bericht · ⚡ Drop een power-up</small></span></div></div></div><div class="music" id="music">
 <div class="music-bulbs" aria-hidden="true"></div>
 <div class="music-header"><div class="music-kicker">★ LEVEL 44 ★ PLAYER ONE RADIO ★</div><div class="eyebrow">♫ PARTY PLAYLIST ♫</div><div class="music-subtitle">NOW LOADING THE NEXT BANGER...</div></div>
@@ -2379,13 +2385,14 @@ function powerUp(k,spontaneous=false){
  mode='power';powerEnd=performance.now()+60000;
  $('powerlabel').textContent=META[k].label+' · '+(META[k].start+idx)+'/50';
  const frame=$('powerframe');
+ frame.style.visibility='hidden';
  frame.onload=()=>{
   if(serial!==level44PowerSerial)return;
   try{
    const doc=frame.contentDocument;
    const root=doc?.getElementById('buttons')||doc?.getElementById('scenes');
    const buttons=root?[...root.querySelectorAll('button')]:[];
-   if(buttons[idx]){frame.contentWindow.postMessage({type:'level44-start-scene',serial},'*');buttons[idx].click()}else{console.warn('Power-up scene button missing',k,idx);finishPowerUp()};
+   if(buttons[idx]){frame.contentWindow.postMessage({type:'level44-start-scene',serial},'*');buttons[idx].click();requestAnimationFrame(()=>requestAnimationFrame(()=>{if(serial===level44PowerSerial&&mode==='power')frame.style.visibility='visible'}))}else{console.warn('Power-up scene button missing',k,idx);finishPowerUp()};
   }catch(e){console.warn('Power-up scene:',e)}
  };
  frame.srcdoc=powerStageHTML(LABS[k]);
@@ -2395,7 +2402,7 @@ function powerUp(k,spontaneous=false){
 function finishPowerUp(){
  if(mode!=='power')return;
  powerEnd=0;mode='music';level44PowerSerial++;
- const frame=$('powerframe');frame.onload=null;frame.srcdoc='';
+ const frame=$('powerframe');frame.style.visibility='hidden';frame.onload=null;frame.srcdoc='';
  document.querySelectorAll('.sidebuttons button').forEach(b=>b.classList.remove('active'));
  updateLayers();
  if(level44ActionQueue.length)powerUp(level44ActionQueue.shift(),true);
@@ -2660,7 +2667,7 @@ function liveCancelInterruptedWishes(){
  updateQueueStatus();
 }
 function liveUpdateTrack(d){
- if(!d||!d.playing){if(livePlayKey){livePlayKey='';liveCancelInterruptedWishes()}$('track').textContent='WACHT OP SPOTIFY';$('artist').textContent='';return}
+ if(!d||!d.playing){const heart=document.querySelector('#music .level44-now-request');if(heart)heart.style.display='none';if(livePlayKey){livePlayKey='';liveCancelInterruptedWishes()}$('track').textContent='WACHT OP SPOTIFY';$('artist').textContent='';return}
  const id=String(d.trackId||d.uri||d.title+'|'+d.artist);
  const playKey=d.kind==='track'?id+':'+String(d.startedAt||''):id;
  if(livePlayKey&&playKey!==livePlayKey){livePlayKey=playKey;liveCancelInterruptedWishes()}
@@ -2673,6 +2680,9 @@ function liveUpdateTrack(d){
   liveHistoryRender(true);if(mode!=='message')requestAnimationFrame(fitRecordToSong);
  }
  // Playback progress bar is intentionally hidden in every player layout.
+ const nowRequested=!!(d.wish&&d.kind==='track')||!!window.level44LastTrack?.requested;
+ const badge=document.querySelector('#music .playing-badge');
+ if(badge){let heart=badge.querySelector('.level44-now-request');if(!heart){heart=document.createElement('span');heart.className='level44-now-request';heart.textContent='💖';heart.title='Aangevraagd nummer';badge.appendChild(heart)}heart.style.display=nowRequested?'inline-block':'none'}
  if(d.wish&&d.kind==='track'){
   if(window.level44LastTrack){window.level44LastTrack.requested=true;window.level44LastTrack.requestedBy=String(d.wish.name||'GAST').slice(0,80);window.level44RequestedTrackIds=window.level44RequestedTrackIds||new Set();window.level44RequestedTrackIds.add(id)}
   const key=String(d.wish.ack||playKey+':'+String(d.wish.name||''));
