@@ -1984,6 +1984,15 @@ body>h1,body>.intro,body>.foot{display:none!important}
 /* Page-by-page messages: no costly marquee translations. */
 .home.showing-message .message-marquee #words,.home.showing-message .message-marquee #words.level44-long-message{animation:none!important;transform:none!important;white-space:pre-line!important;max-height:2.25em!important;line-height:1.1!important;overflow:hidden!important}
 .home.showing-message .message-marquee .msg .message-line{overflow:hidden!important}
+
+/* Crisp guest names: remove neon bloom behind letters. */
+.home.showing-message .message-marquee .msg #who,.home.showing-message .message-marquee .msg .who,.home.showing-message .message-marquee .msg .l44-guest-highlight{filter:none!important;text-shadow:1px 1px 0 #260d38!important;box-shadow:none!important}
+/* Request marker in the previous tracks list. */
+.music .playlist .history-requested{border-left:3px solid #ffe46b!important;background:rgba(255,228,107,.075)!important}
+.music .playlist .history-request-tag{display:inline!important;color:#ffe46b!important;font-size:.7em!important;font-weight:900!important;letter-spacing:0!important;text-shadow:none!important;white-space:nowrap!important}
+/* All record faces, including alternate wish/preview colour states, stay black. */
+.music .record-vinyl,.music .record-rim .record-vinyl,.music .record-deck .record-vinyl{background:repeating-radial-gradient(circle,#0b0a15 0 4px,#252038 5px 6px,#090814 7px 10px)!important;background-color:#090814!important;filter:none!important}
+.music .vinyl-svg .vinyl-spinning>circle:first-child{fill:#0b0a14!important}
 </style><link href="https://fonts.googleapis.com/css2?family=Jersey+10&family=Press+Start+2P&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet"></head><body><h1>★ LEVEL 44 UNLOCKED ★</h1><p class="intro">PARTY TV · ORIGINELE ARCADE LOOK · 20 UNIEKE ACHTERGRONDEN · 50 POWER-UPS</p><main class="layout"><section><div class="tv" id="tv"><canvas id="ambient" width="1280" height="720"></canvas><div class="scan"></div><div class="home" id="home"><div class="arcade-corners"><span>★ LEVEL 44 • PARTY ARCADE ★</span><span>● PARTY ONLINE</span></div><div class="hero-stack"><div class="achievement">★ ACHIEVEMENT UNLOCKED ★</div><div class="hero"><div class="topline"><span class="hero-first">LEVEL <span class="age">44</span></span><span class="hero-second">UNLOCKED!</span></div></div><div class="insertcake" id="cakePrompt">INSERT CAKE TO CONTINUE</div></div><div class="message-marquee"><div class="caption"><div class="ticker-track" aria-label="PARTY MESSAGE FEED"><span class="ticker-copy">PARTY MESSAGE FEED ★ PARTY MESSAGE FEED ★ PARTY MESSAGE FEED ★ PARTY MESSAGE FEED ★ </span><span class="ticker-copy" aria-hidden="true">PARTY MESSAGE FEED ★ PARTY MESSAGE FEED ★ PARTY MESSAGE FEED ★ PARTY MESSAGE FEED ★ </span></div></div><div class="insert" id="messagePrompt">✦ INSERT MESSAGE ✦</div><div class="msg" id="message"><div class="name-line"><span class="message-symbol" id="symbolBefore" aria-hidden="true">✦</span><div class="who" id="who"></div><span class="message-symbol" id="symbolAfter" aria-hidden="true">✦</span></div><div class="message-line"><div class="words" id="words"></div></div></div></div><div class="below-feed-prompt" id="belowFeedPrompt">INSERT CAKE TO CONTINUE</div><div class="scanplay"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJQAAACUAQAAAABdRz15AAABS0lEQVR4nM2WQW4kQQgEg5HvyQ/6/8/qHyQvyD3U2LK88sHLSOuqUyMRokigqfD1zOMvE/w/W1X1VPX00FXVS54SmvjiAiW7+N6ghIbK0O7SmgcMTQ/uH/l+bzOG0H4FL0YePFET73iVAn18Duje8EiSQCwrSRLveEokITtGZstLFBsb+0S644EJxiGJlrw3COlMirTrJ77fvFfCJnaQYm3jg5SN2qZpLeNDJ4MKQlnmr9JwiwZgUmJVzw/gvqqZG8PgF+jh6DRdZO30ILLlAMRiz0sIKLJIWPMISuzg2CzrjzxDlBNsadtvmgIqM4hObfWV5CCESMIL3qszSxVgPU+T5FkwVrTU9/w/DNOhBHi1v5x573NRWObvAdUAc92tKZb7xrtNui/f+F98P5+zb4ge3QI06/pL5EhRElj2x9F3/AzSoJW+9cv33T+Au/yGE9/wPgAAAABJRU5ErkJggg==" alt="QR-code voor gastbediening"><div><strong>SCAN &amp; PLAY</strong><span>🎵 Vraag je plaatje aan of voeg het toe aan de playlist!<small>💬 Stuur een bericht · ⚡ Drop een power-up</small></span></div></div></div><div class="music" id="music">
 <div class="music-bulbs" aria-hidden="true"></div>
 <div class="music-header"><div class="music-kicker">★ LEVEL 44 ★ PLAYER ONE RADIO ★</div><div class="eyebrow">♫ PARTY PLAYLIST ♫</div><div class="music-subtitle">NOW LOADING THE NEXT BANGER...</div></div>
@@ -2151,7 +2160,7 @@ function finishMessage(){
 function playNextMessage(continueVisible=false){
  if((mode!=='music'&&!continueVisible)||!pendingMessages.length||(!continueVisible&&performance.now()<nextMessageAt))return;
  clearInterval(level44PageTimer);level44PageVersion++;
- const m=pendingMessages.shift();activeMessage=m;
+ const priorityIndex=pendingMessages.findIndex(x=>x.level44Wish);const m=priorityIndex>=0?pendingMessages.splice(priorityIndex,1)[0]:pendingMessages.shift();activeMessage=m;
  const el=$('message');
  el.classList.remove('led-arriving','queue-switch');
  if(continueVisible){el.classList.add('queue-switch')}
@@ -2527,7 +2536,7 @@ function liveHistoryRender(animate=false){
  const list=$('playlist');if(!list)return;
  const cap=level44HistoryCapacity();
  const records=liveHistory.slice(0,cap);if(list.closest('.music')?.classList.contains('compact'))list.closest('.playlist')?.style.setProperty('--compact-history-count',String(Math.max(1,records.length)));
- const markup=records.length?records.map((x,i)=>'<div class="history-entry" data-history-key="'+escapeHtml(x.key||x.title+'|'+x.artist)+'"><span class="history-number">'+String(i+1).padStart(2,'0')+'. </span><div class="history-meta"><span class="history-song">'+escapeHtml(x.title)+'</span><span class="history-artist">'+escapeHtml(x.artist)+'</span></div></div>').join(''):'<div class="history-entry">NOG GEEN VORIGE NUMMERS</div>';
+ const markup=records.length?records.map((x,i)=>'<div class="history-entry'+(x.requested?' history-requested':'')+'" data-history-key="'+escapeHtml(x.key||x.title+'|'+x.artist)+'"><span class="history-number">'+String(i+1).padStart(2,'0')+'. </span><div class="history-meta"><span class="history-song">'+escapeHtml(x.title)+(x.requested?' <span class="history-request-tag" title="Aangevraagd door '+escapeHtml(x.requestedBy||'een gast')+'">★ VERZOEK</span>':'')+'</span><span class="history-artist">'+escapeHtml(x.artist)+'</span></div></div>').join(''):'<div class="history-entry">NOG GEEN VORIGE NUMMERS</div>';
  clearTimeout(level44HistoryAnimationTimer);
  if(!animate||!list.children.length){list.innerHTML=markup;return}
  const old=[...list.children],oldRects=new Map(old.map(el=>[el.dataset.historyKey,el.getBoundingClientRect()]));
@@ -2565,12 +2574,13 @@ function liveUpdateTrack(d){
  if(id!==liveTrackId){
   if(liveTrackId&&window.level44LastTrack){liveHistory.unshift({...window.level44LastTrack,key:liveTrackId+'|'+Date.now()});liveHistory=liveHistory.slice(0,40);try{sessionStorage.setItem('level44-tv-history',JSON.stringify(liveHistory))}catch(e){}}
   if(liveTrackId)level44AlternatePlaylistSide();
-  liveTrackId=id;level44NextTrackVisual();window.level44LastTrack={title:d.title||'',artist:d.artist||''};
+  liveTrackId=id;level44NextTrackVisual();window.level44LastTrack={title:d.title||'',artist:d.artist||'',requested:false,requestedBy:''};
   $('track').textContent=d.title||'ONBEKEND NUMMER';$('artist').textContent=d.artist||'';
   liveHistoryRender(true);if(mode!=='message')requestAnimationFrame(fitRecordToSong);
  }
  // Playback progress bar is intentionally hidden in every player layout.
  if(d.wish&&d.kind==='track'){
+  if(window.level44LastTrack){window.level44LastTrack.requested=true;window.level44LastTrack.requestedBy=String(d.wish.name||'GAST').slice(0,80)}
   const key=String(d.wish.ack||playKey+':'+String(d.wish.name||''));
   if(!liveWishKeys.has(key)){
    liveWishKeys.add(key);if(liveWishKeys.size>200)liveWishKeys=new Set([key]);
@@ -2611,8 +2621,9 @@ function liveUpdateTrack(d){
    }
    const item=[String(d.wish.name||'GAST').trim().slice(0,80),text];
    item.level44Wish=true;item.level44Remaining=5;item.level44Ack=d.wish.ack||'';
-   if(fullPlaylist)closeFullPlaylist();pendingMessages.push(item);lastGuestActivity=performance.now();updateQueueStatus();
-   if(mode==='music'&&performance.now()>=nextMessageAt)playNextMessage();
+   if(fullPlaylist)closeFullPlaylist();pendingMessages.unshift(item);lastGuestActivity=performance.now();updateQueueStatus();
+   if(mode==='message'&&activeMessage&&!activeMessage.level44Wish){clearTimeout(messageRotationTimer);pendingMessages.unshift(activeMessage);activeMessage=null;messageEnd=0;playNextMessage(true)}
+   else if(mode==='music')playNextMessage();
   }
  }
 }
