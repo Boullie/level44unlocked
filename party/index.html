@@ -2034,6 +2034,18 @@ body>h1,body>.intro,body>.foot{display:none!important}
 /* Keep the vinyl and its pulse ring away from the UP NEXT frame. */
 .music.compact .record-deck{overflow:visible!important;z-index:2!important}
 .music.compact .record-rim{max-width:100%!important;max-height:100%!important}
+
+/* Requester's name is coloured inside the actual sentence, not only in the separate name label. */
+.home.showing-message .message-marquee #words .level44-inline-guest{color:#ff77c7!important;-webkit-text-fill-color:#ff77c7!important;text-shadow:1px 1px 0 #200a30!important;font:inherit!important}
+/* Strong but compact request icon in Previous Hits. */
+.music .playlist .history-requested .history-song{color:#ffe798!important}
+.music .playlist .history-request-tag{display:inline!important;visibility:visible!important;opacity:1!important;font-size:1em!important;color:#ff7fcb!important;filter:none!important;white-space:nowrap!important}
+/* Record is black throughout every SVG layer; remove white outer groove. */
+.music .vinyl-svg>circle:nth-child(2){stroke:#282330!important;fill:#090911!important}
+.music .vinyl-svg .vinyl-spinning>circle:first-child{fill:#090911!important}
+/* Disco ball must remain reflective; no dark moving overlay across its face. */
+.music.showcase .nextsong.unknown-next .disco-ball::before{background:linear-gradient(100deg,transparent 0%,#ffffff44 44%,transparent 65%)!important;opacity:.65!important}
+.music.showcase .nextsong.unknown-next .disco-ball,.music.showcase .nextsong.unknown-next .disco-facets{background-color:#7c66c7!important}
 </style><link href="https://fonts.googleapis.com/css2?family=Jersey+10&family=Press+Start+2P&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet"></head><body><h1>★ LEVEL 44 UNLOCKED ★</h1><p class="intro">PARTY TV · ORIGINELE ARCADE LOOK · 20 UNIEKE ACHTERGRONDEN · 50 POWER-UPS</p><main class="layout"><section><div class="tv" id="tv"><canvas id="ambient" width="1280" height="720"></canvas><div class="scan"></div><div class="home" id="home"><div class="arcade-corners"><span>★ LEVEL 44 • PARTY ARCADE ★</span><span>● PARTY ONLINE</span></div><div class="hero-stack"><div class="achievement">★ ACHIEVEMENT UNLOCKED ★</div><div class="hero"><div class="topline"><span class="hero-first">LEVEL <span class="age">44</span></span><span class="hero-second">UNLOCKED!</span></div></div><div class="insertcake" id="cakePrompt">INSERT CAKE TO CONTINUE</div></div><div class="message-marquee"><div class="caption"><div class="ticker-track" aria-label="PARTY MESSAGE FEED"><span class="ticker-copy">PARTY MESSAGE FEED ★ PARTY MESSAGE FEED ★ PARTY MESSAGE FEED ★ PARTY MESSAGE FEED ★ </span><span class="ticker-copy" aria-hidden="true">PARTY MESSAGE FEED ★ PARTY MESSAGE FEED ★ PARTY MESSAGE FEED ★ PARTY MESSAGE FEED ★ </span></div></div><div class="insert" id="messagePrompt">✦ INSERT MESSAGE ✦</div><div class="msg" id="message"><div class="name-line"><span class="message-symbol" id="symbolBefore" aria-hidden="true">✦</span><div class="who" id="who"></div><span class="message-symbol" id="symbolAfter" aria-hidden="true">✦</span></div><div class="message-line"><div class="words" id="words"></div></div></div></div><div class="below-feed-prompt" id="belowFeedPrompt">INSERT CAKE TO CONTINUE</div><div class="scanplay"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJQAAACUAQAAAABdRz15AAABS0lEQVR4nM2WQW4kQQgEg5HvyQ/6/8/qHyQvyD3U2LK88sHLSOuqUyMRokigqfD1zOMvE/w/W1X1VPX00FXVS54SmvjiAiW7+N6ghIbK0O7SmgcMTQ/uH/l+bzOG0H4FL0YePFET73iVAn18Duje8EiSQCwrSRLveEokITtGZstLFBsb+0S644EJxiGJlrw3COlMirTrJ77fvFfCJnaQYm3jg5SN2qZpLeNDJ4MKQlnmr9JwiwZgUmJVzw/gvqqZG8PgF+jh6DRdZO30ILLlAMRiz0sIKLJIWPMISuzg2CzrjzxDlBNsadtvmgIqM4hObfWV5CCESMIL3qszSxVgPU+T5FkwVrTU9/w/DNOhBHi1v5x573NRWObvAdUAc92tKZb7xrtNui/f+F98P5+zb4ge3QI06/pL5EhRElj2x9F3/AzSoJW+9cv33T+Au/yGE9/wPgAAAABJRU5ErkJggg==" alt="QR-code voor gastbediening"><div><strong>SCAN &amp; PLAY</strong><span>🎵 Vraag je plaatje aan of voeg het toe aan de playlist!<small>💬 Stuur een bericht · ⚡ Drop een power-up</small></span></div></div></div><div class="music" id="music">
 <div class="music-bulbs" aria-hidden="true"></div>
 <div class="music-header"><div class="music-kicker">★ LEVEL 44 ★ PLAYER ONE RADIO ★</div><div class="eyebrow">♫ PARTY PLAYLIST ♫</div><div class="music-subtitle">NOW LOADING THE NEXT BANGER...</div></div>
@@ -2263,7 +2275,7 @@ function level44PaginateMessage(text){
  const font=parseFloat(getComputedStyle(document.getElementById('messagePrompt')).fontSize)||24;
  const style=getComputedStyle(words),ctx=document.createElement('canvas').getContext('2d');
  ctx.font=style.fontWeight+' '+font+'px '+style.fontFamily;
- const limit=Math.max(100,frame.clientWidth-95),lines=[];
+ const limit=Math.max(100,frame.clientWidth-120),lines=[];
  for(const paragraph of String(text).split(/\n/u)){
   let line='';
   for(const token of paragraph.split(/\s+/u).filter(Boolean)){
@@ -2281,7 +2293,7 @@ function level44PaginateMessage(text){
  const totalDuration=Math.max(9000,Math.min(45000,5000+text.length*135));
  const pageDuration=Math.max(2600,Math.ceil(totalDuration/pages.length));
  if(activeMessage){messageEnd=performance.now()+Math.max(totalDuration,pageDuration*pages.length)+400;clearTimeout(messageRotationTimer);messageRotationTimer=setTimeout(finishMessage,Math.max(totalDuration,pageDuration*pages.length)+400)}
- const render=(i)=>{if(version!==level44PageVersion)return;words.textContent=pages[i];words.style.setProperty('white-space','pre-line','important');words.style.setProperty('overflow','hidden','important');words.classList.remove('level44-long-message')};
+ const render=(i)=>{if(version!==level44PageVersion)return;const page=pages[i],guest=String(activeMessage?.[0]||'').replace(/:+\s*$/,'').trim();words.replaceChildren();if(guest&&guest.length>1){const at=page.toLocaleLowerCase('nl-BE').indexOf(guest.toLocaleLowerCase('nl-BE'));if(at>=0){words.append(document.createTextNode(page.slice(0,at)));const accent=document.createElement('span');accent.className='level44-inline-guest';accent.textContent=page.slice(at,at+guest.length);words.append(accent,document.createTextNode(page.slice(at+guest.length)))}else words.textContent=page}else words.textContent=page;words.style.setProperty('white-space','pre-line','important');words.style.setProperty('overflow','hidden','important');words.classList.remove('level44-long-message')};
  render(0);
  if(pages.length>1){let page=0;level44PageTimer=setInterval(()=>{if(version!==level44PageVersion||!document.getElementById('home').classList.contains('showing-message')){clearInterval(level44PageTimer);return}page++;if(page>=pages.length){clearInterval(level44PageTimer);return}render(page)},pageDuration)}
 }
@@ -2587,7 +2599,7 @@ function liveHistoryRender(animate=false){
  const list=$('playlist');if(!list)return;
  const cap=level44HistoryCapacity();
  const records=liveHistory.slice(0,cap);if(list.closest('.music')?.classList.contains('compact'))list.closest('.playlist')?.style.setProperty('--compact-history-count',String(Math.max(1,records.length)));
- const markup=records.length?records.map((x,i)=>'<div class="history-entry'+(x.requested?' history-requested':'')+'" data-history-key="'+escapeHtml(x.key||x.title+'|'+x.artist)+'"><span class="history-number">'+String(i+1).padStart(2,'0')+'. </span><div class="history-meta"><span class="history-song">'+escapeHtml(x.title)+(x.requested?' <span class="history-request-tag" title="Aangevraagd door '+escapeHtml(x.requestedBy||'een gast')+'">★</span>':'')+'</span><span class="history-artist">'+escapeHtml(x.artist)+'</span></div></div>').join(''):'<div class="history-entry">NOG GEEN VORIGE NUMMERS</div>';
+ const markup=records.length?records.map((x,i)=>'<div class="history-entry'+(x.requested?' history-requested':'')+'" data-history-key="'+escapeHtml(x.key||x.title+'|'+x.artist)+'"><span class="history-number">'+String(i+1).padStart(2,'0')+'. </span><div class="history-meta"><span class="history-song">'+escapeHtml(x.title)+(x.requested?' <span class="history-request-tag" title="Aangevraagd door '+escapeHtml(x.requestedBy||'een gast')+'">💖</span>':'')+'</span><span class="history-artist">'+escapeHtml(x.artist)+'</span></div></div>').join(''):'<div class="history-entry">NOG GEEN VORIGE NUMMERS</div>';
  clearTimeout(level44HistoryAnimationTimer);
  if(!animate||!list.children.length){list.innerHTML=markup;return}
  const old=[...list.children],oldRects=new Map(old.map(el=>[el.dataset.historyKey,el.getBoundingClientRect()]));
@@ -2625,13 +2637,13 @@ function liveUpdateTrack(d){
  if(id!==liveTrackId){
   if(liveTrackId&&window.level44LastTrack){liveHistory.unshift({...window.level44LastTrack,key:liveTrackId+'|'+Date.now()});liveHistory=liveHistory.slice(0,40);try{sessionStorage.setItem('level44-tv-history',JSON.stringify(liveHistory))}catch(e){}}
   if(liveTrackId)level44AlternatePlaylistSide();
-  liveTrackId=id;level44NextTrackVisual();window.level44LastTrack={title:d.title||'',artist:d.artist||'',requested:false,requestedBy:''};
+  liveTrackId=id;level44NextTrackVisual();window.level44LastTrack={title:d.title||'',artist:d.artist||'',requested:!!window.level44RequestedTrackIds?.has(id),requestedBy:''};
   $('track').textContent=d.title||'ONBEKEND NUMMER';$('artist').textContent=d.artist||'';
   liveHistoryRender(true);if(mode!=='message')requestAnimationFrame(fitRecordToSong);
  }
  // Playback progress bar is intentionally hidden in every player layout.
  if(d.wish&&d.kind==='track'){
-  if(window.level44LastTrack){window.level44LastTrack.requested=true;window.level44LastTrack.requestedBy=String(d.wish.name||'GAST').slice(0,80)}
+  if(window.level44LastTrack){window.level44LastTrack.requested=true;window.level44LastTrack.requestedBy=String(d.wish.name||'GAST').slice(0,80);window.level44RequestedTrackIds=window.level44RequestedTrackIds||new Set();window.level44RequestedTrackIds.add(id)}
   const key=String(d.wish.ack||playKey+':'+String(d.wish.name||''));
   if(!liveWishKeys.has(key)){
    liveWishKeys.add(key);if(liveWishKeys.size>200)liveWishKeys=new Set([key]);
@@ -2703,7 +2715,7 @@ function level44NextTrackVisual(){
  music.style.setProperty('--vinyl-outer',pair[0],'important');music.style.setProperty('--vinyl-center','#ffe46b','important');
  music.style.setProperty('--vinyl-center-border',pair[2],'important');music.style.setProperty('--vinyl-third',pair[1],'important');
  const ring=music.querySelector('.vinyl-svg circle:nth-child(2)');
- if(ring)ring.setAttribute('stroke','#ffffff');
+ if(ring)ring.setAttribute('stroke','#282330');
  const center=music.querySelector('.vinyl-svg circle:nth-child(9)');
  if(center)center.setAttribute('stroke',pair[2]);
  const next=music.querySelector('.nextsong-heading strong');
