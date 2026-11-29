@@ -2055,6 +2055,14 @@ body>h1,body>.intro,body>.foot{display:none!important}
 /* Make requested tracks unmistakable even when the row title is long. */
 .music .playlist .history-requested .history-number{color:#ffdc55!important;text-shadow:0 0 5px #ffb84c!important}
 .music .playlist .history-requested .history-meta{border-left:2px solid #ffdc55!important;padding-left:4px!important}
+
+/* QR and text float above the scene, without a dark rectangular backing. */
+.home .scanplay,.tv.split-view .home .scanplay{background:transparent!important;background-image:none!important;box-shadow:none!important;backdrop-filter:none!important;border-color:transparent!important}
+.home .scanplay::before,.home .scanplay::after{background:transparent!important;box-shadow:none!important;opacity:0!important}
+/* The request icon remains visible even when the song title is clipped. */
+.music .playlist .history-requested{position:relative!important;padding-right:24px!important}
+.music .playlist .history-requested::after{content:'💖'!important;position:absolute!important;right:3px!important;top:50%!important;transform:translateY(-50%)!important;font-size:clamp(12px,1.2vw,20px)!important;z-index:5!important;opacity:1!important;visibility:visible!important}
+.music .playlist .history-requested .history-request-tag{display:none!important}
 </style><link href="https://fonts.googleapis.com/css2?family=Jersey+10&family=Press+Start+2P&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet"></head><body><h1>★ LEVEL 44 UNLOCKED ★</h1><p class="intro">PARTY TV · ORIGINELE ARCADE LOOK · 20 UNIEKE ACHTERGRONDEN · 50 POWER-UPS</p><main class="layout"><section><div class="tv" id="tv"><canvas id="ambient" width="1280" height="720"></canvas><div class="scan"></div><div class="home" id="home"><div class="arcade-corners"><span>★ LEVEL 44 • PARTY ARCADE ★</span><span>● PARTY ONLINE</span></div><div class="hero-stack"><div class="achievement">★ ACHIEVEMENT UNLOCKED ★</div><div class="hero"><div class="topline"><span class="hero-first">LEVEL <span class="age">44</span></span><span class="hero-second">UNLOCKED!</span></div></div><div class="insertcake" id="cakePrompt">INSERT CAKE TO CONTINUE</div></div><div class="message-marquee"><div class="caption"><div class="ticker-track" aria-label="PARTY MESSAGE FEED"><span class="ticker-copy">PARTY MESSAGE FEED ★ PARTY MESSAGE FEED ★ PARTY MESSAGE FEED ★ PARTY MESSAGE FEED ★ </span><span class="ticker-copy" aria-hidden="true">PARTY MESSAGE FEED ★ PARTY MESSAGE FEED ★ PARTY MESSAGE FEED ★ PARTY MESSAGE FEED ★ </span></div></div><div class="insert" id="messagePrompt">✦ INSERT MESSAGE ✦</div><div class="msg" id="message"><div class="name-line"><span class="message-symbol" id="symbolBefore" aria-hidden="true">✦</span><div class="who" id="who"></div><span class="message-symbol" id="symbolAfter" aria-hidden="true">✦</span></div><div class="message-line"><div class="words" id="words"></div></div></div></div><div class="below-feed-prompt" id="belowFeedPrompt">INSERT CAKE TO CONTINUE</div><div class="scanplay"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJQAAACUAQAAAABdRz15AAABS0lEQVR4nM2WQW4kQQgEg5HvyQ/6/8/qHyQvyD3U2LK88sHLSOuqUyMRokigqfD1zOMvE/w/W1X1VPX00FXVS54SmvjiAiW7+N6ghIbK0O7SmgcMTQ/uH/l+bzOG0H4FL0YePFET73iVAn18Duje8EiSQCwrSRLveEokITtGZstLFBsb+0S644EJxiGJlrw3COlMirTrJ77fvFfCJnaQYm3jg5SN2qZpLeNDJ4MKQlnmr9JwiwZgUmJVzw/gvqqZG8PgF+jh6DRdZO30ILLlAMRiz0sIKLJIWPMISuzg2CzrjzxDlBNsadtvmgIqM4hObfWV5CCESMIL3qszSxVgPU+T5FkwVrTU9/w/DNOhBHi1v5x573NRWObvAdUAc92tKZb7xrtNui/f+F98P5+zb4ge3QI06/pL5EhRElj2x9F3/AzSoJW+9cv33T+Au/yGE9/wPgAAAABJRU5ErkJggg==" alt="QR-code voor gastbediening"><div><strong>SCAN &amp; PLAY</strong><span>🎵 Vraag je plaatje aan of voeg het toe aan de playlist!<small>💬 Stuur een bericht · ⚡ Drop een power-up</small></span></div></div></div><div class="music" id="music">
 <div class="music-bulbs" aria-hidden="true"></div>
 <div class="music-header"><div class="music-kicker">★ LEVEL 44 ★ PLAYER ONE RADIO ★</div><div class="eyebrow">♫ PARTY PLAYLIST ♫</div><div class="music-subtitle">NOW LOADING THE NEXT BANGER...</div></div>
@@ -2560,7 +2568,7 @@ function drawAmbient(t,now){
  mainCtx.fillRect(0,0,W,H);
 }
 let level44LastAmbientPaint=0;
-function tick(now){let t=now/1000;let dt=Math.min(.1,(now-lastFrame)/1000||0);lastFrame=now;if(now-level44LastAmbientPaint>=33){drawAmbient(t,now);level44LastAmbientPaint=now;}if(mode==='power'&&powerEnd&&now>=powerEnd)finishPowerUp();if(mode==='message'&&now>=messageEnd)finishMessage();if(mode==='music'&&pendingMessages.length&&now>=nextMessageAt&&!level44ActionQueue.length)playNextMessage();if(introEnd&&now>=introEnd){introEnd=0;updateLayers()}if(now-lastPromptAt>=6500){lastPromptAt=now;rotateMessagePrompt()}if(now-lastCakeAt>=9500){lastCakeAt=now;rotateCakePrompt()}if($('autobg').checked&&now-lastBg>=900000)nextBackground();if($('automsg').checked&&now-lastQueuedDemo>=12000){lastQueuedDemo=now;showMessage()}if(auto&&now>=autoAt){autoAt=now+14000;if(mode==='music'&&!pendingMessages.length)powerUp(Object.keys(META)[Math.floor(Math.random()*10)])}if(level44ActionQueue.length&&mode==='music'){powerUp(level44ActionQueue.shift(),true)}if(now-level44LastGuestMessageAt>=7200000&&now-level44LastJokeAt>=600000&&mode==='music'&&!pendingMessages.length&&!fullPlaylist){level44LastJokeAt=now;const joke=level44Jokes[level44JokeIndex++%level44Jokes.length];enqueueMessage(joke[0],joke[1])}if($('idlepower').checked&&mode==='music'&&!fullPlaylist&&!pendingMessages.length&&!activeMessage&&now-lastIdlePower>=1200000){powerUp(Object.keys(META)[Math.floor(Math.random()*10)],true)}if(fullPlaylist&&fullPlaylistUntil>0&&now>=fullPlaylistUntil)closeFullPlaylist();if($('autofull').checked&&mode==='music'&&!fullPlaylist&&!pendingMessages.length&&now-lastFullPlaylist>=720000)openFullPlaylist();let fraction=mode==='power'?1:mode==='message'?Math.max(0,(messageEnd-now)/8000):0;$('progress').style.width=(fraction*100)+'%';requestAnimationFrame(tick)}
+function tick(now){let t=now/1000;let dt=Math.min(.1,(now-lastFrame)/1000||0);lastFrame=now;if(now-level44LastAmbientPaint>=33){drawAmbient(t,now);level44LastAmbientPaint=now;}if(mode==='power'&&powerEnd&&now>=powerEnd)finishPowerUp();if(mode==='message'&&now>=messageEnd)finishMessage();if(mode==='music'&&pendingMessages.length&&now>=nextMessageAt&&!level44ActionQueue.length)playNextMessage();if(introEnd&&now>=introEnd){introEnd=0;updateLayers()}if(now-lastPromptAt>=6500){lastPromptAt=now;rotateMessagePrompt()}if(now-lastCakeAt>=9500){lastCakeAt=now;rotateCakePrompt()}if($('autobg').checked&&now-lastBg>=900000)nextBackground();if($('automsg').checked&&now-lastQueuedDemo>=12000){lastQueuedDemo=now;showMessage()}if(auto&&now>=autoAt){autoAt=now+14000;if(mode==='music'&&!pendingMessages.length)powerUp(Object.keys(META)[Math.floor(Math.random()*10)])}if(level44ActionQueue.length&&mode!=='power'){level44RunQueuedPowerUp()}if(Date.now()-level44LastGuestMessageAt>=7200000&&Date.now()-level44LastJokeAt>=600000&&mode==='music'&&!pendingMessages.length&&!fullPlaylist){level44LastJokeAt=Date.now();const joke=level44Jokes[level44JokeIndex++%level44Jokes.length];enqueueMessage(joke[0],joke[1])}if(Date.now()-level44LastAudienceAt>=240000&&mode==='music'&&!pendingMessages.length&&!fullPlaylist&&!activeMessage){level44LastAudienceAt=Date.now();const line=level44AudienceMessages[level44AudienceIndex++%level44AudienceMessages.length];enqueueMessage(line[0],line[1])}if($('idlepower').checked&&mode==='music'&&!fullPlaylist&&!pendingMessages.length&&!activeMessage&&now-lastIdlePower>=1200000){powerUp(Object.keys(META)[Math.floor(Math.random()*10)],true)}if(fullPlaylist&&fullPlaylistUntil>0&&now>=fullPlaylistUntil)closeFullPlaylist();if($('autofull').checked&&mode==='music'&&!fullPlaylist&&!pendingMessages.length&&now-lastFullPlaylist>=720000)openFullPlaylist();let fraction=mode==='power'?1:mode==='message'?Math.max(0,(messageEnd-now)/8000):0;$('progress').style.width=(fraction*100)+'%';requestAnimationFrame(tick)}
 nextBackground();updateLayers();requestAnimationFrame(tick);
 
 renderPreviousHits();
@@ -2580,10 +2588,10 @@ function level44HistoryCapacity(){
  const row=sample?sample.getBoundingClientRect().height:38;
  const gap=parseFloat(getComputedStyle(list).rowGap)||5;
  const measured=Math.floor((height+gap)/Math.max(20,row+gap));
- if(height<40||!Number.isFinite(measured)||measured<1)return compact?5:(level44LastLargeHistoryCapacity||10);
- const capacity=Math.max(1,Math.min(compact?5:30,measured));
+ if(height<40||!Number.isFinite(measured)||measured<1)return compact?3:(level44LastLargeHistoryCapacity||10);
+ const capacity=Math.max(1,Math.min(compact?3:30,measured));
  if(!compact)level44LastLargeHistoryCapacity=capacity;
- return compact?Math.max(Math.min(5,liveHistory.length),capacity):capacity;
+ return compact?Math.min(3,capacity):capacity;
 }
 
 let level44RevealTimer=null;
@@ -2606,7 +2614,7 @@ function level44RevealPreviousHits(){
 }
 function liveHistoryRender(animate=false){
  const list=$('playlist');if(!list)return;
- const cap=level44HistoryCapacity();
+ const cap=list.closest('.music')?.classList.contains('compact')?3:level44HistoryCapacity();
  const records=liveHistory.slice(0,cap);if(list.closest('.music')?.classList.contains('compact'))list.closest('.playlist')?.style.setProperty('--compact-history-count',String(Math.max(1,records.length)));
  const markup=records.length?records.map((x,i)=>'<div class="history-entry'+(x.requested?' history-requested':'')+'" data-history-key="'+escapeHtml(x.key||x.title+'|'+x.artist)+'"><span class="history-number">'+String(i+1).padStart(2,'0')+'. </span><div class="history-meta"><span class="history-song">'+escapeHtml(x.title)+(x.requested?' <span class="history-request-tag" title="Aangevraagd door '+escapeHtml(x.requestedBy||'een gast')+'">💖</span>':'')+'</span><span class="history-artist">'+escapeHtml(x.artist)+'</span></div></div>').join(''):'<div class="history-entry">NOG GEEN VORIGE NUMMERS</div>';
  clearTimeout(level44HistoryAnimationTimer);
@@ -2740,7 +2748,9 @@ function level44NextTrackVisual(){
 const level44OnlineSeen=new Set();
 const level44ActionSeen=new Set();
 const level44ActionQueue=[];
+function level44RunQueuedPowerUp(){if(!level44ActionQueue.length||mode==='power')return;powerUp(level44ActionQueue.shift(),true)}
 let level44LastGuestMessageAt=Date.now(),level44LastJokeAt=0;
+const level44AudienceMessages=[['LEVEL 44 BOT','NOG STEEDS HIER? DAN BEN JIJ OFFICIEEL EEN PARTY LEGEND!'],['LEVEL 44 BOT','WIE IS ER NOG AAN BOORD? GEEF JE BESTE PARTY-QUOTE DOOR!'],['LEVEL 44 BOT','DE NACHT IS NOG JONG. DE PLAYLIST OOK!'],['LEVEL 44 BOT','WELKE PLAAT MOET ABSOLUUT NOG PASSEREN? LAAT VAN JE HOREN!'],['LEVEL 44 BOT','EEN APPLAUSJE VOOR IEDEREEN DIE NOG AAN HET FEESTEN IS!'],['LEVEL 44 BOT','DE BESTE VERHALEN BEGINNEN MET: WE BLEVEN NOG EVEN...']];let level44AudienceIndex=0,level44LastAudienceAt=Date.now();
 const level44Jokes=[['LEVEL 44 BOT','WAAROM KAN EEN COMPUTER NIET DANSEN? HIJ HEEFT TE VEEL BYTES!'],['LEVEL 44 BOT','IK ZOU EEN GRAP OVER SPOTIFY MAKEN, MAAR DIE STAAT NOG IN DE WACHTRIJ.'],['LEVEL 44 BOT','WAT ZEGT EEN DJ TEGEN EEN STOEL? GA MAAR LEKKER ZITTEN, IK DRAAI WEL.'],['LEVEL 44 BOT','LEVEL 44 BEREIKT. HANDLEIDING NOG STEEDS NIET GEVONDEN.'],['LEVEL 44 BOT','WAAROM GING DE DISCOBAL NAAR DE DOKTER? HIJ VOELDE ZICH DRAAIZIEK.']];
 let level44JokeIndex=0;
 async function level44PollOnlineMessages(){
@@ -2751,7 +2761,7 @@ async function level44PollOnlineMessages(){
   for(const item of feed.events||[]){
    if(!item?.id||level44ActionSeen.has(item.id))continue;
    level44ActionSeen.add(item.id);
-   if(META[item.value])level44ActionQueue.push(item.value);
+   if(META[item.value]){level44ActionQueue.push(item.value);level44RunQueuedPowerUp() }
   }
   if(level44ActionSeen.size>400){const recent=[...level44ActionSeen].slice(-200);level44ActionSeen.clear();recent.forEach(id=>level44ActionSeen.add(id))}
   for(const item of feed.messages||[]){
@@ -2881,7 +2891,7 @@ function level44RefreshSongMarquees(){
   const upper=Math.max(m.top+clearance,n.bottom+clearance);
   const lower=Math.min(m.bottom-clearance,p.top-clearance);
   const zone=Math.max(0,lower-upper);
-  const diameter=Math.max(0,Math.floor(Math.min(zone-24,m.width*.74,195)));
+  const diameter=Math.max(0,Math.floor(Math.min(zone-10,m.width*.91,245)));
   // Center the disc and its ripple source in the space between UP NEXT and NOW PLAYING.
   const discTop=Math.max(0,(n.bottom+p.top)/2-m.top-diameter/2);
   music.style.setProperty('--l44-disc-top',Math.max(0,Math.min(discTop,m.height-diameter))+'px');
