@@ -2063,6 +2063,11 @@ body>h1,body>.intro,body>.foot{display:none!important}
 .music .playlist .history-requested{position:relative!important;padding-right:24px!important}
 .music .playlist .history-requested::after{content:'💖'!important;position:absolute!important;right:3px!important;top:50%!important;transform:translateY(-50%)!important;font-size:clamp(12px,1.2vw,20px)!important;z-index:5!important;opacity:1!important;visibility:visible!important}
 .music .playlist .history-requested .history-request-tag{display:none!important}
+
+/* Fresh arcade bulbs: bright pastel LEDs without muddy dark centers. */
+.music .music-bulbs{opacity:1!important;filter:drop-shadow(0 0 4px #fff3a0)!important;background:repeating-linear-gradient(90deg,#fff1a0 0 7px,transparent 7px 23px,#ff8dd8 23px 30px,transparent 30px 46px,#75fff0 46px 53px,transparent 53px 69px)!important}
+@keyframes level44BrightBulbs{0%,100%{opacity:1;filter:drop-shadow(0 0 5px #ffe88c)}50%{opacity:.82;filter:drop-shadow(0 0 8px #6bfff1)}}
+.music .music-bulbs{animation:level44BrightBulbs 2.8s ease-in-out infinite!important}
 </style><link href="https://fonts.googleapis.com/css2?family=Jersey+10&family=Press+Start+2P&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet"></head><body><h1>★ LEVEL 44 UNLOCKED ★</h1><p class="intro">PARTY TV · ORIGINELE ARCADE LOOK · 20 UNIEKE ACHTERGRONDEN · 50 POWER-UPS</p><main class="layout"><section><div class="tv" id="tv"><canvas id="ambient" width="1280" height="720"></canvas><div class="scan"></div><div class="home" id="home"><div class="arcade-corners"><span>★ LEVEL 44 • PARTY ARCADE ★</span><span>● PARTY ONLINE</span></div><div class="hero-stack"><div class="achievement">★ ACHIEVEMENT UNLOCKED ★</div><div class="hero"><div class="topline"><span class="hero-first">LEVEL <span class="age">44</span></span><span class="hero-second">UNLOCKED!</span></div></div><div class="insertcake" id="cakePrompt">INSERT CAKE TO CONTINUE</div></div><div class="message-marquee"><div class="caption"><div class="ticker-track" aria-label="PARTY MESSAGE FEED"><span class="ticker-copy">PARTY MESSAGE FEED ★ PARTY MESSAGE FEED ★ PARTY MESSAGE FEED ★ PARTY MESSAGE FEED ★ </span><span class="ticker-copy" aria-hidden="true">PARTY MESSAGE FEED ★ PARTY MESSAGE FEED ★ PARTY MESSAGE FEED ★ PARTY MESSAGE FEED ★ </span></div></div><div class="insert" id="messagePrompt">✦ INSERT MESSAGE ✦</div><div class="msg" id="message"><div class="name-line"><span class="message-symbol" id="symbolBefore" aria-hidden="true">✦</span><div class="who" id="who"></div><span class="message-symbol" id="symbolAfter" aria-hidden="true">✦</span></div><div class="message-line"><div class="words" id="words"></div></div></div></div><div class="below-feed-prompt" id="belowFeedPrompt">INSERT CAKE TO CONTINUE</div><div class="scanplay"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJQAAACUAQAAAABdRz15AAABS0lEQVR4nM2WQW4kQQgEg5HvyQ/6/8/qHyQvyD3U2LK88sHLSOuqUyMRokigqfD1zOMvE/w/W1X1VPX00FXVS54SmvjiAiW7+N6ghIbK0O7SmgcMTQ/uH/l+bzOG0H4FL0YePFET73iVAn18Duje8EiSQCwrSRLveEokITtGZstLFBsb+0S644EJxiGJlrw3COlMirTrJ77fvFfCJnaQYm3jg5SN2qZpLeNDJ4MKQlnmr9JwiwZgUmJVzw/gvqqZG8PgF+jh6DRdZO30ILLlAMRiz0sIKLJIWPMISuzg2CzrjzxDlBNsadtvmgIqM4hObfWV5CCESMIL3qszSxVgPU+T5FkwVrTU9/w/DNOhBHi1v5x573NRWObvAdUAc92tKZb7xrtNui/f+F98P5+zb4ge3QI06/pL5EhRElj2x9F3/AzSoJW+9cv33T+Au/yGE9/wPgAAAABJRU5ErkJggg==" alt="QR-code voor gastbediening"><div><strong>SCAN &amp; PLAY</strong><span>🎵 Vraag je plaatje aan of voeg het toe aan de playlist!<small>💬 Stuur een bericht · ⚡ Drop een power-up</small></span></div></div></div><div class="music" id="music">
 <div class="music-bulbs" aria-hidden="true"></div>
 <div class="music-header"><div class="music-kicker">★ LEVEL 44 ★ PLAYER ONE RADIO ★</div><div class="eyebrow">♫ PARTY PLAYLIST ♫</div><div class="music-subtitle">NOW LOADING THE NEXT BANGER...</div></div>
@@ -2210,7 +2215,7 @@ function finishMessage(){
  if(level44DeferredSideChange){level44DeferredSideChange=false;playlistSide=playlistSide==='right'?'left':'right'}
  if(completed?.level44Wish||completed?.level44Controller){
   completed.level44Remaining--;
-  if(completed.level44Remaining>0){
+  if(completed.level44Remaining>0&&(!completed.level44Wish||completed.level44PlayKey===livePlayKey)){
    if(!pendingMessages.some(m=>!m.level44Wish&&!m.level44Controller)){
     const standard=messages[msgIndex++%messages.length];pendingMessages.push([standard[0],standard[1]]);
    }
@@ -2641,16 +2646,22 @@ function liveHistoryRender(animate=false){
 }
 window.addEventListener('resize',()=>{if(liveHistory.length)liveHistoryRender(false)});
 function liveCancelInterruptedWishes(){
- // Track transitions never cancel a displayed wish or its five-show cycle.
- // Each completed showing decrements level44Remaining; acknowledge only after five.
+ // A request belongs to one Spotify playback, not to the next song.
+ const expired=pendingMessages.filter(m=>m.level44Wish&&m.level44PlayKey!==livePlayKey);
+ for(let i=pendingMessages.length-1;i>=0;i--)if(pendingMessages[i].level44Wish&&pendingMessages[i].level44PlayKey!==livePlayKey)pendingMessages.splice(i,1);
+ if(activeMessage?.level44Wish&&activeMessage.level44PlayKey!==livePlayKey){
+  const old=activeMessage;clearTimeout(messageRotationTimer);clearInterval(level44PageTimer);level44PageVersion++;
+  activeMessage=null;messageEnd=0;mode='music';nextMessageAt=performance.now()+250;updateLayers();expired.push(old);
+ }
+ for(const item of expired)if(item.level44Ack)fetch('/.netlify/functions/spotify-now-playing',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({ack:item.level44Ack})}).catch(()=>{});
  updateQueueStatus();
 }
 function liveUpdateTrack(d){
- if(!d||!d.playing){$('track').textContent='WACHT OP SPOTIFY';$('artist').textContent='';return}
+ if(!d||!d.playing){if(livePlayKey){livePlayKey='';liveCancelInterruptedWishes()}$('track').textContent='WACHT OP SPOTIFY';$('artist').textContent='';return}
  const id=String(d.trackId||d.uri||d.title+'|'+d.artist);
  const playKey=d.kind==='track'?id+':'+String(d.startedAt||''):id;
- if(livePlayKey&&playKey!==livePlayKey)liveCancelInterruptedWishes();
- livePlayKey=playKey;
+ if(livePlayKey&&playKey!==livePlayKey){livePlayKey=playKey;liveCancelInterruptedWishes()}
+ else livePlayKey=playKey;
  if(id!==liveTrackId){
   if(liveTrackId&&window.level44LastTrack){liveHistory.unshift({...window.level44LastTrack,key:liveTrackId+'|'+Date.now()});liveHistory=liveHistory.slice(0,40);try{sessionStorage.setItem('level44-tv-history',JSON.stringify(liveHistory))}catch(e){}}
   if(liveTrackId)level44AlternatePlaylistSide();
@@ -2700,7 +2711,7 @@ function liveUpdateTrack(d){
     text=fallback[choice].replaceAll('{naam}',guest);
    }
    const item=[String(d.wish.name||'GAST').trim().slice(0,80),text];
-   item.level44Wish=true;item.level44Remaining=5;item.level44Ack=d.wish.ack||'';
+   item.level44Wish=true;item.level44Remaining=3;item.level44Ack=d.wish.ack||'';item.level44PlayKey=playKey;
    if(fullPlaylist)closeFullPlaylist();pendingMessages.unshift(item);lastGuestActivity=performance.now();updateQueueStatus();
    if(mode==='message'&&activeMessage&&!activeMessage.level44Wish){clearTimeout(messageRotationTimer);pendingMessages.unshift(activeMessage);activeMessage=null;messageEnd=0;playNextMessage(true)}
    else if(mode==='music')playNextMessage();
@@ -2910,7 +2921,8 @@ function level44RefreshSongMarquees(){
  function layout(){
   const h=home.getBoundingClientRect(),title=hero.getBoundingClientRect(),qrRect=qr.getBoundingClientRect();
   const upper=Math.max(0,title.bottom-h.top+Math.max(8,h.height*.018));
-  const lower=Math.min(h.height*.83,qrRect.top-h.top-Math.max(30,h.height*.055));
+  const cake=document.getElementById('cakePrompt');const cakeRect=cake?.getBoundingClientRect();
+  const lower=Math.min(h.height*.83,(cakeRect?.top||qrRect.top)-h.top-Math.max(12,h.height*.018));
   const available=Math.max(80,lower-upper),promptH=Math.max(20,prompt.getBoundingClientRect().height);
   const messageActive=home.classList.contains('showing-message');
   const font=parseFloat(getComputedStyle(document.getElementById('messagePrompt')).fontSize)||24;
@@ -2918,8 +2930,8 @@ function level44RefreshSongMarquees(){
   const nameVisible=!document.getElementById('message').classList.contains('l44-name-in-message');
   // Stable fixed geometry per viewport: no feedback from scrollHeight/animation.
   const desired=messageActive?captionH+(nameVisible?font*1.45:0)+font*1.55+46:Math.max(95,h.height*.25);
-  const feedH=Math.max(70,Math.min(available-promptH-12,desired));
-  const feedTop=upper+Math.max(0,(available-feedH-promptH-8)*.35);
+  const feedH=Math.max(70,Math.min(available-8,desired));
+  const feedTop=upper+Math.max(0,(lower-upper-feedH)*.5);
   home.style.setProperty('--level44-feed-top',feedTop+'px');
   home.style.setProperty('--level44-feed-height',feedH+'px');
   home.style.setProperty('--level44-prompt-top',Math.min(lower-promptH/2,feedTop+feedH+Math.max(8,(lower-feedTop-feedH)/2))+'px');
