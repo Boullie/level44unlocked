@@ -2019,6 +2019,21 @@ body>h1,body>.intro,body>.foot{display:none!important}
 /* A requested previous track is identified by a single bright star, not a word. */
 .music .playlist .history-request-tag{color:#ffe46b!important;font-size:1.05em!important;text-shadow:0 0 5px #ffe46b66!important}
 .music .playlist .history-requested{border-left:3px solid #ffe46b!important;background:rgba(255,228,107,.13)!important}
+
+/* Final TV alignment: align the TOP of arcade labels to the playlist frame, not its contents. */
+.tv.split-view .home .arcade-corners{top:var(--l44-music-top,12px)!important;margin:0!important;padding:0!important;line-height:1.15!important}
+/* Drop the two playlist header lines by 15px without shifting the UP NEXT panel. */
+.music.compact .music-header .music-kicker,.music.compact .music-header .eyebrow{position:relative!important;top:15px!important}
+/* Reserve breathing room between the message feed caption rule and name/emoji. */
+.home.showing-message .message-marquee{grid-template-rows:40px minmax(0,1fr)!important;padding-bottom:14px!important}
+.home.showing-message .message-marquee .caption{height:34px!important}
+.home.showing-message .message-marquee .msg{padding-top:12px!important;padding-bottom:12px!important}
+.home.showing-message .message-marquee .msg .name-line{margin-bottom:4px!important}
+/* Explicit distinct pink requester name; cyan text stays cyan. */
+.home.showing-message .message-marquee .msg #who,.tv.split-view .home.showing-message .message-marquee .msg #who{color:#ff77c7!important;-webkit-text-fill-color:#ff77c7!important;text-shadow:1px 1px 0 #200a30!important;opacity:1!important}
+/* Keep the vinyl and its pulse ring away from the UP NEXT frame. */
+.music.compact .record-deck{overflow:visible!important;z-index:2!important}
+.music.compact .record-rim{max-width:100%!important;max-height:100%!important}
 </style><link href="https://fonts.googleapis.com/css2?family=Jersey+10&family=Press+Start+2P&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet"></head><body><h1>★ LEVEL 44 UNLOCKED ★</h1><p class="intro">PARTY TV · ORIGINELE ARCADE LOOK · 20 UNIEKE ACHTERGRONDEN · 50 POWER-UPS</p><main class="layout"><section><div class="tv" id="tv"><canvas id="ambient" width="1280" height="720"></canvas><div class="scan"></div><div class="home" id="home"><div class="arcade-corners"><span>★ LEVEL 44 • PARTY ARCADE ★</span><span>● PARTY ONLINE</span></div><div class="hero-stack"><div class="achievement">★ ACHIEVEMENT UNLOCKED ★</div><div class="hero"><div class="topline"><span class="hero-first">LEVEL <span class="age">44</span></span><span class="hero-second">UNLOCKED!</span></div></div><div class="insertcake" id="cakePrompt">INSERT CAKE TO CONTINUE</div></div><div class="message-marquee"><div class="caption"><div class="ticker-track" aria-label="PARTY MESSAGE FEED"><span class="ticker-copy">PARTY MESSAGE FEED ★ PARTY MESSAGE FEED ★ PARTY MESSAGE FEED ★ PARTY MESSAGE FEED ★ </span><span class="ticker-copy" aria-hidden="true">PARTY MESSAGE FEED ★ PARTY MESSAGE FEED ★ PARTY MESSAGE FEED ★ PARTY MESSAGE FEED ★ </span></div></div><div class="insert" id="messagePrompt">✦ INSERT MESSAGE ✦</div><div class="msg" id="message"><div class="name-line"><span class="message-symbol" id="symbolBefore" aria-hidden="true">✦</span><div class="who" id="who"></div><span class="message-symbol" id="symbolAfter" aria-hidden="true">✦</span></div><div class="message-line"><div class="words" id="words"></div></div></div></div><div class="below-feed-prompt" id="belowFeedPrompt">INSERT CAKE TO CONTINUE</div><div class="scanplay"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJQAAACUAQAAAABdRz15AAABS0lEQVR4nM2WQW4kQQgEg5HvyQ/6/8/qHyQvyD3U2LK88sHLSOuqUyMRokigqfD1zOMvE/w/W1X1VPX00FXVS54SmvjiAiW7+N6ghIbK0O7SmgcMTQ/uH/l+bzOG0H4FL0YePFET73iVAn18Duje8EiSQCwrSRLveEokITtGZstLFBsb+0S644EJxiGJlrw3COlMirTrJ77fvFfCJnaQYm3jg5SN2qZpLeNDJ4MKQlnmr9JwiwZgUmJVzw/gvqqZG8PgF+jh6DRdZO30ILLlAMRiz0sIKLJIWPMISuzg2CzrjzxDlBNsadtvmgIqM4hObfWV5CCESMIL3qszSxVgPU+T5FkwVrTU9/w/DNOhBHi1v5x573NRWObvAdUAc92tKZb7xrtNui/f+F98P5+zb4ge3QI06/pL5EhRElj2x9F3/AzSoJW+9cv33T+Au/yGE9/wPgAAAABJRU5ErkJggg==" alt="QR-code voor gastbediening"><div><strong>SCAN &amp; PLAY</strong><span>🎵 Vraag je plaatje aan of voeg het toe aan de playlist!<small>💬 Stuur een bericht · ⚡ Drop een power-up</small></span></div></div></div><div class="music" id="music">
 <div class="music-bulbs" aria-hidden="true"></div>
 <div class="music-header"><div class="music-kicker">★ LEVEL 44 ★ PLAYER ONE RADIO ★</div><div class="eyebrow">♫ PARTY PLAYLIST ♫</div><div class="music-subtitle">NOW LOADING THE NEXT BANGER...</div></div>
@@ -2828,6 +2843,8 @@ function level44RefreshSongMarquees(){
 })();
 
 
+/* Measure panel-top alignment once per layout change. */
+(function(){const home=document.getElementById('home'),music=document.getElementById('music');if(!home||!music)return;let last='';function align(){if(!music.classList.contains('compact'))return;const offset=Math.max(0,music.getBoundingClientRect().top-home.getBoundingClientRect().top);const value=offset+'px';if(value!==last){home.style.setProperty('--l44-music-top',value);last=value}}window.addEventListener('resize',align);setInterval(align,1500);requestAnimationFrame(align)})();
 /* Measure real panel positions, not guessed flex heights. */
 (function(){
  const music=document.getElementById('music'),deck=music?.querySelector('.record-deck'),next=music?.querySelector('.nextsong'),badge=music?.querySelector('.playing-badge');
@@ -2839,13 +2856,13 @@ function level44RefreshSongMarquees(){
   const m=main.getBoundingClientRect(),n=next.getBoundingClientRect(),p=badge.getBoundingClientRect();
   // The deck is absolutely positioned relative to .music-main, NOT .music.
   // Previous Hits / Jam alter main's height; badge position is the lower boundary.
-  const clearance=Math.max(9,Math.min(20,m.height*.035));
-  const upper=Math.max(m.top,n.bottom+clearance);
-  const lower=Math.min(m.bottom,p.top-clearance);
+  const clearance=Math.max(18,Math.min(30,m.height*.07));
+  const upper=Math.max(m.top+clearance,n.bottom+clearance);
+  const lower=Math.min(m.bottom-clearance,p.top-clearance);
   const zone=Math.max(0,lower-upper);
-  const diameter=Math.max(0,Math.floor(Math.min(zone-2*clearance,m.width*.86,245)));
+  const diameter=Math.max(0,Math.floor(Math.min(zone-12,m.width*.78,195)));
   // Center the disc and its ripple source in the space between UP NEXT and NOW PLAYING.
-  const discTop=Math.max(0,(upper+lower)/2-m.top-diameter/2);
+  const discTop=Math.max(clearance,(upper+lower)/2-m.top-diameter/2);
   music.style.setProperty('--l44-disc-top',discTop+'px');
   music.style.setProperty('--vinyl-zone-top',Math.max(0,upper-m.top)+'px');
   music.style.setProperty('--vinyl-zone-height',zone+'px');
@@ -2869,7 +2886,7 @@ function level44RefreshSongMarquees(){
   const captionH=feed.querySelector('.caption')?.getBoundingClientRect().height||25;
   const nameVisible=!document.getElementById('message').classList.contains('l44-name-in-message');
   // Stable fixed geometry per viewport: no feedback from scrollHeight/animation.
-  const desired=messageActive?captionH+(nameVisible?font*1.15:0)+font*1.3+28:Math.max(95,h.height*.25);
+  const desired=messageActive?captionH+(nameVisible?font*1.45:0)+font*1.55+46:Math.max(95,h.height*.25);
   const feedH=Math.max(70,Math.min(available-promptH-12,desired));
   const feedTop=upper+Math.max(0,(available-feedH-promptH-8)*.35);
   home.style.setProperty('--level44-feed-top',feedTop+'px');
