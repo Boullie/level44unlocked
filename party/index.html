@@ -1980,6 +1980,10 @@ body>h1,body>.intro,body>.foot{display:none!important}
 .home.showing-message .message-marquee .msg #who,.home.showing-message .message-marquee .msg #words{line-height:1.1!important}
 .music .mystery-dancer .dancer-head{background:#ffae50!important;box-shadow:inset 0 0 0 4px #ffae50,4px 4px #18102b!important}
 .music .mystery-dancer .dancer-leg{background:#ffae50!important}
+
+/* Page-by-page messages: no costly marquee translations. */
+.home.showing-message .message-marquee #words,.home.showing-message .message-marquee #words.level44-long-message{animation:none!important;transform:none!important;white-space:pre-line!important;max-height:2.25em!important;line-height:1.1!important;overflow:hidden!important}
+.home.showing-message .message-marquee .msg .message-line{overflow:hidden!important}
 </style><link href="https://fonts.googleapis.com/css2?family=Jersey+10&family=Press+Start+2P&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet"></head><body><h1>★ LEVEL 44 UNLOCKED ★</h1><p class="intro">PARTY TV · ORIGINELE ARCADE LOOK · 20 UNIEKE ACHTERGRONDEN · 50 POWER-UPS</p><main class="layout"><section><div class="tv" id="tv"><canvas id="ambient" width="1280" height="720"></canvas><div class="scan"></div><div class="home" id="home"><div class="arcade-corners"><span>★ LEVEL 44 • PARTY ARCADE ★</span><span>● PARTY ONLINE</span></div><div class="hero-stack"><div class="achievement">★ ACHIEVEMENT UNLOCKED ★</div><div class="hero"><div class="topline"><span class="hero-first">LEVEL <span class="age">44</span></span><span class="hero-second">UNLOCKED!</span></div></div><div class="insertcake" id="cakePrompt">INSERT CAKE TO CONTINUE</div></div><div class="message-marquee"><div class="caption"><div class="ticker-track" aria-label="PARTY MESSAGE FEED"><span class="ticker-copy">PARTY MESSAGE FEED ★ PARTY MESSAGE FEED ★ PARTY MESSAGE FEED ★ PARTY MESSAGE FEED ★ </span><span class="ticker-copy" aria-hidden="true">PARTY MESSAGE FEED ★ PARTY MESSAGE FEED ★ PARTY MESSAGE FEED ★ PARTY MESSAGE FEED ★ </span></div></div><div class="insert" id="messagePrompt">✦ INSERT MESSAGE ✦</div><div class="msg" id="message"><div class="name-line"><span class="message-symbol" id="symbolBefore" aria-hidden="true">✦</span><div class="who" id="who"></div><span class="message-symbol" id="symbolAfter" aria-hidden="true">✦</span></div><div class="message-line"><div class="words" id="words"></div></div></div></div><div class="below-feed-prompt" id="belowFeedPrompt">INSERT CAKE TO CONTINUE</div><div class="scanplay"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJQAAACUAQAAAABdRz15AAABS0lEQVR4nM2WQW4kQQgEg5HvyQ/6/8/qHyQvyD3U2LK88sHLSOuqUyMRokigqfD1zOMvE/w/W1X1VPX00FXVS54SmvjiAiW7+N6ghIbK0O7SmgcMTQ/uH/l+bzOG0H4FL0YePFET73iVAn18Duje8EiSQCwrSRLveEokITtGZstLFBsb+0S644EJxiGJlrw3COlMirTrJ77fvFfCJnaQYm3jg5SN2qZpLeNDJ4MKQlnmr9JwiwZgUmJVzw/gvqqZG8PgF+jh6DRdZO30ILLlAMRiz0sIKLJIWPMISuzg2CzrjzxDlBNsadtvmgIqM4hObfWV5CCESMIL3qszSxVgPU+T5FkwVrTU9/w/DNOhBHi1v5x573NRWObvAdUAc92tKZb7xrtNui/f+F98P5+zb4ge3QI06/pL5EhRElj2x9F3/AzSoJW+9cv33T+Au/yGE9/wPgAAAABJRU5ErkJggg==" alt="QR-code voor gastbediening"><div><strong>SCAN &amp; PLAY</strong><span>🎵 Vraag je plaatje aan of voeg het toe aan de playlist!<small>💬 Stuur een bericht · ⚡ Drop een power-up</small></span></div></div></div><div class="music" id="music">
 <div class="music-bulbs" aria-hidden="true"></div>
 <div class="music-header"><div class="music-kicker">★ LEVEL 44 ★ PLAYER ONE RADIO ★</div><div class="eyebrow">♫ PARTY PLAYLIST ♫</div><div class="music-subtitle">NOW LOADING THE NEXT BANGER...</div></div>
@@ -2111,7 +2115,7 @@ function switchPlaylistSide(){level44AlternatePlaylistSide()}
 
 function enqueueMessage(sender,body){
  if(fullPlaylist)closeFullPlaylist();
- pendingMessages.push([sender,body]);
+ const item=[sender,body];item.level44Controller=true;item.level44Remaining=5;pendingMessages.push(item);
  lastGuestActivity=performance.now();
  updateQueueStatus();
  if(mode==='music'&&performance.now()>=nextMessageAt)playNextMessage();
@@ -2122,17 +2126,17 @@ function updateQueueStatus(){
 }
 function finishMessage(){
  if(mode!=='message')return;
- clearTimeout(messageRotationTimer);
+ clearTimeout(messageRotationTimer);clearInterval(level44PageTimer);level44PageVersion++;
  const completed=activeMessage;activeMessage=null;messageEnd=0;
  if(level44DeferredSideChange){level44DeferredSideChange=false;playlistSide=playlistSide==='right'?'left':'right'}
- if(completed?.level44Wish){
+ if(completed?.level44Wish||completed?.level44Controller){
   completed.level44Remaining--;
   if(completed.level44Remaining>0){
-   if(!pendingMessages.some(m=>!m.level44Wish)){
+   if(!pendingMessages.some(m=>!m.level44Wish&&!m.level44Controller)){
     const standard=messages[msgIndex++%messages.length];pendingMessages.push([standard[0],standard[1]]);
    }
    pendingMessages.push(completed);
-  }else if(completed.level44Ack){
+  }else if(completed.level44Wish&&completed.level44Ack){
    fetch('/.netlify/functions/spotify-now-playing',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({ack:completed.level44Ack})}).catch(()=>{});
   }
  }
@@ -2146,6 +2150,7 @@ function finishMessage(){
 }
 function playNextMessage(continueVisible=false){
  if((mode!=='music'&&!continueVisible)||!pendingMessages.length||(!continueVisible&&performance.now()<nextMessageAt))return;
+ clearInterval(level44PageTimer);level44PageVersion++;
  const m=pendingMessages.shift();activeMessage=m;
  const el=$('message');
  el.classList.remove('led-arriving','queue-switch');
@@ -2167,6 +2172,7 @@ function playNextMessage(continueVisible=false){
   if(window.level44FlapMessageId!==flapMessageId)return;
   const words=$('words'),value=messageText.toLocaleUpperCase('nl-BE');
   if(words.textContent!==value)return;
+  level44PaginateMessage(value);return;
   const guest=guestName.toLocaleUpperCase('nl-BE');
   const start=guest.length>1?value.indexOf(guest):-1;
   const end=start<0?-1:start+guest.length;
@@ -2192,32 +2198,32 @@ function playNextMessage(continueVisible=false){
 }
 
 /* Fit both the guest's name and message to the actual LED panel on this screen. */
+let level44PageTimer=0,level44PageVersion=0;
 function level44FitGuestMessage(){
  const home=document.getElementById('home'),frame=home?.querySelector('.message-marquee'),name=document.getElementById('who'),words=document.getElementById('words');
  if(!frame||!name||!words||!home.classList.contains('showing-message')||!frame.clientWidth)return;
- const prompt=document.getElementById('messagePrompt');
- const font=parseFloat(getComputedStyle(prompt).fontSize)||24;
+ const font=parseFloat(getComputedStyle(document.getElementById('messagePrompt')).fontSize)||24;
  home.style.setProperty('--level44-message-font',font+'px');
- const nameLine=name.closest('.name-line'),wordLine=words.closest('.message-line');
- if(!nameLine||!wordLine)return;
  for(const el of [name,words]){el.style.setProperty('font-size',font+'px','important');el.style.setProperty('line-height','1.1','important');}
- // The frame is positioned by the single layout owner, never resized by this function.
- const maxWidth=Math.max(100,frame.clientWidth-48);
- words.classList.remove('level44-long-message');
- words.style.setProperty('white-space','normal','important');
- words.style.setProperty('overflow-wrap','normal','important');
- words.style.setProperty('width',maxWidth+'px','important');
- words.style.removeProperty('animation');
- const lineHeight=font*1.1;
- const needsTicker=words.scrollHeight>lineHeight*2.35||words.scrollWidth>maxWidth+2;
- if(needsTicker){
-  words.classList.add('level44-long-message');
-  words.style.setProperty('white-space','nowrap','important');
-  words.style.setProperty('overflow','visible','important');
-  const distance=Math.max(0,words.scrollWidth-maxWidth+22);
-  words.style.setProperty('--wish-scroll-x',-distance+'px');
-  words.style.setProperty('--wish-scroll-time',Math.max(12,distance/38)+'s');
- }else{words.style.setProperty('overflow','visible','important')}
+}
+function level44PaginateMessage(text){
+ clearInterval(level44PageTimer);level44PageTimer=0;const version=++level44PageVersion;
+ const words=document.getElementById('words'),frame=document.querySelector('.home .message-marquee');
+ if(!words||!frame)return;
+ const font=parseFloat(getComputedStyle(document.getElementById('messagePrompt')).fontSize)||24;
+ const style=getComputedStyle(words),canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');
+ ctx.font=style.fontWeight+' '+font+'px '+style.fontFamily;
+ const limit=Math.max(110,frame.clientWidth-65),lines=[];let line='';
+ for(const token of text.split(/\\s+/u)){
+  const next=line?line+' '+token:token;
+  if(ctx.measureText(next).width>limit&&line){lines.push(line);line=token}else line=next;
+ }
+ if(line)lines.push(line);
+ const pages=[];for(let i=0;i<lines.length;i+=2)pages.push(lines.slice(i,i+2).join('\\n'));
+ if(!pages.length)pages.push(text);
+ const render=(i)=>{if(version!==level44PageVersion)return;words.textContent=pages[i];words.style.setProperty('white-space','pre-line','important');words.style.setProperty('overflow','hidden','important');words.classList.remove('level44-long-message')};
+ render(0);
+ if(pages.length>1){let page=0;const duration=Math.max(7000,Math.min(30000,5000+text.length*135));level44PageTimer=setInterval(()=>{if(version!==level44PageVersion||!document.getElementById('home').classList.contains('showing-message')){clearInterval(level44PageTimer);return}page=(page+1)%pages.length;render(page)},Math.max(2400,duration/pages.length))}
 }
 window.addEventListener('resize',()=>requestAnimationFrame(level44FitGuestMessage));
 function showMessage(){const m=messages[msgIndex++%messages.length];enqueueMessage(m[0],m[1])}
@@ -2472,7 +2478,8 @@ function drawAmbient(t,now){
  mainCtx.fillStyle="rgba(5,4,24,0.20)";
  mainCtx.fillRect(0,0,W,H);
 }
-function tick(now){let t=now/1000;let dt=Math.min(.1,(now-lastFrame)/1000||0);lastFrame=now;drawAmbient(t,now);if(mode==='power'&&powerEnd&&now>=powerEnd)finishPowerUp();if(mode==='message'&&now>=messageEnd)finishMessage();if(mode==='music'&&pendingMessages.length&&now>=nextMessageAt&&!level44ActionQueue.length)playNextMessage();if(introEnd&&now>=introEnd){introEnd=0;updateLayers()}if(now-lastPromptAt>=6500){lastPromptAt=now;rotateMessagePrompt()}if(now-lastCakeAt>=9500){lastCakeAt=now;rotateCakePrompt()}if($('autobg').checked&&now-lastBg>=900000)nextBackground();if($('automsg').checked&&now-lastQueuedDemo>=12000){lastQueuedDemo=now;showMessage()}if(auto&&now>=autoAt){autoAt=now+14000;if(mode==='music'&&!pendingMessages.length)powerUp(Object.keys(META)[Math.floor(Math.random()*10)])}if(level44ActionQueue.length&&mode==='music'){powerUp(level44ActionQueue.shift(),true)}if(now-level44LastGuestMessageAt>=7200000&&now-level44LastJokeAt>=600000&&mode==='music'&&!pendingMessages.length&&!fullPlaylist){level44LastJokeAt=now;const joke=level44Jokes[level44JokeIndex++%level44Jokes.length];enqueueMessage(joke[0],joke[1])}if($('idlepower').checked&&mode==='music'&&!fullPlaylist&&!pendingMessages.length&&!activeMessage&&now-lastIdlePower>=1200000){powerUp(Object.keys(META)[Math.floor(Math.random()*10)],true)}if(fullPlaylist&&fullPlaylistUntil>0&&now>=fullPlaylistUntil)closeFullPlaylist();if($('autofull').checked&&mode==='music'&&!fullPlaylist&&!pendingMessages.length&&now-lastFullPlaylist>=720000)openFullPlaylist();let fraction=mode==='power'?1:mode==='message'?Math.max(0,(messageEnd-now)/8000):0;$('progress').style.width=(fraction*100)+'%';requestAnimationFrame(tick)}
+let level44LastAmbientPaint=0;
+function tick(now){let t=now/1000;let dt=Math.min(.1,(now-lastFrame)/1000||0);lastFrame=now;if(now-level44LastAmbientPaint>=33){drawAmbient(t,now);level44LastAmbientPaint=now;}if(mode==='power'&&powerEnd&&now>=powerEnd)finishPowerUp();if(mode==='message'&&now>=messageEnd)finishMessage();if(mode==='music'&&pendingMessages.length&&now>=nextMessageAt&&!level44ActionQueue.length)playNextMessage();if(introEnd&&now>=introEnd){introEnd=0;updateLayers()}if(now-lastPromptAt>=6500){lastPromptAt=now;rotateMessagePrompt()}if(now-lastCakeAt>=9500){lastCakeAt=now;rotateCakePrompt()}if($('autobg').checked&&now-lastBg>=900000)nextBackground();if($('automsg').checked&&now-lastQueuedDemo>=12000){lastQueuedDemo=now;showMessage()}if(auto&&now>=autoAt){autoAt=now+14000;if(mode==='music'&&!pendingMessages.length)powerUp(Object.keys(META)[Math.floor(Math.random()*10)])}if(level44ActionQueue.length&&mode==='music'){powerUp(level44ActionQueue.shift(),true)}if(now-level44LastGuestMessageAt>=7200000&&now-level44LastJokeAt>=600000&&mode==='music'&&!pendingMessages.length&&!fullPlaylist){level44LastJokeAt=now;const joke=level44Jokes[level44JokeIndex++%level44Jokes.length];enqueueMessage(joke[0],joke[1])}if($('idlepower').checked&&mode==='music'&&!fullPlaylist&&!pendingMessages.length&&!activeMessage&&now-lastIdlePower>=1200000){powerUp(Object.keys(META)[Math.floor(Math.random()*10)],true)}if(fullPlaylist&&fullPlaylistUntil>0&&now>=fullPlaylistUntil)closeFullPlaylist();if($('autofull').checked&&mode==='music'&&!fullPlaylist&&!pendingMessages.length&&now-lastFullPlaylist>=720000)openFullPlaylist();let fraction=mode==='power'?1:mode==='message'?Math.max(0,(messageEnd-now)/8000):0;$('progress').style.width=(fraction*100)+'%';requestAnimationFrame(tick)}
 nextBackground();updateLayers();requestAnimationFrame(tick);
 
 renderPreviousHits();
@@ -2824,7 +2831,6 @@ function level44RefreshSongMarquees(){
  }
  const watcher=new MutationObserver(()=>{
   const value=words.textContent||'';if(words.dataset.lastMessage===value)return;words.dataset.lastMessage=value;
-  words.classList.remove('level44-long-message');
   requestAnimationFrame(layout);
  });watcher.observe(words,{childList:true,characterData:true,subtree:true});
  const ro=new ResizeObserver(()=>requestAnimationFrame(layout));ro.observe(home);ro.observe(hero);ro.observe(qr);
