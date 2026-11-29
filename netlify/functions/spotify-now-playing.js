@@ -46,7 +46,8 @@ exports.handler=async(event)=>{
     const active=await ws.get('active',{type:'json'});
     const playKey=trackId+':'+String(data.timestamp||'');
     if(active?.playKey===playKey){
-     wish=active.done?null:active.wish;
+     // Keep request metadata visible for the entire playback, even after cooldown begins.
+     wish=active.wish||null;
      // Ten seconds of actual Spotify playback starts the cooldown, regardless of TV message rotation.
      if(!active.done&&Number(data.progress_ms)>=10000){
       const wishes=await ws.get('wishes',{type:'json'})||[];
