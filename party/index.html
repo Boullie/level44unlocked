@@ -2115,6 +2115,19 @@ body>h1,body>.intro,body>.foot{display:none!important}
 /* Always show a clear, high-contrast marker for a recognized requested song. */
 .music .playing-badge .level44-now-request{display:inline-block;margin-left:9px;color:#ffff00!important;font-size:1.15em!important;font-weight:1000!important;text-shadow:0 0 5px #ff00aa,0 0 9px #ffff00!important;vertical-align:middle}
 .music .playlist .history-requested::after{content:'💖'!important}
+
+/* Compact history is strictly three visible entries, including during transitions. */
+.music.compact .playlist #playlist>.history-entry:nth-child(n+4){display:none!important}
+/* Reserve a dedicated heart column; text may truncate but cannot slide behind it. */
+.music .playlist .history-requested{position:relative!important;display:flex!important;min-width:0!important;padding-right:clamp(29px,3vw,40px)!important}
+.music .playlist .history-requested .history-meta{min-width:0!important;flex:1 1 auto!important;overflow:hidden!important}
+.music .playlist .history-requested .history-song,.music .playlist .history-requested .history-artist{max-width:100%!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;display:block!important}
+.music .playlist .history-requested::after{right:5px!important;top:50%!important;transform:translateY(-50%)!important;pointer-events:none!important}
+/* Remove all glow from the NOW PLAYING heart, keeping its native emoji colours. */
+.music .playing-badge .level44-now-request{filter:none!important;text-shadow:none!important;box-shadow:none!important;background:none!important;color:inherit!important}
+/* Put the record AND its pulse source at the measured midpoint of UP NEXT and NOW PLAYING. */
+.music.compact .record-deck{top:var(--l44-disc-top,28%)!important;height:var(--compact-record-size,100px)!important;overflow:visible!important}
+.music.compact .record-rim{width:var(--compact-record-size,100px)!important;height:var(--compact-record-size,100px)!important;max-height:none!important}
 </style><link href="https://fonts.googleapis.com/css2?family=Jersey+10&family=Press+Start+2P&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet"></head><body><h1>★ LEVEL 44 UNLOCKED ★</h1><p class="intro">PARTY TV · ORIGINELE ARCADE LOOK · 20 UNIEKE ACHTERGRONDEN · 50 POWER-UPS</p><main class="layout"><section><div class="tv" id="tv"><canvas id="ambient" width="1280" height="720"></canvas><div class="scan"></div><div class="home" id="home"><div class="arcade-corners"><span>★ LEVEL 44 • PARTY ARCADE ★</span><span>● PARTY ONLINE</span></div><div class="hero-stack"><div class="achievement">★ ACHIEVEMENT UNLOCKED ★</div><div class="hero"><div class="topline"><span class="hero-first">LEVEL <span class="age">44</span></span><span class="hero-second">UNLOCKED!</span></div></div><div class="insertcake" id="cakePrompt">INSERT CAKE TO CONTINUE</div></div><div class="message-marquee"><div class="caption"><div class="ticker-track" aria-label="PARTY MESSAGE FEED"><span class="ticker-copy">PARTY MESSAGE FEED ★ PARTY MESSAGE FEED ★ PARTY MESSAGE FEED ★ PARTY MESSAGE FEED ★ </span><span class="ticker-copy" aria-hidden="true">PARTY MESSAGE FEED ★ PARTY MESSAGE FEED ★ PARTY MESSAGE FEED ★ PARTY MESSAGE FEED ★ </span></div></div><div class="insert" id="messagePrompt">✦ INSERT MESSAGE ✦</div><div class="msg" id="message"><div class="name-line"><span class="message-symbol" id="symbolBefore" aria-hidden="true">✦</span><div class="who" id="who"></div><span class="message-symbol" id="symbolAfter" aria-hidden="true">✦</span></div><div class="message-line"><div class="words" id="words"></div></div></div></div><div class="below-feed-prompt" id="belowFeedPrompt">INSERT CAKE TO CONTINUE</div><div class="scanplay"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJQAAACUAQAAAABdRz15AAABS0lEQVR4nM2WQW4kQQgEg5HvyQ/6/8/qHyQvyD3U2LK88sHLSOuqUyMRokigqfD1zOMvE/w/W1X1VPX00FXVS54SmvjiAiW7+N6ghIbK0O7SmgcMTQ/uH/l+bzOG0H4FL0YePFET73iVAn18Duje8EiSQCwrSRLveEokITtGZstLFBsb+0S644EJxiGJlrw3COlMirTrJ77fvFfCJnaQYm3jg5SN2qZpLeNDJ4MKQlnmr9JwiwZgUmJVzw/gvqqZG8PgF+jh6DRdZO30ILLlAMRiz0sIKLJIWPMISuzg2CzrjzxDlBNsadtvmgIqM4hObfWV5CCESMIL3qszSxVgPU+T5FkwVrTU9/w/DNOhBHi1v5x573NRWObvAdUAc92tKZb7xrtNui/f+F98P5+zb4ge3QI06/pL5EhRElj2x9F3/AzSoJW+9cv33T+Au/yGE9/wPgAAAABJRU5ErkJggg==" alt="QR-code voor gastbediening"><div><strong>SCAN &amp; PLAY</strong><span>🎵 Voeg zelf je favoriete nummer toe aan de playlist!<small>💬 Stuur een bericht · ⚡ Drop een power-up</small></span></div></div></div><div class="music" id="music">
 <div class="music-bulbs" aria-hidden="true"></div>
 <div class="music-header"><div class="music-kicker">★ LEVEL 44 ★ PLAYER ONE RADIO ★</div><div class="eyebrow">♫ PARTY PLAYLIST ♫</div><div class="music-subtitle">NOW LOADING THE NEXT BANGER...</div></div>
@@ -2389,6 +2402,8 @@ function updateLayers(){
  $('music').classList.toggle('showcase',big);
  $('music').classList.toggle('compact',compact);
  $('music').classList.toggle('left-side',playlistSide==='left');
+ // Re-render when switching compact/full layout so compact never inherits extra rows.
+ requestAnimationFrame(()=>liveHistoryRender(false));
  $('music').classList.remove('mini');
  $('music').style.display=(!p&&showHitParade)?'flex':'none';if(compact||big)requestAnimationFrame(()=>{fitRecordToSong();requestAnimationFrame(fitRecordToSong)});
  $('hitparade').textContent=showHitParade?'⌂ VERBERG PLAYLIST':'♫ TOON PLAYLIST';
@@ -2668,7 +2683,7 @@ function liveHistoryRender(animate=false){
  const list=$('playlist');if(!list)return;
  const cap=list.closest('.music')?.classList.contains('compact')?3:level44HistoryCapacity();
  const records=liveHistory.slice(0,cap);if(list.closest('.music')?.classList.contains('compact'))list.closest('.playlist')?.style.setProperty('--compact-history-count',String(Math.max(1,records.length)));
- const markup=records.length?records.map((x,i)=>'<div class="history-entry'+(x.requested?' history-requested':'')+'" data-history-key="'+escapeHtml(x.key||x.title+'|'+x.artist)+'"><span class="history-number">'+String(i+1).padStart(2,'0')+'. </span><div class="history-meta"><span class="history-song">'+escapeHtml(x.title)+(x.requested?' <span class="history-request-tag" title="Aangevraagd door '+escapeHtml(x.requestedBy||'een gast')+'">💖</span>':'')+'</span><span class="history-artist">'+escapeHtml(x.artist)+'</span></div></div>').join(''):'<div class="history-entry">NOG GEEN VORIGE NUMMERS</div>';
+ const markup=records.length?records.map((x,i)=>'<div class="history-entry'+(x.requested?' history-requested':'')+'" data-history-key="'+escapeHtml(x.key||x.title+'|'+x.artist)+'"><span class="history-number">'+String(i+1).padStart(2,'0')+'. </span><div class="history-meta"><span class="history-song">'+escapeHtml(x.title)+'</span><span class="history-artist">'+escapeHtml(x.artist)+'</span></div></div>').join(''):'<div class="history-entry">NOG GEEN VORIGE NUMMERS</div>';
  clearTimeout(level44HistoryAnimationTimer);
  if(!animate||!list.children.length){list.innerHTML=markup;return}
  const old=[...list.children],oldRects=new Map(old.map(el=>[el.dataset.historyKey,el.getBoundingClientRect()]));
