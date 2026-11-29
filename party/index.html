@@ -2257,9 +2257,9 @@ function powerStageHTML(source){
  canvas{display:block!important;position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:contain!important;border:0!important;margin:0!important}
  #buttons,#scenes,#tag,#caption,#replay,#next,#auto{display:none!important}`;
  const completion='<script>window.__level44SceneSerial=null;window.__level44SceneDone=false;window.__level44SceneFinish=function(){if(window.__level44SceneSerial!==null&&!window.__level44SceneDone){window.__level44SceneDone=true;parent.postMessage({type:"level44-scene-finished",serial:window.__level44SceneSerial},"*")}};window.addEventListener("message",function(e){if(e.data&&e.data.type==="level44-start-scene"){window.__level44SceneSerial=e.data.serial;window.__level44SceneDone=false}});<\/script>';
- let instrumented=source.replace(/if\(t>7(?:\.1|\.2|\.5)?\)\{start=now;/g,m=>m.replace('start=now;','window.__level44SceneFinish?.();start=now;'));
+ let instrumented=source.replace(/if\(t>7(?:\.1|\.2|\.5)?\)\{start=now;/g,m=>m.replace('start=now;','window.__level44SceneFinish?.();return;'));
  instrumented=instrumented.replace('if(t>=6&&!ended){ended=true;', 'if(t>=6&&!ended){window.__level44SceneFinish?.();ended=true;');
- instrumented=instrumented.replace('let t=((now-start)/1000)%8;','let t=((now-start)/1000)%8;if((now-start)/1000>=8)window.__level44SceneFinish?.();');
+ instrumented=instrumented.replace('let t=((now-start)/1000)%8;','let t=((now-start)/1000)%8;if((now-start)/1000>=8){window.__level44SceneFinish?.();return;}');
  return instrumented.replace(/<\/head>/i,'<style>'+css+'</style></head>').replace(/<\/body>/i,completion+'</body>');
 }
 const level44PowerDurations={confetti:10500,cheer:9500,dance:11500,levelup:9500,heart:11000,boss:12500,fireworks:12000,laser:11500,jackpot:10000,glitch:9000};
@@ -2282,7 +2282,7 @@ function powerUp(k,spontaneous=false){
    const doc=frame.contentDocument;
    const root=doc?.getElementById('buttons')||doc?.getElementById('scenes');
    const buttons=root?[...root.querySelectorAll('button')]:[];
-   if(buttons[idx]){buttons[idx].click();frame.contentWindow.postMessage({type:'level44-start-scene',serial},'*')}else{console.warn('Power-up scene button missing',k,idx);finishPowerUp()};
+   if(buttons[idx]){frame.contentWindow.postMessage({type:'level44-start-scene',serial},'*');buttons[idx].click()}else{console.warn('Power-up scene button missing',k,idx);finishPowerUp()};
   }catch(e){console.warn('Power-up scene:',e)}
  };
  frame.srcdoc=powerStageHTML(LABS[k]);
