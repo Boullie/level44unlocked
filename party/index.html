@@ -1952,6 +1952,18 @@ body>h1,body>.intro,body>.foot{display:none!important}
 .home.showing-message .message-marquee .msg #words:not(.level44-long-message){white-space:normal!important;overflow-wrap:normal!important;word-break:normal!important}
 .home.showing-message .message-marquee .msg #words.level44-long-message{white-space:nowrap!important;overflow:hidden!important;display:block!important;width:100%!important}
 .home.showing-message .message-marquee .msg #words.level44-long-message .l44-flap-char{animation:l44-flap-arrive .52s steps(2,end) both,level44WishTicker var(--wish-scroll-time,14s) linear infinite alternate!important}
+
+/* LED feed: prompt-sized letters, two lines maximum, no vertical clipping. */
+.home.showing-message .message-marquee .msg{gap:0!important;align-content:center!important;justify-content:center!important;padding:0 12px!important}
+.home.showing-message .message-marquee .msg .name-line{margin:0!important;padding:0!important;line-height:1.12!important;flex-shrink:0!important}
+.home.showing-message .message-marquee .msg .message-line{margin:0!important;padding:0!important;min-height:0!important;max-height:2.35em!important;overflow:hidden!important;display:block!important}
+.home.showing-message .message-marquee .msg #who,
+.home.showing-message .message-marquee .msg #words{font-size:var(--level44-message-font,24px)!important;line-height:1.12!important;margin:0!important;padding:0!important;letter-spacing:.025em!important}
+.home.showing-message .message-marquee .msg #words:not(.level44-long-message){display:block!important;max-height:2.3em!important;overflow:hidden!important}
+.home.showing-message .message-marquee .msg #words.level44-long-message{white-space:nowrap!important;overflow:visible!important;max-width:none!important;animation:level44-wish-ticker var(--wish-scroll-time,16s) linear infinite alternate!important}
+@keyframes level44-wish-ticker{0%,8%{transform:translateX(0)}92%,100%{transform:translateX(var(--wish-scroll-x,0px))}}
+/* Tight retro shadow: register close to the glyphs. */
+.music .eyebrow,.music .music-kicker,.music .track,.music .artist,.music .nextsong strong,.music .history-song,.music .history-artist{ text-shadow:1px 1px 0 #b42d7d,2px 2px 0 #145b70!important }
 </style><link href="https://fonts.googleapis.com/css2?family=Jersey+10&family=Press+Start+2P&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet"></head><body><h1>★ LEVEL 44 UNLOCKED ★</h1><p class="intro">PARTY TV · ORIGINELE ARCADE LOOK · 20 UNIEKE ACHTERGRONDEN · 50 POWER-UPS</p><main class="layout"><section><div class="tv" id="tv"><canvas id="ambient" width="1280" height="720"></canvas><div class="scan"></div><div class="home" id="home"><div class="arcade-corners"><span>★ LEVEL 44 • PARTY ARCADE ★</span><span>● PARTY ONLINE</span></div><div class="hero-stack"><div class="achievement">★ ACHIEVEMENT UNLOCKED ★</div><div class="hero"><div class="topline"><span class="hero-first">LEVEL <span class="age">44</span></span><span class="hero-second">UNLOCKED!</span></div></div><div class="insertcake" id="cakePrompt">INSERT CAKE TO CONTINUE</div></div><div class="message-marquee"><div class="caption"><div class="ticker-track" aria-label="PARTY MESSAGE FEED"><span class="ticker-copy">PARTY MESSAGE FEED ★ PARTY MESSAGE FEED ★ PARTY MESSAGE FEED ★ PARTY MESSAGE FEED ★ </span><span class="ticker-copy" aria-hidden="true">PARTY MESSAGE FEED ★ PARTY MESSAGE FEED ★ PARTY MESSAGE FEED ★ PARTY MESSAGE FEED ★ </span></div></div><div class="insert" id="messagePrompt">✦ INSERT MESSAGE ✦</div><div class="msg" id="message"><div class="name-line"><span class="message-symbol" id="symbolBefore" aria-hidden="true">✦</span><div class="who" id="who"></div><span class="message-symbol" id="symbolAfter" aria-hidden="true">✦</span></div><div class="message-line"><div class="words" id="words"></div></div></div></div><div class="below-feed-prompt" id="belowFeedPrompt">INSERT CAKE TO CONTINUE</div><div class="scanplay"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJQAAACUAQAAAABdRz15AAABS0lEQVR4nM2WQW4kQQgEg5HvyQ/6/8/qHyQvyD3U2LK88sHLSOuqUyMRokigqfD1zOMvE/w/W1X1VPX00FXVS54SmvjiAiW7+N6ghIbK0O7SmgcMTQ/uH/l+bzOG0H4FL0YePFET73iVAn18Duje8EiSQCwrSRLveEokITtGZstLFBsb+0S644EJxiGJlrw3COlMirTrJ77fvFfCJnaQYm3jg5SN2qZpLeNDJ4MKQlnmr9JwiwZgUmJVzw/gvqqZG8PgF+jh6DRdZO30ILLlAMRiz0sIKLJIWPMISuzg2CzrjzxDlBNsadtvmgIqM4hObfWV5CCESMIL3qszSxVgPU+T5FkwVrTU9/w/DNOhBHi1v5x573NRWObvAdUAc92tKZb7xrtNui/f+F98P5+zb4ge3QI06/pL5EhRElj2x9F3/AzSoJW+9cv33T+Au/yGE9/wPgAAAABJRU5ErkJggg==" alt="QR-code voor gastbediening"><div><strong>SCAN &amp; PLAY</strong><span>🎵 Vraag je plaatje aan of voeg het toe aan de playlist!<small>💬 Stuur een bericht · ⚡ Drop een power-up</small></span></div></div></div><div class="music" id="music">
 <div class="music-bulbs" aria-hidden="true"></div>
 <div class="music-header"><div class="music-kicker">★ LEVEL 44 ★ PLAYER ONE RADIO ★</div><div class="eyebrow">♫ PARTY PLAYLIST ♫</div><div class="music-subtitle">NOW LOADING THE NEXT BANGER...</div></div>
@@ -2169,7 +2181,8 @@ function level44FitGuestMessage(){
  if(!frame||!name||!words||!home.classList.contains('showing-message')||!frame.clientWidth)return;
  const prompt=document.getElementById('messagePrompt');
  const promptSize=parseFloat(getComputedStyle(prompt).fontSize)||24;
- const font=Math.max(16,Math.min(38,promptSize));
+ const font=promptSize;
+ home.style.setProperty('--level44-message-font',font+'px');
  for(const el of [name,words]){el.style.setProperty('font-size',font+'px','important');el.style.setProperty('line-height','1.12','important');}
  const nameLine=name.closest('.name-line'),wordLine=words.closest('.message-line'),hero=home.querySelector('.hero-stack'),qr=home.querySelector('.scanplay');
  if(!nameLine||!wordLine||!hero||!qr)return;
@@ -2186,7 +2199,7 @@ function level44FitGuestMessage(){
  }else{words.style.setProperty('overflow','visible','important')}
  const h=home.getBoundingClientRect(),upper=hero.getBoundingClientRect().bottom-h.top+12,lower=qr.getBoundingClientRect().top-h.top-22;
  const caption=frame.querySelector('.caption'),captionHeight=caption?.getBoundingClientRect().height||25;
- const contentHeight=captionHeight+Math.max(font*1.25,nameLine.scrollHeight)+Math.min(font*2.4,wordLine.scrollHeight)+28;
+ const contentHeight=captionHeight+Math.max(font*1.15,nameLine.scrollHeight)+Math.min(font*2.25,wordLine.scrollHeight)+12;
  const maxHeight=Math.max(80,lower-upper),height=Math.min(maxHeight,Math.max(110,contentHeight));
  home.style.setProperty('--level44-feed-top',(upper+Math.max(0,(maxHeight-height)*.4))+'px');
  home.style.setProperty('--level44-feed-height',height+'px');
@@ -2779,7 +2792,7 @@ function level44RefreshSongMarquees(){
   const upper=Math.max(0,title.bottom-h.top+Math.max(8,h.height*.018));
   const lower=Math.min(h.height*.83,qrRect.top-h.top-Math.max(30,h.height*.055));
   const available=Math.max(80,lower-upper),promptH=Math.max(20,prompt.getBoundingClientRect().height);
-  const messageActive=home.classList.contains('showing-message');const content=document.getElementById('message');const desired=messageActive?Math.max(h.height*.24,(content?.scrollHeight||0)+48):h.height*.25;const feedH=Math.max(70,Math.min(available-promptH-12,Math.max(95,desired)));
+  const messageActive=home.classList.contains('showing-message');const content=document.getElementById('message');const desired=messageActive?Math.max(h.height*.24,(content?.scrollHeight||0)+20):h.height*.25;const feedH=Math.max(70,Math.min(available-promptH-12,Math.max(95,desired)));
   const feedTop=upper+Math.max(0,(available-feedH-promptH-8)*.35);
   home.style.setProperty('--level44-feed-top',feedTop+'px');
   home.style.setProperty('--level44-feed-height',feedH+'px');
@@ -2790,7 +2803,7 @@ function level44RefreshSongMarquees(){
  const watcher=new MutationObserver(()=>{
   const value=words.textContent||'';if(words.dataset.lastMessage===value)return;words.dataset.lastMessage=value;
   words.classList.remove('level44-long-message');words.textContent=value;
-  if(value.length>55){const span=document.createElement('span');span.textContent=value;words.replaceChildren(span);words.classList.add('level44-long-message')}
+  if(value.length>95){const span=document.createElement('span');span.textContent=value;words.replaceChildren(span);words.classList.add('level44-long-message')}
   requestAnimationFrame(layout);
  });watcher.observe(words,{childList:true,characterData:true,subtree:true});
  const ro=new ResizeObserver(()=>requestAnimationFrame(layout));ro.observe(home);ro.observe(hero);ro.observe(qr);
