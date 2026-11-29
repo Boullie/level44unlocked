@@ -2921,8 +2921,7 @@ function level44RefreshSongMarquees(){
  function layout(){
   const h=home.getBoundingClientRect(),title=hero.getBoundingClientRect(),qrRect=qr.getBoundingClientRect();
   const upper=Math.max(0,title.bottom-h.top+Math.max(8,h.height*.018));
-  const cake=document.getElementById('cakePrompt');const cakeRect=cake?.getBoundingClientRect();
-  const lower=Math.min(h.height*.83,(cakeRect?.top||qrRect.top)-h.top-Math.max(12,h.height*.018));
+  const lower=Math.min(h.height*.83,qrRect.top-h.top-Math.max(30,h.height*.055));
   const available=Math.max(80,lower-upper),promptH=Math.max(20,prompt.getBoundingClientRect().height);
   const messageActive=home.classList.contains('showing-message');
   const font=parseFloat(getComputedStyle(document.getElementById('messagePrompt')).fontSize)||24;
