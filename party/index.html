@@ -2128,6 +2128,18 @@ body>h1,body>.intro,body>.foot{display:none!important}
 /* Put the record AND its pulse source at the measured midpoint of UP NEXT and NOW PLAYING. */
 .music.compact .record-deck{top:var(--l44-disc-top,28%)!important;height:var(--compact-record-size,100px)!important;overflow:visible!important}
 .music.compact .record-rim{width:var(--compact-record-size,100px)!important;height:var(--compact-record-size,100px)!important;max-height:none!important}
+
+/* No decorative stars on either side of the guest name/message. */
+.home .message-marquee #symbolBefore,.home .message-marquee #symbolAfter{display:none!important}
+/* Only three joyful, undimmed colours in the large and compact playlist. */
+.music .music-bulbs,.music.compact .music-bulbs,.music.showcase .music-bulbs{
+ background:repeating-linear-gradient(90deg,#00ffff 0 9px,transparent 9px 23px,#ff00ff 23px 32px,transparent 32px 46px,#ffff00 46px 55px,transparent 55px 69px)!important;
+ opacity:1!important;filter:none!important;animation:none!important;
+ mix-blend-mode:normal!important;isolation:isolate!important;
+ box-shadow:none!important;
+}
+/* No tinting overlay is allowed on the LED row. */
+.music .music-bulbs::before,.music .music-bulbs::after{display:none!important;content:none!important}
 </style><link href="https://fonts.googleapis.com/css2?family=Jersey+10&family=Press+Start+2P&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet"></head><body><h1>★ LEVEL 44 UNLOCKED ★</h1><p class="intro">PARTY TV · ORIGINELE ARCADE LOOK · 20 UNIEKE ACHTERGRONDEN · 50 POWER-UPS</p><main class="layout"><section><div class="tv" id="tv"><canvas id="ambient" width="1280" height="720"></canvas><div class="scan"></div><div class="home" id="home"><div class="arcade-corners"><span>★ LEVEL 44 • PARTY ARCADE ★</span><span>● PARTY ONLINE</span></div><div class="hero-stack"><div class="achievement">★ ACHIEVEMENT UNLOCKED ★</div><div class="hero"><div class="topline"><span class="hero-first">LEVEL <span class="age">44</span></span><span class="hero-second">UNLOCKED!</span></div></div><div class="insertcake" id="cakePrompt">INSERT CAKE TO CONTINUE</div></div><div class="message-marquee"><div class="caption"><div class="ticker-track" aria-label="PARTY MESSAGE FEED"><span class="ticker-copy">PARTY MESSAGE FEED ★ PARTY MESSAGE FEED ★ PARTY MESSAGE FEED ★ PARTY MESSAGE FEED ★ </span><span class="ticker-copy" aria-hidden="true">PARTY MESSAGE FEED ★ PARTY MESSAGE FEED ★ PARTY MESSAGE FEED ★ PARTY MESSAGE FEED ★ </span></div></div><div class="insert" id="messagePrompt">✦ INSERT MESSAGE ✦</div><div class="msg" id="message"><div class="name-line"><span class="message-symbol" id="symbolBefore" aria-hidden="true">✦</span><div class="who" id="who"></div><span class="message-symbol" id="symbolAfter" aria-hidden="true">✦</span></div><div class="message-line"><div class="words" id="words"></div></div></div></div><div class="below-feed-prompt" id="belowFeedPrompt">INSERT CAKE TO CONTINUE</div><div class="scanplay"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJQAAACUAQAAAABdRz15AAABS0lEQVR4nM2WQW4kQQgEg5HvyQ/6/8/qHyQvyD3U2LK88sHLSOuqUyMRokigqfD1zOMvE/w/W1X1VPX00FXVS54SmvjiAiW7+N6ghIbK0O7SmgcMTQ/uH/l+bzOG0H4FL0YePFET73iVAn18Duje8EiSQCwrSRLveEokITtGZstLFBsb+0S644EJxiGJlrw3COlMirTrJ77fvFfCJnaQYm3jg5SN2qZpLeNDJ4MKQlnmr9JwiwZgUmJVzw/gvqqZG8PgF+jh6DRdZO30ILLlAMRiz0sIKLJIWPMISuzg2CzrjzxDlBNsadtvmgIqM4hObfWV5CCESMIL3qszSxVgPU+T5FkwVrTU9/w/DNOhBHi1v5x573NRWObvAdUAc92tKZb7xrtNui/f+F98P5+zb4ge3QI06/pL5EhRElj2x9F3/AzSoJW+9cv33T+Au/yGE9/wPgAAAABJRU5ErkJggg==" alt="QR-code voor gastbediening"><div><strong>SCAN &amp; PLAY</strong><span>🎵 Voeg zelf je favoriete nummer toe aan de playlist!<small>💬 Stuur een bericht · ⚡ Drop een power-up</small></span></div></div></div><div class="music" id="music">
 <div class="music-bulbs" aria-hidden="true"></div>
 <div class="music-header"><div class="music-kicker">★ LEVEL 44 ★ PLAYER ONE RADIO ★</div><div class="eyebrow">♫ PARTY PLAYLIST ♫</div><div class="music-subtitle">NOW LOADING THE NEXT BANGER...</div></div>
@@ -2330,8 +2342,7 @@ function playNextMessage(continueVisible=false){
   }
   words.replaceChildren(fragment);words.classList.add('l44-flap-feed');requestAnimationFrame(level44FitGuestMessage);
  },0);
- const mark=['✦','★','♥','◆','♫','✧','⚡','✳'][Math.floor(Math.random()*8)];
- $('symbolBefore').textContent=mark;$('symbolAfter').textContent=mark;
+ $('symbolBefore').textContent='';$('symbolAfter').textContent='';
  void el.offsetWidth;
  if(!continueVisible)el.classList.add('led-arriving');
  const messageDuration=Math.max(8000,Math.min(30000,5000+String(m[1]||'').length*135));
@@ -2724,10 +2735,10 @@ function liveUpdateTrack(d){
  const playKey=d.kind==='track'?id+':'+String(d.startedAt||''):id;
  if(livePlayKey&&playKey!==livePlayKey){livePlayKey=playKey;liveCancelInterruptedWishes()}
  else livePlayKey=playKey;
- if(id!==liveTrackId){
+ if(playKey!==window.level44RenderedPlayKey){
   if(liveTrackId&&window.level44LastTrack){liveHistory.unshift({...window.level44LastTrack,key:liveTrackId+'|'+Date.now()});liveHistory=liveHistory.slice(0,40);try{sessionStorage.setItem('level44-tv-history',JSON.stringify(liveHistory))}catch(e){}}
   if(liveTrackId)level44AlternatePlaylistSide();
-  liveTrackId=id;level44NextTrackVisual();window.level44LastTrack={title:d.title||'',artist:d.artist||'',requested:!!window.level44RequestedTrackIds?.has(id),requestedBy:''};
+  liveTrackId=id;window.level44RenderedPlayKey=playKey;level44NextTrackVisual();window.level44LastTrack={title:d.title||'',artist:d.artist||'',requested:!!window.level44RequestedTrackIds?.has(id),requestedBy:''};
   $('track').textContent=d.title||'ONBEKEND NUMMER';$('artist').textContent=d.artist||'';
   liveHistoryRender(true);if(mode!=='message')requestAnimationFrame(fitRecordToSong);
  }
