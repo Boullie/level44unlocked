@@ -2217,9 +2217,9 @@ function level44AlternatePlaylistSide(){
 }
 function switchPlaylistSide(){level44AlternatePlaylistSide()}
 
-function enqueueMessage(sender,body,fromController=false){
+function enqueueMessage(sender,body,fromController=false,controllerId=''){
  if(fullPlaylist)closeFullPlaylist();
- const item=[sender,body];if(fromController){item.level44Controller=true;item.level44Remaining=5}pendingMessages.push(item);
+ const item=[sender,body];if(fromController){item.level44Controller=true;item.level44Remaining=5;item.level44ControllerId=controllerId}pendingMessages.push(item);
  lastGuestActivity=performance.now();
  updateQueueStatus();
  if(mode==='music'&&performance.now()>=nextMessageAt)playNextMessage();
@@ -2793,6 +2793,16 @@ async function level44PollOnlineMessages(){
   const response=await fetch('/.netlify/functions/party',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({op:'feed'}),cache:'no-store'});
   if(!response.ok){console.warn('Party feed HTTP',response.status);return}
   const feed=await response.json();
+  // Deleted controller test messages must also disappear from already loaded TV queues.
+  if(Array.isArray(feed.deletedMessageIds)&&feed.deletedMessageIds.length){
+   const deleted=new Set(feed.deletedMessageIds);
+   for(let i=pendingMessages.length-1;i>=0;i--)if(pendingMessages[i].level44ControllerId&&deleted.has(pendingMessages[i].level44ControllerId))pendingMessages.splice(i,1);
+   if(activeMessage?.level44ControllerId&&deleted.has(activeMessage.level44ControllerId)){
+    clearTimeout(messageRotationTimer);clearInterval(level44PageTimer);level44PageVersion++;
+    activeMessage=null;messageEnd=0;mode='music';nextMessageAt=performance.now()+200;updateLayers();
+   }
+   updateQueueStatus();
+  }
   for(const item of feed.events||[]){
    if(!item?.id||level44ActionSeen.has(item.id))continue;
    level44ActionSeen.add(item.id);
@@ -2803,7 +2813,7 @@ async function level44PollOnlineMessages(){
    if(!item?.id||level44OnlineSeen.has(item.id))continue;
    level44OnlineSeen.add(item.id);
    level44LastGuestMessageAt=Date.now();
-   enqueueMessage(item.name||'Gast',item.value||'',true);
+   enqueueMessage(item.name||'Gast',item.value||'',true,item.id);
   }
   if(level44OnlineSeen.size>400)level44OnlineSeen.clear();
  }catch(e){console.warn('Online berichten tijdelijk niet beschikbaar',e)}
