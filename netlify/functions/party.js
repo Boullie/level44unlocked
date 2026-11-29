@@ -42,7 +42,8 @@ exports.handler=async(event)=>{
   }
   if(data.op==='feed'){
    const [recent,approved]=await Promise.all([store.get('recent',{type:'json'}),store.get('approved',{type:'json'})]);
-   return reply(200,{events:(recent||[]).filter(x=>now-x.at<120000).slice(-30),messages:(approved||[]).filter(x=>Number.isFinite(x.at)&&now-x.at<30*60*1000).slice(-60)});
+   const deleted=await store.get('deleted-message-ids',{type:'json'})||[];
+   return reply(200,{events:(recent||[]).filter(x=>now-x.at<120000).slice(-30),messages:(approved||[]).filter(x=>Number.isFinite(x.at)&&now-x.at<30*60*1000).slice(-60),deletedMessageIds:deleted});
   }
   if(data.op==='send'){
    const kind=data.kind==='action'?'action':data.kind==='message'?'message':null;
@@ -89,15 +90,20 @@ exports.handler=async(event)=>{
     return reply(200,{messages:entries});
    }
    if(data.command==='delete-message'||data.command==='clear-messages'){
-    // Only the standalone Party Controller message store; RSVP/music requests are separate.
+    // This index exclusively contains standalone Party Controller messages.
+    // RSVP and Spotify music requests live in separate storage and are untouched.
     const ids=await store.get('archive-index',{type:'json'})||[];
     const selected=data.command==='clear-messages'?ids:[String(data.id||'')];
     if(data.command==='delete-message'&&!ids.includes(selected[0]))return reply(404,{error:'Bericht niet gevonden'});
     const remove=new Set(selected);
     const approved=await store.get('approved',{type:'json'})||[];
+    // Remove from the live feed first; archive deletion may take longer.
     await store.setJSON('approved',approved.filter(item=>!remove.has(item.id)));
+    // Keep an explicit deletion marker for TV clients that have already queued messages.
+    const deleted=await store.get('deleted-message-ids',{type:'json'})||[];
+    await store.setJSON('deleted-message-ids',[...new Set([...deleted,...selected])].slice(-5000));
     await store.setJSON('archive-index',ids.filter(id=>!remove.has(id)));
-    await Promise.all(selected.map(id=>store.delete('archive-'+id)));
+    for(let i=0;i<selected.length;i+=40)await Promise.all(selected.slice(i,i+40).map(id=>store.delete('archive-'+id)));
     return reply(200,{ok:true,deleted:selected.length});
    }
    if(data.command==='list'){
