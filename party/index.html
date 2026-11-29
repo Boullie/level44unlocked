@@ -2214,12 +2214,12 @@ function level44PaginateMessage(text){
  const style=getComputedStyle(words),canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');
  ctx.font=style.fontWeight+' '+font+'px '+style.fontFamily;
  const limit=Math.max(110,frame.clientWidth-65),lines=[];let line='';
- for(const token of text.split(/\\s+/u)){
+ for(const token of text.split(/\s+/u)){
   const next=line?line+' '+token:token;
   if(ctx.measureText(next).width>limit&&line){lines.push(line);line=token}else line=next;
  }
  if(line)lines.push(line);
- const pages=[];for(let i=0;i<lines.length;i+=2)pages.push(lines.slice(i,i+2).join('\\n'));
+ const pages=[];for(let i=0;i<lines.length;i+=2)pages.push(lines.slice(i,i+2).join('\n'));
  if(!pages.length)pages.push(text);
  const render=(i)=>{if(version!==level44PageVersion)return;words.textContent=pages[i];words.style.setProperty('white-space','pre-line','important');words.style.setProperty('overflow','hidden','important');words.classList.remove('level44-long-message')};
  render(0);
