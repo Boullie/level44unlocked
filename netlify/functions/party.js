@@ -2,6 +2,7 @@
 
 const crypto=require('node:crypto');
 const {getStore}=require('@netlify/blobs');
+const {read:hasAdminSession}=require('./admin-session');
 const headers={'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Access-Control-Allow-Origin':'https://level44unlocked.netlify.app'};
 const reply=(statusCode,body)=>({statusCode,headers,body:JSON.stringify(body)});
 const actions=['confetti','cheer','dance','levelup','heart','boss','fireworks','laser','jackpot','glitch'];
@@ -73,7 +74,7 @@ exports.handler=async(event)=>{
    return reply(200,{ok:true,status:'live'});
   }
   if(data.op==='admin'){
-   if(!await authorized(data.idToken))return reply(403,{error:'Geen toegang'});
+   if(!hasAdminSession(event)&&!await authorized(data.idToken))return reply(403,{error:'Geen toegang'});
    const pendingIds=await store.get('pending-index',{type:'json'})||[];
    if(data.command==='tv-control'){
     const action=String(data.action||'');
