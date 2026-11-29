@@ -2194,6 +2194,7 @@ function powerStageHTML(source){
  #buttons,#scenes,#tag,#caption,#replay,#next,#auto{display:none!important}`;
  const completion='<script>window.__level44SceneSerial=null;window.__level44SceneDone=false;window.__level44SceneFinish=function(){if(window.__level44SceneSerial!==null&&!window.__level44SceneDone){window.__level44SceneDone=true;parent.postMessage({type:"level44-scene-finished",serial:window.__level44SceneSerial},"*")}};window.addEventListener("message",function(e){if(e.data&&e.data.type==="level44-start-scene"){window.__level44SceneSerial=e.data.serial;window.__level44SceneDone=false}});<\/script>';
  let instrumented=source.replace(/if\(t>7(?:\.1|\.2|\.5)?\)\{start=now;/g,m=>m.replace('start=now;','window.__level44SceneFinish?.();start=now;'));
+ instrumented=instrumented.replace('if(t>=6&&!ended){ended=true;', 'if(t>=6&&!ended){window.__level44SceneFinish?.();ended=true;');
  instrumented=instrumented.replace('let t=((now-start)/1000)%8;','let t=((now-start)/1000)%8;if((now-start)/1000>=8)window.__level44SceneFinish?.();');
  return instrumented.replace(/<\/head>/i,'<style>'+css+'</style></head>').replace(/<\/body>/i,completion+'</body>');
 }
