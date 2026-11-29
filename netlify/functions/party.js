@@ -88,6 +88,18 @@ exports.handler=async(event)=>{
     const entries=(await Promise.all(ids.slice(0,500).map(id=>store.get('archive-'+id,{type:'json'})))).filter(Boolean);
     return reply(200,{messages:entries});
    }
+   if(data.command==='delete-message'||data.command==='clear-messages'){
+    // Only the standalone Party Controller message store; RSVP/music requests are separate.
+    const ids=await store.get('archive-index',{type:'json'})||[];
+    const selected=data.command==='clear-messages'?ids:[String(data.id||'')];
+    if(data.command==='delete-message'&&!ids.includes(selected[0]))return reply(404,{error:'Bericht niet gevonden'});
+    const remove=new Set(selected);
+    const approved=await store.get('approved',{type:'json'})||[];
+    await store.setJSON('approved',approved.filter(item=>!remove.has(item.id)));
+    await store.setJSON('archive-index',ids.filter(id=>!remove.has(id)));
+    await Promise.all(selected.map(id=>store.delete('archive-'+id)));
+    return reply(200,{ok:true,deleted:selected.length});
+   }
    if(data.command==='list'){
     const pending=(await Promise.all(pendingIds.slice(0,150).map(id=>store.get('pending-'+id,{type:'json'})))).filter(Boolean);
     return reply(200,{pending});
