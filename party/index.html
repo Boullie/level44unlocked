@@ -1925,7 +1925,13 @@ body>h1,body>.intro,body>.foot{display:none!important}
 .music .vinyl-svg .vinyl-spinning>circle:nth-child(3),
 .music .vinyl-svg .vinyl-spinning>circle:nth-child(4),
 .music .vinyl-svg .vinyl-spinning>circle:nth-child(5){fill:none!important}
-</style><link href="https://fonts.googleapis.com/css2?family=Jersey+10&family=Press+Start+2P&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet"></head><body><h1>★ LEVEL 44 UNLOCKED ★</h1><p class="intro">PARTY TV · ORIGINELE ARCADE LOOK · 20 UNIEKE ACHTERGRONDEN · 50 POWER-UPS</p><main class="layout"><section><div class="tv" id="tv"><canvas id="ambient" width="1280" height="720"></canvas><div class="scan"></div><div class="home" id="home"><div class="arcade-corners"><span>★ LEVEL 44 • PARTY ARCADE ★</span><span>● PARTY ONLINE</span></div><div class="hero-stack"><div class="achievement">★ ACHIEVEMENT UNLOCKED ★</div><div class="hero"><div class="topline"><span class="hero-first">LEVEL <span class="age">44</span></span><span class="hero-second">UNLOCKED!</span></div></div><div class="insertcake" id="cakePrompt">INSERT CAKE TO CONTINUE</div></div><div class="message-marquee"><div class="caption"><div class="ticker-track" aria-label="PARTY MESSAGE FEED"><span class="ticker-copy">PARTY MESSAGE FEED ★ PARTY MESSAGE FEED ★ PARTY MESSAGE FEED ★ PARTY MESSAGE FEED ★ </span><span class="ticker-copy" aria-hidden="true">PARTY MESSAGE FEED ★ PARTY MESSAGE FEED ★ PARTY MESSAGE FEED ★ PARTY MESSAGE FEED ★ </span></div></div><div class="insert" id="messagePrompt">✦ INSERT MESSAGE ✦</div><div class="msg" id="message"><div class="name-line"><span class="message-symbol" id="symbolBefore" aria-hidden="true">✦</span><div class="who" id="who"></div><span class="message-symbol" id="symbolAfter" aria-hidden="true">✦</span></div><div class="message-line"><div class="words" id="words"></div></div></div></div><div class="below-feed-prompt" id="belowFeedPrompt">INSERT CAKE TO CONTINUE</div><div class="scanplay"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJQAAACUAQAAAABdRz15AAABS0lEQVR4nM2WQW4kQQgEg5HvyQ/6/8/qHyQvyD3U2LK88sHLSOuqUyMRokigqfD1zOMvE/w/W1X1VPX00FXVS54SmvjiAiW7+N6ghIbK0O7SmgcMTQ/uH/l+bzOG0H4FL0YePFET73iVAn18Duje8EiSQCwrSRLveEokITtGZstLFBsb+0S644EJxiGJlrw3COlMirTrJ77fvFfCJnaQYm3jg5SN2qZpLeNDJ4MKQlnmr9JwiwZgUmJVzw/gvqqZG8PgF+jh6DRdZO30ILLlAMRiz0sIKLJIWPMISuzg2CzrjzxDlBNsadtvmgIqM4hObfWV5CCESMIL3qszSxVgPU+T5FkwVrTU9/w/DNOhBHi1v5x573NRWObvAdUAc92tKZb7xrtNui/f+F98P5+zb4ge3QI06/pL5EhRElj2x9F3/AzSoJW+9cv33T+Au/yGE9/wPgAAAABJRU5ErkJggg==" alt="QR-code voor gastbediening"><div><strong>SCAN &amp; PLAY</strong><span>📱 Muziek aanvragen of toevoegen aan de playlist, berichten sturen en power-ups activeren!</span></div></div></div><div class="music" id="music">
+
+/* QR copy in two readable lines on the television. */
+.home .scanplay>div span{display:block!important;max-width:100%!important;white-space:normal!important;line-height:1.28!important}
+.home .scanplay>div span small{display:block!important;font:inherit!important;font-size:.84em!important;color:#ffe46b!important;margin-top:5px!important}
+/* Preserve Unicode emoji as complete glyphs rather than splitting surrogate pairs. */
+.home .message-marquee .msg .words .l44-flap-char{font-family:inherit,"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif!important}
+</style><link href="https://fonts.googleapis.com/css2?family=Jersey+10&family=Press+Start+2P&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet"></head><body><h1>★ LEVEL 44 UNLOCKED ★</h1><p class="intro">PARTY TV · ORIGINELE ARCADE LOOK · 20 UNIEKE ACHTERGRONDEN · 50 POWER-UPS</p><main class="layout"><section><div class="tv" id="tv"><canvas id="ambient" width="1280" height="720"></canvas><div class="scan"></div><div class="home" id="home"><div class="arcade-corners"><span>★ LEVEL 44 • PARTY ARCADE ★</span><span>● PARTY ONLINE</span></div><div class="hero-stack"><div class="achievement">★ ACHIEVEMENT UNLOCKED ★</div><div class="hero"><div class="topline"><span class="hero-first">LEVEL <span class="age">44</span></span><span class="hero-second">UNLOCKED!</span></div></div><div class="insertcake" id="cakePrompt">INSERT CAKE TO CONTINUE</div></div><div class="message-marquee"><div class="caption"><div class="ticker-track" aria-label="PARTY MESSAGE FEED"><span class="ticker-copy">PARTY MESSAGE FEED ★ PARTY MESSAGE FEED ★ PARTY MESSAGE FEED ★ PARTY MESSAGE FEED ★ </span><span class="ticker-copy" aria-hidden="true">PARTY MESSAGE FEED ★ PARTY MESSAGE FEED ★ PARTY MESSAGE FEED ★ PARTY MESSAGE FEED ★ </span></div></div><div class="insert" id="messagePrompt">✦ INSERT MESSAGE ✦</div><div class="msg" id="message"><div class="name-line"><span class="message-symbol" id="symbolBefore" aria-hidden="true">✦</span><div class="who" id="who"></div><span class="message-symbol" id="symbolAfter" aria-hidden="true">✦</span></div><div class="message-line"><div class="words" id="words"></div></div></div></div><div class="below-feed-prompt" id="belowFeedPrompt">INSERT CAKE TO CONTINUE</div><div class="scanplay"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJQAAACUAQAAAABdRz15AAABS0lEQVR4nM2WQW4kQQgEg5HvyQ/6/8/qHyQvyD3U2LK88sHLSOuqUyMRokigqfD1zOMvE/w/W1X1VPX00FXVS54SmvjiAiW7+N6ghIbK0O7SmgcMTQ/uH/l+bzOG0H4FL0YePFET73iVAn18Duje8EiSQCwrSRLveEokITtGZstLFBsb+0S644EJxiGJlrw3COlMirTrJ77fvFfCJnaQYm3jg5SN2qZpLeNDJ4MKQlnmr9JwiwZgUmJVzw/gvqqZG8PgF+jh6DRdZO30ILLlAMRiz0sIKLJIWPMISuzg2CzrjzxDlBNsadtvmgIqM4hObfWV5CCESMIL3qszSxVgPU+T5FkwVrTU9/w/DNOhBHi1v5x573NRWObvAdUAc92tKZb7xrtNui/f+F98P5+zb4ge3QI06/pL5EhRElj2x9F3/AzSoJW+9cv33T+Au/yGE9/wPgAAAABJRU5ErkJggg==" alt="QR-code voor gastbediening"><div><strong>SCAN &amp; PLAY</strong><span>🎵 Vraag je plaatje aan of voeg het toe aan de playlist!<small>💬 Stuur een bericht · ⚡ Drop een power-up</small></span></div></div></div><div class="music" id="music">
 <div class="music-bulbs" aria-hidden="true"></div>
 <div class="music-header"><div class="music-kicker">★ LEVEL 44 ★ PLAYER ONE RADIO ★</div><div class="eyebrow">♫ PARTY PLAYLIST ♫</div><div class="music-subtitle">NOW LOADING THE NEXT BANGER...</div></div>
 <div class="nextsong unknown-next"><span class="nextsong-heading">UP NEXT <strong>??? MYSTERY TRACK ???</strong></span><div class="disco-ball" aria-label="Glitterende discobal" role="img"><div class="disco-facets"></div></div><div class="mystery-dancer" aria-label="Dansend pixelmannetje" role="img"><div class="dancer-head"><i></i><i></i></div><div class="dancer-body"></div><div class="dancer-arm left"></div><div class="dancer-arm right"></div><div class="dancer-leg left"></div><div class="dancer-leg right"></div><div class="dancer-floor"></div></div><div class="dancer-stage-line" aria-hidden="true"></div></div>
@@ -2104,6 +2110,7 @@ function playNextMessage(continueVisible=false){
  $('who').classList.remove('level44-wish-name');
  el.classList.toggle('l44-name-in-message',nameInMessage);
  $('words').textContent=messageText.toLocaleUpperCase('nl-BE');
+ requestAnimationFrame(level44FitGuestMessage);
  // The existing responsive message observer must see the plain text first.
  // Render the flip tiles on the next task, keeping textContent identical.
  const flapMessageId=window.level44FlapMessageId=(window.level44FlapMessageId||0)+1;
@@ -2115,13 +2122,14 @@ function playNextMessage(continueVisible=false){
   const start=guest.length>1?value.indexOf(guest):-1;
   const end=start<0?-1:start+guest.length;
   const fragment=document.createDocumentFragment();
-  for(let i=0;i<value.length;i++){
+  const glyphs=Array.from(value);
+  for(let i=0;i<glyphs.length;i++){
    const ch=document.createElement('span');ch.className='l44-flap-char';
    if(i>=start&&i<end)ch.classList.add('l44-guest-highlight');
    ch.style.setProperty('--flap-delay',Math.min(i*28,1800)+'ms');
-   ch.textContent=value[i];fragment.appendChild(ch);
+   ch.textContent=glyphs[i];fragment.appendChild(ch);
   }
-  words.replaceChildren(fragment);words.classList.add('l44-flap-feed');
+  words.replaceChildren(fragment);words.classList.add('l44-flap-feed');requestAnimationFrame(level44FitGuestMessage);
  },0);
  const mark=['✦','★','♥','◆','♫','✧','⚡','✳'][Math.floor(Math.random()*8)];
  $('symbolBefore').textContent=mark;$('symbolAfter').textContent=mark;
@@ -2131,8 +2139,23 @@ function playNextMessage(continueVisible=false){
  messageEnd=performance.now()+messageDuration;introEnd=0;lastMsg=performance.now();mode='message';
  clearTimeout(messageRotationTimer);
  messageRotationTimer=setTimeout(finishMessage,messageDuration);
- updateLayers();updateQueueStatus();
+ updateLayers();updateQueueStatus();requestAnimationFrame(level44FitGuestMessage);
 }
+
+/* Fit both the guest's name and message to the actual LED panel on this screen. */
+function level44FitGuestMessage(){
+ const box=document.querySelector('.home .message-marquee .msg'),name=document.getElementById('who'),words=document.getElementById('words');
+ if(!box||!name||!words||!box.getBoundingClientRect().width)return;
+ const frame=box.closest('.message-marquee');if(!frame)return;
+ const availableW=Math.max(100,frame.clientWidth-48),availableH=Math.max(65,frame.clientHeight-24);
+ const nameLine=name.parentElement,wordLine=words.parentElement;
+ for(const [el,max,min] of [[name,56,12],[words,52,10]]){
+  el.style.setProperty('font-size',max+'px','important');el.style.setProperty('line-height','1.14','important');
+  let size=max;
+  while(size>min&&(el.scrollWidth>availableW||el.getBoundingClientRect().width>availableW||((nameLine?.getBoundingClientRect().height||0)+(wordLine?.getBoundingClientRect().height||0)>availableH))){size-=2;el.style.setProperty('font-size',size+'px','important')}
+ }
+}
+window.addEventListener('resize',()=>requestAnimationFrame(level44FitGuestMessage));
 function showMessage(){const m=messages[msgIndex++%messages.length];enqueueMessage(m[0],m[1])}
 function openFullPlaylist(){
  if(mode!=='music'||pendingMessages.length||!showHitParade)return;
@@ -2185,7 +2208,7 @@ function powerUp(k,spontaneous=false){
   clearTimeout(messageRotationTimer);pendingMessages.unshift(activeMessage);activeMessage=null;messageEnd=0;
  }
  const idx=nextScene(k),serial=++level44PowerSerial;
- mode='power';powerEnd=performance.now()+(level44PowerDurations[k]||12000)+3000;
+ mode='power';powerEnd=performance.now()+60000;
  $('powerlabel').textContent=META[k].label+' · '+(META[k].start+idx)+'/50';
  const frame=$('powerframe');
  frame.onload=()=>{
