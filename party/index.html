@@ -2719,7 +2719,7 @@ function liveUpdateTrack(d){
  // Playback progress bar is intentionally hidden in every player layout.
  const nowRequested=!!(d.wish&&d.kind==='track')||!!window.level44LastTrack?.requested;
  const badge=document.querySelector('#music .playing-badge');
- if(badge){let heart=badge.querySelector('.level44-now-request');if(!heart){heart=document.createElement('span');heart.className='level44-now-request';heart.textContent='💖 VERZOEKNUMMER';heart.title='Aangevraagd door een gast';badge.appendChild(heart)}heart.style.display=nowRequested?'inline-block':'none'}
+ if(badge){let heart=badge.querySelector('.level44-now-request');if(!heart){heart=document.createElement('span');heart.className='level44-now-request';heart.textContent='💖';heart.title='Aangevraagd nummer';badge.appendChild(heart)}heart.style.display=nowRequested?'inline-block':'none'}
  if(d.wish&&d.kind==='track'){
   if(window.level44LastTrack){window.level44LastTrack.requested=true;window.level44LastTrack.requestedBy=String(d.wish.name||'GAST').slice(0,80);window.level44RequestedTrackIds=window.level44RequestedTrackIds||new Set();window.level44RequestedTrackIds.add(id)}
   const key=String(d.wish.ack||playKey+':'+String(d.wish.name||''));
