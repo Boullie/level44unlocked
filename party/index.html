@@ -2046,6 +2046,15 @@ body>h1,body>.intro,body>.foot{display:none!important}
 /* Disco ball must remain reflective; no dark moving overlay across its face. */
 .music.showcase .nextsong.unknown-next .disco-ball::before{background:linear-gradient(100deg,transparent 0%,#ffffff44 44%,transparent 65%)!important;opacity:.65!important}
 .music.showcase .nextsong.unknown-next .disco-ball,.music.showcase .nextsong.unknown-next .disco-facets{background-color:#7c66c7!important}
+
+/* Guard against oversized vinyl in both playlist modes. */
+.music.compact .record-deck,.music.showcase .record-deck{box-sizing:border-box!important;min-height:0!important}
+.music.compact .record-rim{flex:0 0 var(--compact-record-size,100px)!important;max-width:min(100%,var(--compact-record-size,100px))!important}
+.music.showcase .record-rim{width:var(--showcase-record-size,90px)!important;height:var(--showcase-record-size,90px)!important;max-width:100%!important;max-height:100%!important}
+.music.showcase .record-deck{max-width:100%!important;overflow:visible!important}
+/* Make requested tracks unmistakable even when the row title is long. */
+.music .playlist .history-requested .history-number{color:#ffdc55!important;text-shadow:0 0 5px #ffb84c!important}
+.music .playlist .history-requested .history-meta{border-left:2px solid #ffdc55!important;padding-left:4px!important}
 </style><link href="https://fonts.googleapis.com/css2?family=Jersey+10&family=Press+Start+2P&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet"></head><body><h1>★ LEVEL 44 UNLOCKED ★</h1><p class="intro">PARTY TV · ORIGINELE ARCADE LOOK · 20 UNIEKE ACHTERGRONDEN · 50 POWER-UPS</p><main class="layout"><section><div class="tv" id="tv"><canvas id="ambient" width="1280" height="720"></canvas><div class="scan"></div><div class="home" id="home"><div class="arcade-corners"><span>★ LEVEL 44 • PARTY ARCADE ★</span><span>● PARTY ONLINE</span></div><div class="hero-stack"><div class="achievement">★ ACHIEVEMENT UNLOCKED ★</div><div class="hero"><div class="topline"><span class="hero-first">LEVEL <span class="age">44</span></span><span class="hero-second">UNLOCKED!</span></div></div><div class="insertcake" id="cakePrompt">INSERT CAKE TO CONTINUE</div></div><div class="message-marquee"><div class="caption"><div class="ticker-track" aria-label="PARTY MESSAGE FEED"><span class="ticker-copy">PARTY MESSAGE FEED ★ PARTY MESSAGE FEED ★ PARTY MESSAGE FEED ★ PARTY MESSAGE FEED ★ </span><span class="ticker-copy" aria-hidden="true">PARTY MESSAGE FEED ★ PARTY MESSAGE FEED ★ PARTY MESSAGE FEED ★ PARTY MESSAGE FEED ★ </span></div></div><div class="insert" id="messagePrompt">✦ INSERT MESSAGE ✦</div><div class="msg" id="message"><div class="name-line"><span class="message-symbol" id="symbolBefore" aria-hidden="true">✦</span><div class="who" id="who"></div><span class="message-symbol" id="symbolAfter" aria-hidden="true">✦</span></div><div class="message-line"><div class="words" id="words"></div></div></div></div><div class="below-feed-prompt" id="belowFeedPrompt">INSERT CAKE TO CONTINUE</div><div class="scanplay"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJQAAACUAQAAAABdRz15AAABS0lEQVR4nM2WQW4kQQgEg5HvyQ/6/8/qHyQvyD3U2LK88sHLSOuqUyMRokigqfD1zOMvE/w/W1X1VPX00FXVS54SmvjiAiW7+N6ghIbK0O7SmgcMTQ/uH/l+bzOG0H4FL0YePFET73iVAn18Duje8EiSQCwrSRLveEokITtGZstLFBsb+0S644EJxiGJlrw3COlMirTrJ77fvFfCJnaQYm3jg5SN2qZpLeNDJ4MKQlnmr9JwiwZgUmJVzw/gvqqZG8PgF+jh6DRdZO30ILLlAMRiz0sIKLJIWPMISuzg2CzrjzxDlBNsadtvmgIqM4hObfWV5CCESMIL3qszSxVgPU+T5FkwVrTU9/w/DNOhBHi1v5x573NRWObvAdUAc92tKZb7xrtNui/f+F98P5+zb4ge3QI06/pL5EhRElj2x9F3/AzSoJW+9cv33T+Au/yGE9/wPgAAAABJRU5ErkJggg==" alt="QR-code voor gastbediening"><div><strong>SCAN &amp; PLAY</strong><span>🎵 Vraag je plaatje aan of voeg het toe aan de playlist!<small>💬 Stuur een bericht · ⚡ Drop een power-up</small></span></div></div></div><div class="music" id="music">
 <div class="music-bulbs" aria-hidden="true"></div>
 <div class="music-header"><div class="music-kicker">★ LEVEL 44 ★ PLAYER ONE RADIO ★</div><div class="eyebrow">♫ PARTY PLAYLIST ♫</div><div class="music-subtitle">NOW LOADING THE NEXT BANGER...</div></div>
@@ -2124,13 +2133,13 @@ function fitRecordToSong(){
    let fs=20,as=13;
    // Measure the *actual content* rather than the flex item's stretched box.
    const infoContent=()=>[...info.children].reduce((sum,el)=>sum+el.getBoundingClientRect().height,0)+28;
-   let size=Math.min(main.clientWidth*.72,Math.max(45,main.clientHeight*.62),limit-infoContent()-tagH-24);
+   let size=Math.min(main.clientWidth*.66,Math.max(32,main.clientHeight*.56),Math.max(28,limit-infoContent()-tagH-36));
    while(size<76&&fs>11){
      fs--;as=Math.max(9,Math.round(fs*.65));
      title.style.fontSize=fs+'px';artist.style.fontSize=as+'px';
-     size=Math.min(135,main.clientWidth*.50,limit-infoContent()-tagH-38);
+     size=Math.min(135,main.clientWidth*.48,Math.max(28,limit-infoContent()-tagH-44));
    }
-   music.style.setProperty('--showcase-record-size',Math.floor(Math.max(45,size))+'px');
+   music.style.setProperty('--showcase-record-size',Math.floor(Math.max(28,size))+'px');
  }
 }
 window.addEventListener('resize',()=>requestAnimationFrame(fitRecordToSong));
@@ -2872,10 +2881,10 @@ function level44RefreshSongMarquees(){
   const upper=Math.max(m.top+clearance,n.bottom+clearance);
   const lower=Math.min(m.bottom-clearance,p.top-clearance);
   const zone=Math.max(0,lower-upper);
-  const diameter=Math.max(0,Math.floor(Math.min(zone-12,m.width*.78,195)));
+  const diameter=Math.max(0,Math.floor(Math.min(zone-24,m.width*.74,195)));
   // Center the disc and its ripple source in the space between UP NEXT and NOW PLAYING.
-  const discTop=Math.max(clearance,(upper+lower)/2-m.top-diameter/2);
-  music.style.setProperty('--l44-disc-top',discTop+'px');
+  const discTop=Math.max(0,(n.bottom+p.top)/2-m.top-diameter/2);
+  music.style.setProperty('--l44-disc-top',Math.max(0,Math.min(discTop,m.height-diameter))+'px');
   music.style.setProperty('--vinyl-zone-top',Math.max(0,upper-m.top)+'px');
   music.style.setProperty('--vinyl-zone-height',zone+'px');
   music.style.setProperty('--compact-record-size',diameter+'px');
