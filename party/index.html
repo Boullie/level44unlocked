@@ -1941,6 +1941,17 @@ body>h1,body>.intro,body>.foot{display:none!important}
 .home.showing-message .message-marquee .msg .message-line{max-width:100%!important;min-width:0!important}
 /* Make title a single line when space permits, leaving more room for messages. */
 @media(min-width:1050px){.tv.home-view .home .hero .topline{flex-direction:row!important;justify-content:center!important;align-items:center!important;gap:clamp(10px,1.3vw,24px)!important}.tv.home-view .home .hero .hero-first,.tv.home-view .home .hero .hero-second{font-size:clamp(17px,2.6vw,43px)!important}}
+
+/* LED messages: same font size as INSERT MESSAGE; name and text stay together. */
+.home.showing-message .message-marquee{overflow:hidden!important;padding:5px 14px 8px!important;display:flex!important;flex-direction:column!important;justify-content:flex-start!important;gap:0!important}
+.home.showing-message .message-marquee .caption{flex:0 0 auto!important;position:relative!important;top:auto!important;height:clamp(20px,3vh,30px)!important;margin:0 0 4px!important}
+.home.showing-message .message-marquee .msg{position:relative!important;inset:auto!important;transform:none!important;display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:center!important;gap:2px!important;min-height:0!important;flex:1 1 auto!important;padding:0!important;margin:0!important;overflow:hidden!important}
+.home.showing-message .message-marquee .msg .name-line{flex:0 0 auto!important;margin:0!important;padding:0!important;min-height:0!important;line-height:1.12!important}
+.home.showing-message .message-marquee .msg .message-line{flex:0 1 auto!important;margin:0!important;padding:0!important;min-height:0!important;max-height:2.3em!important;overflow:hidden!important;display:block!important;text-align:center!important}
+.home.showing-message .message-marquee .msg #who,.home.showing-message .message-marquee .msg #words{font-size:clamp(16px,2.4vw,38px)!important;line-height:1.12!important;margin:0!important;padding:0!important;max-width:100%!important;text-align:center!important;vertical-align:top!important}
+.home.showing-message .message-marquee .msg #words:not(.level44-long-message){white-space:normal!important;overflow-wrap:normal!important;word-break:normal!important}
+.home.showing-message .message-marquee .msg #words.level44-long-message{white-space:nowrap!important;overflow:hidden!important;display:block!important;width:100%!important}
+.home.showing-message .message-marquee .msg #words.level44-long-message .l44-flap-char{animation:l44-flap-arrive .52s steps(2,end) both,level44WishTicker var(--wish-scroll-time,14s) linear infinite alternate!important}
 </style><link href="https://fonts.googleapis.com/css2?family=Jersey+10&family=Press+Start+2P&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet"></head><body><h1>★ LEVEL 44 UNLOCKED ★</h1><p class="intro">PARTY TV · ORIGINELE ARCADE LOOK · 20 UNIEKE ACHTERGRONDEN · 50 POWER-UPS</p><main class="layout"><section><div class="tv" id="tv"><canvas id="ambient" width="1280" height="720"></canvas><div class="scan"></div><div class="home" id="home"><div class="arcade-corners"><span>★ LEVEL 44 • PARTY ARCADE ★</span><span>● PARTY ONLINE</span></div><div class="hero-stack"><div class="achievement">★ ACHIEVEMENT UNLOCKED ★</div><div class="hero"><div class="topline"><span class="hero-first">LEVEL <span class="age">44</span></span><span class="hero-second">UNLOCKED!</span></div></div><div class="insertcake" id="cakePrompt">INSERT CAKE TO CONTINUE</div></div><div class="message-marquee"><div class="caption"><div class="ticker-track" aria-label="PARTY MESSAGE FEED"><span class="ticker-copy">PARTY MESSAGE FEED ★ PARTY MESSAGE FEED ★ PARTY MESSAGE FEED ★ PARTY MESSAGE FEED ★ </span><span class="ticker-copy" aria-hidden="true">PARTY MESSAGE FEED ★ PARTY MESSAGE FEED ★ PARTY MESSAGE FEED ★ PARTY MESSAGE FEED ★ </span></div></div><div class="insert" id="messagePrompt">✦ INSERT MESSAGE ✦</div><div class="msg" id="message"><div class="name-line"><span class="message-symbol" id="symbolBefore" aria-hidden="true">✦</span><div class="who" id="who"></div><span class="message-symbol" id="symbolAfter" aria-hidden="true">✦</span></div><div class="message-line"><div class="words" id="words"></div></div></div></div><div class="below-feed-prompt" id="belowFeedPrompt">INSERT CAKE TO CONTINUE</div><div class="scanplay"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJQAAACUAQAAAABdRz15AAABS0lEQVR4nM2WQW4kQQgEg5HvyQ/6/8/qHyQvyD3U2LK88sHLSOuqUyMRokigqfD1zOMvE/w/W1X1VPX00FXVS54SmvjiAiW7+N6ghIbK0O7SmgcMTQ/uH/l+bzOG0H4FL0YePFET73iVAn18Duje8EiSQCwrSRLveEokITtGZstLFBsb+0S644EJxiGJlrw3COlMirTrJ77fvFfCJnaQYm3jg5SN2qZpLeNDJ4MKQlnmr9JwiwZgUmJVzw/gvqqZG8PgF+jh6DRdZO30ILLlAMRiz0sIKLJIWPMISuzg2CzrjzxDlBNsadtvmgIqM4hObfWV5CCESMIL3qszSxVgPU+T5FkwVrTU9/w/DNOhBHi1v5x573NRWObvAdUAc92tKZb7xrtNui/f+F98P5+zb4ge3QI06/pL5EhRElj2x9F3/AzSoJW+9cv33T+Au/yGE9/wPgAAAABJRU5ErkJggg==" alt="QR-code voor gastbediening"><div><strong>SCAN &amp; PLAY</strong><span>🎵 Vraag je plaatje aan of voeg het toe aan de playlist!<small>💬 Stuur een bericht · ⚡ Drop een power-up</small></span></div></div></div><div class="music" id="music">
 <div class="music-bulbs" aria-hidden="true"></div>
 <div class="music-header"><div class="music-kicker">★ LEVEL 44 ★ PLAYER ONE RADIO ★</div><div class="eyebrow">♫ PARTY PLAYLIST ♫</div><div class="music-subtitle">NOW LOADING THE NEXT BANGER...</div></div>
@@ -2155,30 +2166,30 @@ function playNextMessage(continueVisible=false){
 /* Fit both the guest's name and message to the actual LED panel on this screen. */
 function level44FitGuestMessage(){
  const home=document.getElementById('home'),frame=home?.querySelector('.message-marquee'),name=document.getElementById('who'),words=document.getElementById('words');
- if(!frame||!name||!words||!frame.clientWidth||!home.classList.contains('showing-message'))return;
- const heading=frame.querySelector('.caption'),nameLine=name.closest('.name-line'),wordLine=words.closest('.message-line');
- const frameWidth=Math.max(100,frame.clientWidth-38),font=Math.max(11,Math.min(22,frame.clientWidth*.022));
- // One consistent font size for name and message, comparable to INSERT MESSAGE.
- for(const el of [name,words]){el.style.setProperty('font-size',font+'px','important');el.style.setProperty('line-height','1.22','important');el.style.setProperty('max-width','100%','important');el.style.setProperty('white-space','normal','important');el.style.setProperty('overflow-wrap','anywhere','important');}
- // The box can grow only inside the free vertical corridor between the title and QR.
- const hero=home.querySelector('.hero-stack'),qr=home.querySelector('.scanplay');
- if(!hero||!qr)return;
- const h=home.getBoundingClientRect(),heroBottom=hero.getBoundingClientRect().bottom-h.top,qrTop=qr.getBoundingClientRect().top-h.top;
- const upper=heroBottom+Math.max(9,h.height*.012),lower=qrTop-Math.max(13,h.height*.018);
- const corridor=Math.max(0,lower-upper);if(corridor<75)return;
- const titleH=heading?.getBoundingClientRect().height||30;
- const contentH=(nameLine?.scrollHeight||0)+(wordLine?.scrollHeight||0)+titleH+34;
- const wanted=Math.max(105,Math.min(corridor,contentH));
- const top=upper+Math.max(0,(corridor-wanted)*.42);
- home.style.setProperty('--level44-feed-top',top+'px');home.style.setProperty('--level44-feed-height',wanted+'px');
- // In unusually narrow layouts shrink both lines together, never let either overflow.
- let size=font;for(let i=0;i<15;i++){
-  const nameTooWide=name.scrollWidth>frameWidth,wordsTooWide=words.scrollWidth>frameWidth;
-  const heightTooLarge=(nameLine?.scrollHeight||0)+(wordLine?.scrollHeight||0)+titleH+28>wanted;
-  if(!nameTooWide&&!wordsTooWide&&!heightTooLarge)break;
-  size=Math.max(9,size-1);
-  for(const el of [name,words])el.style.setProperty('font-size',size+'px','important');
- }
+ if(!frame||!name||!words||!home.classList.contains('showing-message')||!frame.clientWidth)return;
+ const prompt=document.getElementById('messagePrompt');
+ const promptSize=parseFloat(getComputedStyle(prompt).fontSize)||24;
+ const font=Math.max(16,Math.min(38,promptSize));
+ for(const el of [name,words]){el.style.setProperty('font-size',font+'px','important');el.style.setProperty('line-height','1.12','important');}
+ const nameLine=name.closest('.name-line'),wordLine=words.closest('.message-line'),hero=home.querySelector('.hero-stack'),qr=home.querySelector('.scanplay');
+ if(!nameLine||!wordLine||!hero||!qr)return;
+ const maxWidth=Math.max(120,frame.clientWidth-48);
+ words.classList.remove('level44-long-message');words.style.removeProperty('--wish-scroll-x');
+ // Test natural two-line layout. Longer messages scroll horizontally at the same readable size.
+ words.style.setProperty('white-space','normal','important');words.style.setProperty('overflow-wrap','normal','important');
+ const lineHeight=font*1.12,needsTicker=words.scrollHeight>lineHeight*2.35||words.scrollWidth>maxWidth;
+ if(needsTicker){
+  words.classList.add('level44-long-message');words.style.setProperty('white-space','nowrap','important');
+  words.style.setProperty('overflow','hidden','important');
+  const distance=Math.max(0,words.scrollWidth-maxWidth+25);
+  words.style.setProperty('--wish-scroll-x',-distance+'px');words.style.setProperty('--wish-scroll-time',Math.max(10,distance/38)+'s');
+ }else{words.style.setProperty('overflow','visible','important')}
+ const h=home.getBoundingClientRect(),upper=hero.getBoundingClientRect().bottom-h.top+12,lower=qr.getBoundingClientRect().top-h.top-22;
+ const caption=frame.querySelector('.caption'),captionHeight=caption?.getBoundingClientRect().height||25;
+ const contentHeight=captionHeight+Math.max(font*1.25,nameLine.scrollHeight)+Math.min(font*2.4,wordLine.scrollHeight)+28;
+ const maxHeight=Math.max(80,lower-upper),height=Math.min(maxHeight,Math.max(110,contentHeight));
+ home.style.setProperty('--level44-feed-top',(upper+Math.max(0,(maxHeight-height)*.4))+'px');
+ home.style.setProperty('--level44-feed-height',height+'px');
 }
 window.addEventListener('resize',()=>requestAnimationFrame(level44FitGuestMessage));
 function showMessage(){const m=messages[msgIndex++%messages.length];enqueueMessage(m[0],m[1])}
@@ -2572,7 +2583,7 @@ function liveUpdateTrack(d){
 }
 async function livePoll(){
  try{const r=await fetch('/.netlify/functions/spotify-now-playing',{cache:'no-store'});if(!r.ok)throw Error('Spotify '+r.status);liveUpdateTrack(await r.json());liveLastResponse=Date.now()}
- catch(e){if(Date.now()-liveLastResponse>30000){$('track').textContent='SPOTIFY NIET BEREIKBAAR';$('artist').textContent='VERBIND SPOTIFY IN MISSION CONTROL'}}
+ catch(e){if(Date.now()-liveLastResponse>30000){if(!$('track').dataset.lastKnownTrack){$('track').textContent='SPOTIFY VERBINDING CONTROLEREN';$('artist').textContent='CONTROLEER SPOTIFY IN MISSION CONTROL'}else{$('artist').title='Spotify-verbinding tijdelijk onderbroken; laatste nummer blijft zichtbaar'}}}
 }
 $('autobg').checked=true;$('automsg').checked=false;$('idlepower').checked=true;$('autofull').checked=true;
 liveHistoryRender();requestAnimationFrame(fitRecordToSong);$('track').textContent='WACHT OP SPOTIFY';$('artist').textContent='';
@@ -2772,8 +2783,8 @@ function level44RefreshSongMarquees(){
   const feedTop=upper+Math.max(0,(available-feedH-promptH-8)*.35);
   home.style.setProperty('--level44-feed-top',feedTop+'px');
   home.style.setProperty('--level44-feed-height',feedH+'px');
-  home.style.setProperty('--level44-prompt-top',Math.min(lower-promptH/2,feedTop+feedH+Math.max(8,(lower-feedTop-feedH)/2))+'px');if(messageActive)requestAnimationFrame(level44FitGuestMessage);
-  const inner=words.querySelector(':scope > span');
+  home.style.setProperty('--level44-prompt-top',Math.min(lower-promptH/2,feedTop+feedH+Math.max(8,(lower-feedTop-feedH)/2))+'px');if(messageActive&&!window.level44FittingScheduled){window.level44FittingScheduled=true;requestAnimationFrame(()=>{window.level44FittingScheduled=false;level44FitGuestMessage()})}
+  const inner=words.classList.contains('level44-long-message')?null:words.querySelector(':scope > span');
   if(inner){const overflow=Math.max(0,inner.scrollWidth-words.clientWidth+8);words.style.setProperty('--wish-scroll-x',(-overflow)+'px');words.style.setProperty('--wish-scroll-time',Math.max(9,overflow/45)+'s')}
  }
  const watcher=new MutationObserver(()=>{
