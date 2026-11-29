@@ -2113,9 +2113,9 @@ function level44AlternatePlaylistSide(){
 }
 function switchPlaylistSide(){level44AlternatePlaylistSide()}
 
-function enqueueMessage(sender,body){
+function enqueueMessage(sender,body,fromController=false){
  if(fullPlaylist)closeFullPlaylist();
- const item=[sender,body];item.level44Controller=true;item.level44Remaining=5;pendingMessages.push(item);
+ const item=[sender,body];if(fromController){item.level44Controller=true;item.level44Remaining=5}pendingMessages.push(item);
  lastGuestActivity=performance.now();
  updateQueueStatus();
  if(mode==='music'&&performance.now()>=nextMessageAt)playNextMessage();
@@ -2675,7 +2675,7 @@ async function level44PollOnlineMessages(){
    if(!item?.id||level44OnlineSeen.has(item.id))continue;
    level44OnlineSeen.add(item.id);
    level44LastGuestMessageAt=Date.now();
-   enqueueMessage(item.name||'Gast',item.value||'');
+   enqueueMessage(item.name||'Gast',item.value||'',true);
   }
   if(level44OnlineSeen.size>400)level44OnlineSeen.clear();
  }catch(e){console.warn('Online berichten tijdelijk niet beschikbaar',e)}
