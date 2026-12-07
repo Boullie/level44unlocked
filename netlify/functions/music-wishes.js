@@ -2,10 +2,11 @@
 const {read:hasAdminSession}=require('./admin-session');
 const crypto=require('node:crypto');
 const {getStore}=require('@netlify/blobs');
+const {storeName}=require('../lib/store-name');
 const json=(code,data)=>({statusCode:code,headers:{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'},body:JSON.stringify(data)});
 const clean=(x,n)=>String(x||'').trim().slice(0,n);
 const trackId=x=>{const s=clean(x,250);const m=s.match(/(?:open\.spotify\.com\/track\/|spotify:track:)([a-zA-Z0-9]{22})/);return m?m[1]:/^[a-zA-Z0-9]{22}$/.test(s)?s:null};
-const store=()=>getStore(process.env.NETLIFY_SITE_ID&&process.env.NETLIFY_API_TOKEN?{name:'level44-wishes-v1',siteID:process.env.NETLIFY_SITE_ID,token:process.env.NETLIFY_API_TOKEN}:'level44-wishes-v1');
+const store=event=>{const name=storeName('level44-wishes-v1',event);return getStore(process.env.NETLIFY_SITE_ID&&process.env.NETLIFY_API_TOKEN?{name,siteID:process.env.NETLIFY_SITE_ID,token:process.env.NETLIFY_API_TOKEN}:name)};
 async function admin(token){
  if(typeof token!=='string'||token.length>5000)return false;
  const {GOOGLE_CLIENT_ID,ADMIN_GOOGLE_EMAIL}=process.env;
@@ -22,7 +23,7 @@ exports.handler=async event=>{
   const op=data.op;
   if(!['list','save','remove','release','release-all'].includes(op))return json(400,{error:'Onbekende actie'});
   if(!hasAdminSession(event)&&!await admin(data.idToken))return json(403,{error:'Geen admin-toegang'});
-  const s=store();
+  const s=store(event);
   if(op==='list'){
    const wishes=await s.get('wishes',{type:'json'})||[];
    return json(200,{wishes:wishes.map(w=>({...w,availableAt:w.lastShownAt? w.lastShownAt+7200000:0}))});

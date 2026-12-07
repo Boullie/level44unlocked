@@ -1,8 +1,9 @@
 'use strict';
 const {read:hasAdminSession}=require('./admin-session');
 const {getStore}=require('@netlify/blobs');
+const {storeName}=require('../lib/store-name');
 const reply=(statusCode,data)=>({statusCode,headers:{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'},body:JSON.stringify(data)});
-const store=()=>getStore(process.env.NETLIFY_SITE_ID&&process.env.NETLIFY_API_TOKEN?{name:'level44-jam-v1',siteID:process.env.NETLIFY_SITE_ID,token:process.env.NETLIFY_API_TOKEN}:'level44-jam-v1');
+const store=event=>{const name=storeName('level44-jam-v1',event);return getStore(process.env.NETLIFY_SITE_ID&&process.env.NETLIFY_API_TOKEN?{name,siteID:process.env.NETLIFY_SITE_ID,token:process.env.NETLIFY_API_TOKEN}:name)};
 function valid(input){
  if(typeof input!=='string'||input.length>1200)return null;
  try{const u=new URL(input.trim());if(u.protocol!=='https:'||!['spotify.link','open.spotify.com','spotify.com'].includes(u.hostname)||u.username||u.password)return null;return u.href}catch{return null}
@@ -10,7 +11,7 @@ function valid(input){
 exports.handler=async event=>{
  if(!['GET','POST'].includes(event.httpMethod))return reply(405,{error:'Methode niet toegestaan'});
  try{
-  const s=store();
+  const s=store(event);
   if(event.httpMethod==='GET'){
    const saved=await s.get('active',{type:'json'});
    return reply(200,{url:saved?.url||'',updatedAt:saved?.updatedAt||null});

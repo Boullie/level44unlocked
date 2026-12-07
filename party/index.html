@@ -2461,7 +2461,7 @@ const level44PowerDurations={confetti:10500,cheer:9500,dance:11500,levelup:9500,
 let level44PowerSerial=0;
 function powerUp(k,spontaneous=false){
  if(!META[k]||!LABS[k])return;
- if(mode==='power'){level44ActionQueue.push(k);return}
+ if(mode==='power'){level44QueuePowerUp(k);return}
  if(fullPlaylist)closeFullPlaylist();
  lastIdlePower=performance.now();if(!spontaneous)lastGuestActivity=performance.now();
  if(mode==='message'&&activeMessage){
@@ -2817,7 +2817,7 @@ function liveUpdateTrack(d){
  }
 }
 async function livePoll(){
- try{const r=await fetch('/.netlify/functions/spotify-now-playing',{cache:'no-store'});if(!r.ok)throw Error('Spotify '+r.status);liveUpdateTrack(await r.json());liveLastResponse=Date.now()}
+ try{const r=await fetch('/.netlify/functions/spotify-now-playing',{cache:'no-store'});if(!r.ok)throw Error('Spotify '+r.status);const d=await r.json();if(d&&d.playing)level44LastLiveActivity=Date.now();liveUpdateTrack(d);liveLastResponse=Date.now()}
  catch(e){if(Date.now()-liveLastResponse>30000){if(!$('track').dataset.lastKnownTrack){$('track').textContent='SPOTIFY VERBINDING CONTROLEREN';$('artist').textContent='CONTROLEER SPOTIFY IN MISSION CONTROL'}else{$('artist').title='Spotify-verbinding tijdelijk onderbroken; laatste nummer blijft zichtbaar'}}}
 }
 $('autobg').checked=true;$('automsg').checked=false;$('idlepower').checked=true;$('autofull').checked=true;
@@ -2857,17 +2857,25 @@ function level44NextTrackVisual(){
 const level44OnlineSeen=new Set();
 const level44ActionSeen=new Set();
 const level44ActionQueue=[];
+let level44FeedPrimed=false;
+const level44PollStart=Date.now();let level44LastLiveActivity=Date.now();
+// At most 3 waiting power-ups and no duplicates, so button-mashing never blocks the jukebox for minutes.
+function level44QueuePowerUp(k){if(level44ActionQueue.length>=3||level44ActionQueue.includes(k))return false;level44ActionQueue.push(k);return true}
 function level44RunQueuedPowerUp(){if(!level44ActionQueue.length||mode==='power')return;powerUp(level44ActionQueue.shift(),true)}
 let level44LastGuestMessageAt=Date.now(),level44LastJokeAt=0;
 const level44BotNames=['SFEERSPONS','PARTY CRASHER','NIET UITGENODIGDE GAST','DISCO-DWARSligger','DE LAATSTE DANSER','CONFETTI-CONTROLEUR','NACHTBRAKER 3000','DE MYSTERIEUZE DJ','FEESTNEUS IN DIENST','DE AFTERPARTY-INSPECTEUR'];let level44BotNameIndex=0;function level44BotName(){return level44BotNames[level44BotNameIndex++%level44BotNames.length]}
 const level44AudienceMessages=[['LEVEL 44 BOT','NOG STEEDS HIER? DAN BEN JIJ OFFICIEEL EEN PARTY LEGEND!'],['LEVEL 44 BOT','WIE IS ER NOG AAN BOORD? GEEF JE BESTE PARTY-QUOTE DOOR!'],['LEVEL 44 BOT','DE NACHT IS NOG JONG. DE PLAYLIST OOK!'],['LEVEL 44 BOT','WELKE PLAAT MOET ABSOLUUT NOG PASSEREN? LAAT VAN JE HOREN!'],['LEVEL 44 BOT','EEN APPLAUSJE VOOR IEDEREEN DIE NOG AAN HET FEESTEN IS!'],['LEVEL 44 BOT','DE BESTE VERHALEN BEGINNEN MET: WE BLEVEN NOG EVEN...']];let level44AudienceIndex=0,level44LastAudienceAt=Date.now();
 const level44Jokes=[['LEVEL 44 BOT','WAAROM KAN EEN COMPUTER NIET DANSEN? HIJ HEEFT TE VEEL BYTES!'],['LEVEL 44 BOT','IK ZOU EEN GRAP OVER SPOTIFY MAKEN, MAAR DIE STAAT NOG IN DE WACHTRIJ.'],['LEVEL 44 BOT','WAT ZEGT EEN DJ TEGEN EEN STOEL? GA MAAR LEKKER ZITTEN, IK DRAAI WEL.'],['LEVEL 44 BOT','LEVEL 44 BEREIKT. HANDLEIDING NOG STEEDS NIET GEVONDEN.'],['LEVEL 44 BOT','WAAROM GING DE DISCOBAL NAAR DE DOKTER? HIJ VOELDE ZICH DRAAIZIEK.']];
 let level44JokeIndex=0;
-async function level44PollOnlineMessages(){
+async function level44HandleFeed(feed){
  try{
-  const response=await fetch('/.netlify/functions/party',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({op:'feed'}),cache:'no-store'});
-  if(!response.ok){console.warn('Party feed HTTP',response.status);return}
-  const feed=await response.json();
+  if(!feed)return;
+  // First answer after (re)loading: remember what is already there, do not replay it.
+  if(!level44FeedPrimed){
+   for(const item of feed.events||[])if(item?.id)level44ActionSeen.add(item.id);
+   for(const item of feed.messages||[])if(item?.id)level44OnlineSeen.add(item.id);
+   level44FeedPrimed=true;return;
+  }
   // Deleted controller test messages must also disappear from already loaded TV queues.
   if(Array.isArray(feed.deletedMessageIds)&&feed.deletedMessageIds.length){
    const deleted=new Set(feed.deletedMessageIds);
@@ -2881,28 +2889,26 @@ async function level44PollOnlineMessages(){
   for(const item of feed.events||[]){
    if(!item?.id||level44ActionSeen.has(item.id))continue;
    level44ActionSeen.add(item.id);
-   if(META[item.value]){level44ActionQueue.push(item.value);level44RunQueuedPowerUp() }
+   level44LastLiveActivity=Date.now();
+   if(META[item.value]&&level44QueuePowerUp(item.value))level44RunQueuedPowerUp();
   }
   if(level44ActionSeen.size>400){const recent=[...level44ActionSeen].slice(-200);level44ActionSeen.clear();recent.forEach(id=>level44ActionSeen.add(id))}
   for(const item of feed.messages||[]){
    if(!item?.id||level44OnlineSeen.has(item.id))continue;
    level44OnlineSeen.add(item.id);
-   level44LastGuestMessageAt=Date.now();
+   level44LastGuestMessageAt=Date.now();level44LastLiveActivity=Date.now();
    enqueueMessage(item.name||'Gast',item.value||'',true,item.id);
   }
-  if(level44OnlineSeen.size>400)level44OnlineSeen.clear();
+  if(level44OnlineSeen.size>400){const recent=[...level44OnlineSeen].slice(-200);level44OnlineSeen.clear();recent.forEach(id=>level44OnlineSeen.add(id))}
  }catch(e){console.warn('Online berichten tijdelijk niet beschikbaar',e)}
 }
 let level44LastAdminCommandId=null;
-async function level44PollAdminControl(){
+async function level44HandleAdminControl(command){
  try{
-  const r=await fetch('/.netlify/functions/party',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({op:'tv-control-poll'}),cache:'no-store'});
-  if(!r.ok)return;
-  const command=(await r.json()).command;
   if(!command?.id)return;
   if(level44LastAdminCommandId===null){level44LastAdminCommandId=command.id;return}
   if(command.id===level44LastAdminCommandId)return;
-  level44LastAdminCommandId=command.id;
+  level44LastAdminCommandId=command.id;level44LastLiveActivity=Date.now();
   switch(command.action){
    case 'playlist-large':mode='music';activeMessage=null;clearTimeout(messageRotationTimer);pendingMessages.length=0;showHitParade=true;fullPlaylist=true;fullPlaylistUntil=performance.now()+25000;updateLayers();level44NextDanceRoutine();level44RevealPreviousHits();break;
    case 'playlist-small':fullPlaylist=false;showHitParade=true;mode='music';updateLayers();break;
@@ -2911,13 +2917,45 @@ async function level44PollAdminControl(){
    case 'power-clear':level44ActionQueue.length=0;break;
    case 'power-stop':level44ActionQueue.length=0;finishPowerUp();break;
    case 'message-demo':enqueueMessage('LEVEL 44 TEST','DIT IS EEN TESTBERICHT VANUIT MISSION CONTROL.');break;
-   default:if(command.action.startsWith('power-'))level44ActionQueue.push(command.action.slice(6));
+   default:if(command.action.startsWith('power-'))level44QueuePowerUp(command.action.slice(6));
   }
  }catch(e){console.warn('TV testbediening:',e)}
 }
-level44PollOnlineMessages();setInterval(level44PollOnlineMessages,1000);
-level44PollAdminControl();setInterval(level44PollAdminControl,1000);
-livePoll();setInterval(livePoll,5000);
+/* Netlify-credit budget: one combined party call every 3 s and Spotify every 5 s.
+   Hidden tab: no calls at all. No music and no guest activity for 20 min: once a minute.
+   Open for more than 20 hours (forgotten tab): stop; reload the page to resume. */
+async function level44PollParty(){
+ const r=await fetch('/.netlify/functions/party',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({op:'tv-poll'}),cache:'no-store'});
+ if(!r.ok){console.warn('Party feed HTTP',r.status);return}
+ const data=await r.json();
+ level44HandleFeed(data);level44HandleAdminControl(data.command);
+}
+function level44Loop(fn,fast){
+ async function tick(){
+  if(Date.now()-level44PollStart>20*3600000){console.warn('Party TV: verbinding gepauzeerd na 20 uur. Herlaad de pagina om verder te gaan.');return}
+  if(!document.hidden){try{await fn()}catch(e){console.warn('Party TV poll:',e)}}
+  const idle=Date.now()-level44LastLiveActivity>20*60000;
+  setTimeout(tick,document.hidden?10000:idle?60000:fast);
+ }
+ tick();
+}
+level44Loop(level44PollParty,3000);
+level44Loop(livePoll,5000);
+
+/* Test deploys (hostname with "--" or localhost) use separate test storage; make that visible on screen
+   and point the QR to the test Controller instead of the live one. */
+(function level44TestMode(){
+ const host=location.hostname;
+ if(!(host.includes('--')||host==='localhost'||host==='127.0.0.1'))return;
+ const badge=document.createElement('div');
+ badge.textContent='TESTMODUS · TESTOPSLAG';
+ badge.style.cssText='position:fixed;top:8px;left:8px;z-index:99999;background:#ffe46b;color:#241449;font:900 12px monospace;padding:4px 8px;border-radius:6px;pointer-events:none';
+ document.body.appendChild(badge);
+ const qr=document.querySelector('.scanplay img');
+ if(!qr)return;
+ if(host==='deploy-preview-9--level44unlocked.netlify.app')qr.src='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKQAAACkAQAAAAAxzrjsAAABU0lEQVR4nO2XsXFdMQwEFxrlxw7Uf1m/g2MF6+BLTiwFluFML8MFO5h7RxAc+fO7L5+I8KN+S52ZwxmYuc9ihxvl0Dn27URX+n0FJpRD70nPZIX7rs65Gbzn24TP1VbC0C0uGg1N1RiN/XfuyEB+1xfShfOGqhabj2KjXxQCLVRou8WV1CC0RFb8fYFbzsFR3uxtt/KQvAeBaLLlQzENT6vL3n9Ligop2BV/URRIE6Lu5aHUimJY8vcFIG/D5eJ9yOM7hM/6JTYhAZKu+VufvlZSWfMX2hikdjG/PiNRap/zcoebxlgpsOhvBAoJ6dY8ewVuHuDhATk33Zs7gDYGsnMPvUKBceQO6Zy/JHzJHQinUwdOrov7TjnNAL3fIHyhzuGNnKm5k5096l291JzzoPescNGQhNR8jPil/Mq5zdiRYW3vuzMAnetMl+bv/Lxb/qv6CzPjKCSKMB5nAAAAAElFTkSuQmCC';
+ else{qr.style.visibility='hidden';badge.textContent+=' · QR VERBORGEN'}
+})();
 
 
 function level44RefreshSongMarquees(){

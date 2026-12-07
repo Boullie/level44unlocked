@@ -1,15 +1,16 @@
 'use strict';
 const crypto=require('node:crypto');
 const {getStore}=require('@netlify/blobs');
-const wishStore=()=>getStore(process.env.NETLIFY_SITE_ID&&process.env.NETLIFY_API_TOKEN?{name:'level44-wishes-v1',siteID:process.env.NETLIFY_SITE_ID,token:process.env.NETLIFY_API_TOKEN}:'level44-wishes-v1');
-async function store(){try{return getStore('level44-spotify-v1')}catch(e){if(e?.name!=='MissingBlobsEnvironmentError')throw e;const token=process.env.NETLIFY_API_TOKEN;let siteID=process.env.NETLIFY_SITE_ID||process.env.SITE_ID;if(!token)throw Error('Blobs token ontbreekt');if(!siteID){const r=await fetch('https://api.netlify.com/api/v1/sites/level44unlocked.netlify.app',{headers:{Authorization:'Bearer '+token}});if(!r.ok)throw Error('Site ID ontbreekt');siteID=(await r.json()).id}return getStore({name:'level44-spotify-v1',siteID,token})}}
+const {storeName}=require('../lib/store-name');
+const wishStore=event=>{const name=storeName('level44-wishes-v1',event);return getStore(process.env.NETLIFY_SITE_ID&&process.env.NETLIFY_API_TOKEN?{name,siteID:process.env.NETLIFY_SITE_ID,token:process.env.NETLIFY_API_TOKEN}:name)};
+async function store(event){const name=storeName('level44-spotify-v1',event);try{return getStore(name)}catch(e){if(e?.name!=='MissingBlobsEnvironmentError')throw e;const token=process.env.NETLIFY_API_TOKEN;let siteID=process.env.NETLIFY_SITE_ID||process.env.SITE_ID;if(!token)throw Error('Blobs token ontbreekt');if(!siteID){const r=await fetch('https://api.netlify.com/api/v1/sites/level44unlocked.netlify.app',{headers:{Authorization:'Bearer '+token}});if(!r.ok)throw Error('Site ID ontbreekt');siteID=(await r.json()).id}return getStore({name,siteID,token})}}
 exports.handler=async(event)=>{
  const reply=(code,data)=>({statusCode:code,headers:{'Content-Type':'application/json','Cache-Control':'no-store','Access-Control-Allow-Origin':'https://level44unlocked.netlify.app'},body:JSON.stringify(data)});
  if(event.httpMethod==='POST'){
   try{
    const body=JSON.parse(event.body||'{}');const ack=String(body.ack||'');
    if(!/^[a-f0-9-]{36}$/.test(ack))return reply(400,{ok:false});
-   const ws=wishStore(),active=await ws.get('active',{type:'json'});
+   const ws=wishStore(event),active=await ws.get('active',{type:'json'});
    if(!active||active.ack!==ack||active.done)return reply(409,{ok:false});
    const wishes=await ws.get('wishes',{type:'json'})||[];
    const w=wishes.find(w=>w.id===active.wishId);
@@ -22,7 +23,7 @@ exports.handler=async(event)=>{
  }
  if(event.httpMethod!=='GET')return reply(405,{playing:false});
  try{
-  const s=await store();let auth=await s.get('auth',{type:'json'});if(!auth?.refresh_token)return reply(200,{playing:false});
+  const s=await store(event);let auth=await s.get('auth',{type:'json'});if(!auth?.refresh_token)return reply(200,{playing:false});
   const {SPOTIFY_CLIENT_ID:id,SPOTIFY_CLIENT_SECRET:secret}=process.env;
   if(!id||!secret)return reply(503,{playing:false});
   if(!auth.access_token||Date.now()>auth.expires_at-60000){
@@ -41,7 +42,7 @@ exports.handler=async(event)=>{
   if(data.currently_playing_type!=='track'&&item.type!=='track')return reply(200,{playing:false});
   let wish=null;
   try{
-   const ws=wishStore(),now=Date.now(),trackId=String(item.id||'');
+   const ws=wishStore(event),now=Date.now(),trackId=String(item.id||'');
    if(trackId){
     const active=await ws.get('active',{type:'json'});
     const playKey=trackId+':'+String(data.timestamp||'');
