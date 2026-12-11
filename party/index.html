@@ -2651,7 +2651,8 @@ function background(t,n=bgIndex){
   break}
 
  }
- rect(0,675,W,45,'#09051a66');c.restore();
+ /* No dark footer strip: it showed as a dark bar at the bottom of the TV (feedback 11/12). */
+ c.restore();
 }
 function drawAmbient(t,now){
  c=bgA.getContext('2d');c.clearRect(0,0,W,H);background(t,bgIndex);
