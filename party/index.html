@@ -1,10 +1,10 @@
-<!doctype html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><script>
+<!doctype html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><script>
 /* Optional TV colour mode for TVs/browsers that show yellow dull: open /party/?tvkleur=1 (remembered on this device), /party/?tvkleur=0 turns it off.
    Default rendering is unchanged. */
 (function(){try{const q=new URLSearchParams(location.search).get('tvkleur');if(q==='1')localStorage.setItem('level44-tvkleur','1');if(q==='0')localStorage.removeItem('level44-tvkleur');
- if(localStorage.getItem('level44-tvkleur')==='1'){document.documentElement.classList.add('tv-kleur');const m=document.createElement('meta');m.name='color-scheme';m.content='only light';document.head.appendChild(m)}}catch(e){}})();
+ if(localStorage.getItem('level44-tvkleur')==='1'){document.documentElement.classList.add('tv-kleur')}}catch(e){}})();
 </script><title>LEVEL 44 · Party TV · V55 herstel</title><style>
-*{box-sizing:border-box}html,body{margin:0;background:#080519;color:#fff;font-family:system-ui,Arial,sans-serif}body{padding:14px}h1{font:900 clamp(20px,3vw,35px) monospace;text-align:center;color:#ffe46b;text-shadow:3px 3px #ec349b;margin:7px 0}p{margin:6px 0}.intro{text-align:center;color:#70f2f4;font:12px monospace;letter-spacing:1px}.layout{max-width:1450px;margin:16px auto;display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:14px}.tv{position:relative;aspect-ratio:16/9;overflow:hidden;background:#080c29;border:5px solid #ec369e;box-shadow:0 0 25px #f03a9a77}.tv canvas{width:100%;height:100%;display:block}.scan{position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,transparent 0 3px,#0003 4px 5px)}.tv-top{position:absolute;top:2.5%;left:3%;right:3%;display:flex;justify-content:space-between;align-items:center;gap:8px;z-index:2;font:900 clamp(10px,1.7vw,23px) monospace;color:#ffe46b;text-shadow:2px 2px #e02a8c}.clock{color:#66f4f1}.music{position:absolute;left:19%;right:19%;top:18%;bottom:13%;background:linear-gradient(150deg,#171339ed,#0b1236f2);border:3px solid #5ceaf0;box-shadow:0 0 34px #42dff866;z-index:3;padding:3%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:1.5%;transition:all .35s}.music.mini{left:3%;right:auto;top:auto;bottom:3%;width:36%;height:22%;padding:1%;border-width:2px;gap:1%}.music .eyebrow{font:900 clamp(10px,1.5vw,21px) monospace;color:#ffe46b}.cover{width:min(28%,125px);aspect-ratio:1;background:linear-gradient(135deg,#f038a4,#3a237b,#39e7ed);border:3px solid #ffe46b;display:grid;place-items:center;font-size:clamp(22px,5vw,70px)}.music.mini .cover,.music.mini .playlist{display:none}.track{font:900 clamp(14px,2.8vw,35px) monospace;color:#fff}.artist{font:700 clamp(10px,1.7vw,20px) monospace;color:#65f2f2}.playlist{font:600 clamp(9px,1vw,13px) monospace;color:#c3b5dd;line-height:1.8}.music.mini .eyebrow{font-size:clamp(8px,1vw,13px)}.music.mini .track{font-size:clamp(10px,1.3vw,17px)}.music.mini .artist{font-size:clamp(9px,1vw,13px)}.msg{position:absolute;left:10%;right:10%;top:27%;min-height:39%;display:none;z-index:4;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:3%;background:#130d34f5;border:4px solid #ffe46b;box-shadow:0 0 30px #f33a9cbb;gap:14px}.msg.visible{display:flex}.msg .who{font:900 clamp(14px,2.2vw,27px) monospace;color:#68f2ee}.msg .words{font:900 clamp(20px,3.4vw,45px) monospace;color:#ffe46b;line-height:1.25}.power{position:absolute;inset:0;z-index:8;display:none;background:#080519}.power.visible{display:block}.power iframe{width:100%;height:100%;border:0}.power .powerlabel{position:absolute;top:6px;right:8px;z-index:10;background:#120e31dd;padding:5px 9px;color:#ffe46b;font:900 11px monospace;pointer-events:none}.sidebar{border:2px solid #5ceaf0;background:#191033;padding:12px;display:flex;flex-direction:column;gap:12px}.sidebar h2{font:900 15px monospace;color:#ffe46b;margin:0}.sidebar p{font-size:12px;color:#c3b7d9;line-height:1.45}.sidebuttons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}button{background:#25174d;color:white;border:2px solid #55e9ed;padding:9px 5px;font:800 11px monospace;cursor:pointer}button:hover{background:#9e297c;border-color:#ffe46b}button.active{background:#9e297c;border-color:#ffe46b}.action{border-color:#ffe46b;width:100%;padding:11px}.switches{display:grid;gap:7px}label{font:12px monospace;color:#d9d2ef;display:flex;align-items:center;gap:6px}.status{font:11px monospace;color:#75f4ef;line-height:1.6;min-height:55px}.foot{max-width:1450px;margin:12px auto;text-align:center;color:#b3a8ce;font:12px monospace}.bar{width:100%;height:5px;background:#30224e}.bar i{display:block;height:100%;background:#ffe46b;width:0%}@media(max-width:1000px){.layout{grid-template-columns:1fr}.sidebuttons{grid-template-columns:repeat(5,1fr)}}@media(max-width:600px){body{padding:6px}.sidebuttons{grid-template-columns:repeat(2,1fr)}.music{left:10%;right:10%}.music.mini{width:48%}.tv{border-width:2px}.msg{left:5%;right:5%}}
+:root{color-scheme:dark}*{box-sizing:border-box}html,body{margin:0;background:#080519;color:#fff;font-family:system-ui,Arial,sans-serif}body{padding:14px}h1{font:900 clamp(20px,3vw,35px) monospace;text-align:center;color:#ffe46b;text-shadow:3px 3px #ec349b;margin:7px 0}p{margin:6px 0}.intro{text-align:center;color:#70f2f4;font:12px monospace;letter-spacing:1px}.layout{max-width:1450px;margin:16px auto;display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:14px}.tv{position:relative;aspect-ratio:16/9;overflow:hidden;background:#080c29;border:5px solid #ec369e;box-shadow:0 0 25px #f03a9a77}.tv canvas{width:100%;height:100%;display:block}.scan{position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,transparent 0 3px,#0003 4px 5px)}.tv-top{position:absolute;top:2.5%;left:3%;right:3%;display:flex;justify-content:space-between;align-items:center;gap:8px;z-index:2;font:900 clamp(10px,1.7vw,23px) monospace;color:#ffe46b;text-shadow:2px 2px #e02a8c}.clock{color:#66f4f1}.music{position:absolute;left:19%;right:19%;top:18%;bottom:13%;background:linear-gradient(150deg,#171339ed,#0b1236f2);border:3px solid #5ceaf0;box-shadow:0 0 34px #42dff866;z-index:3;padding:3%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:1.5%;transition:all .35s}.music.mini{left:3%;right:auto;top:auto;bottom:3%;width:36%;height:22%;padding:1%;border-width:2px;gap:1%}.music .eyebrow{font:900 clamp(10px,1.5vw,21px) monospace;color:#ffe46b}.cover{width:min(28%,125px);aspect-ratio:1;background:linear-gradient(135deg,#f038a4,#3a237b,#39e7ed);border:3px solid #ffe46b;display:grid;place-items:center;font-size:clamp(22px,5vw,70px)}.music.mini .cover,.music.mini .playlist{display:none}.track{font:900 clamp(14px,2.8vw,35px) monospace;color:#fff}.artist{font:700 clamp(10px,1.7vw,20px) monospace;color:#65f2f2}.playlist{font:600 clamp(9px,1vw,13px) monospace;color:#c3b5dd;line-height:1.8}.music.mini .eyebrow{font-size:clamp(8px,1vw,13px)}.music.mini .track{font-size:clamp(10px,1.3vw,17px)}.music.mini .artist{font-size:clamp(9px,1vw,13px)}.msg{position:absolute;left:10%;right:10%;top:27%;min-height:39%;display:none;z-index:4;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:3%;background:#130d34f5;border:4px solid #ffe46b;box-shadow:0 0 30px #f33a9cbb;gap:14px}.msg.visible{display:flex}.msg .who{font:900 clamp(14px,2.2vw,27px) monospace;color:#68f2ee}.msg .words{font:900 clamp(20px,3.4vw,45px) monospace;color:#ffe46b;line-height:1.25}.power{position:absolute;inset:0;z-index:8;display:none;background:#080519}.power.visible{display:block}.power iframe{width:100%;height:100%;border:0}.power .powerlabel{position:absolute;top:6px;right:8px;z-index:10;background:#120e31dd;padding:5px 9px;color:#ffe46b;font:900 11px monospace;pointer-events:none}.sidebar{border:2px solid #5ceaf0;background:#191033;padding:12px;display:flex;flex-direction:column;gap:12px}.sidebar h2{font:900 15px monospace;color:#ffe46b;margin:0}.sidebar p{font-size:12px;color:#c3b7d9;line-height:1.45}.sidebuttons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}button{background:#25174d;color:white;border:2px solid #55e9ed;padding:9px 5px;font:800 11px monospace;cursor:pointer}button:hover{background:#9e297c;border-color:#ffe46b}button.active{background:#9e297c;border-color:#ffe46b}.action{border-color:#ffe46b;width:100%;padding:11px}.switches{display:grid;gap:7px}label{font:12px monospace;color:#d9d2ef;display:flex;align-items:center;gap:6px}.status{font:11px monospace;color:#75f4ef;line-height:1.6;min-height:55px}.foot{max-width:1450px;margin:12px auto;text-align:center;color:#b3a8ce;font:12px monospace}.bar{width:100%;height:5px;background:#30224e}.bar i{display:block;height:100%;background:#ffe46b;width:0%}@media(max-width:1000px){.layout{grid-template-columns:1fr}.sidebuttons{grid-template-columns:repeat(5,1fr)}}@media(max-width:600px){body{padding:6px}.sidebuttons{grid-template-columns:repeat(2,1fr)}.music{left:10%;right:10%}.music.mini{width:48%}.tv{border-width:2px}.msg{left:5%;right:5%}}
 
 /* V2: stacked music history, next-song mystery, and pinball guest messages */
 .music{left:17%;right:17%;top:12%;bottom:9%;gap:1.3%;padding:2.3%;}
@@ -2169,7 +2169,7 @@ body>h1,body>.intro,body>.foot{display:none!important}
 }
 </style><link href="https://fonts.googleapis.com/css2?family=Jersey+10&family=Press+Start+2P&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet"><style>/* QR to the Controller: bigger so guests can scan it from the sofa (feedback 11/12). */
 .tv .home .scanplay img,.tv.split-view .home .scanplay img{width:clamp(72px,9.5vw,170px)!important;height:auto!important}</style><style>/* TV colour mode (only with ?tvkleur=1): no automatic darkening; yellow uses the vinyl-label tone #ffe46b (pure #ff0 looks dull on this TV), wider history stripes, more opaque audio bars. */
-html.tv-kleur{color-scheme:only light}
+
 html.tv-kleur .music .music-bulbs,html.tv-kleur .music.compact .music-bulbs,html.tv-kleur .music.showcase .music-bulbs{background:repeating-linear-gradient(90deg,#00ffff 0 10px,transparent 10px 24px,#ff00ff 24px 34px,transparent 34px 48px,#ffe46b 48px 58px,transparent 58px 72px)!important;animation:none!important;opacity:1!important}
 html.tv-kleur .music .playlist #playlist>.history-entry{border-left-width:7px!important}
 html.tv-kleur .music .music-meter.level44-ambient-meter,html.tv-kleur .music.compact .music-meter.level44-ambient-meter,html.tv-kleur .compact .music-meter.level44-ambient-meter{opacity:.85!important}
@@ -2975,7 +2975,7 @@ level44Loop(livePoll,5000);
  if(!(host.includes('--')||host==='localhost'||host==='127.0.0.1'))return;
  const badge=document.createElement('div');
  badge.textContent='TESTMODUS · TESTOPSLAG';
- badge.style.cssText='position:fixed;top:8px;left:8px;z-index:99999;background:#ffe46b;color:#241449;font:900 12px monospace;padding:4px 8px;border-radius:6px;pointer-events:none';
+ badge.style.cssText='position:fixed;top:8px;left:8px;z-index:99999;background:#241449;color:#ffe46b;border:2px solid #ffe46b;font:900 12px monospace;padding:4px 8px;border-radius:6px;pointer-events:none';
  document.body.appendChild(badge);
  const qr=document.querySelector('.scanplay img');
  if(!qr)return;
@@ -3228,6 +3228,7 @@ function level44NextDanceRoutine(){
   for(let i=0;i<n;i++){const b=document.createElement('span');const c=colours[i%3];
    b.style.cssText='position:absolute;top:0;bottom:0;left:'+(i*PITCH)+'px;width:'+SIZE+'px;background:'+c+';transition:opacity .18s ease,box-shadow .18s ease;pointer-events:none';
    b.dataset.c=c;row.appendChild(b)}
+ if(window.level44Undarken)window.level44Undarken(row);
  }
  function tick(){
   document.querySelectorAll('.music .music-bulbs').forEach(row=>{
@@ -3244,5 +3245,41 @@ function level44NextDanceRoutine(){
   setTimeout(tick,document.hidden?2000:110+Math.random()*180);
  }
  tick();
+})();
+/* TV Bro / Android WebView "auto dark mode" (feedback 18/12): it darkens light background colours and borders
+   (yellow lamps, history stripes, audio bars, TESTMODUS label) but leaves text, SVG images and canvas alone.
+   So light solid fills get an identical SVG image painted over them, and light left stripes become an SVG image too.
+   In a normal browser this looks exactly the same. */
+(function level44UndarkenSetup(){
+ const cache={};
+ function svg(c){if(!cache[c])cache[c]='url("data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1" preserveAspectRatio="none"><rect width="1" height="1" fill="'+c+'"/></svg>')+'")';return cache[c]}
+ function light(c){const m=c&&c.match(/[\d.]+/g);if(!m||m.length<3)return false;const a=m.length>3?+m[3]:1;if(a<.5)return false;
+  return (0.2126*m[0]+0.7152*m[1]+0.0722*m[2])/255>.35}
+ function clear(e,props){props.forEach(k=>e.style.removeProperty(k))}
+ const BGP=['background-image','background-size','background-repeat','background-origin','background-clip'];
+ function fix(e){
+  if(e.nodeType!==1||e.closest('svg'))return;
+  if(e.dataset.l44Bl){clear(e,BGP.concat('border-left-color'));delete e.dataset.l44Bl}   // re-read the real stripe colour
+  let s=getComputedStyle(e);
+  const bg=s.backgroundColor;
+  if(e.dataset.l44Bg&&e.dataset.l44Bg!==bg){clear(e,BGP);delete e.dataset.l44Bg}
+  if(!e.dataset.l44Bg&&light(bg)&&s.backgroundImage==='none'){
+   e.style.setProperty('background-image',svg(bg),'important');e.style.setProperty('background-size','100% 100%','important');
+   e.style.setProperty('background-repeat','no-repeat','important');e.dataset.l44Bg=bg;return}
+  const bw=parseFloat(s.borderLeftWidth),bc=s.borderLeftColor;
+  if(bw>=3&&light(bc)&&s.backgroundImage==='none'){
+   e.style.setProperty('background-image',svg(bc),'important');e.style.setProperty('background-size',bw+'px 100%','important');
+   e.style.setProperty('background-repeat','no-repeat','important');e.style.setProperty('background-origin','border-box','important');
+   e.style.setProperty('background-clip','border-box','important');e.style.setProperty('border-left-color','transparent','important');
+   e.dataset.l44Bl='1'}
+ }
+ function run(root){try{fix(root);root.querySelectorAll&&root.querySelectorAll('*').forEach(fix)}catch(err){}}
+ window.level44Undarken=run;
+ let queue=new Set(),pending=false;
+ new MutationObserver(list=>{for(const m of list){queue.add(m.target)}
+  if(!pending){pending=true;setTimeout(()=>{pending=false;const q=[...queue];queue.clear();q.forEach(n=>n.isConnected&&run(n))},150)}})
+  .observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
+ run(document.body);
+ setInterval(()=>{if(!document.hidden)run(document.body)},10000);
 })();
 </script></body></html>
