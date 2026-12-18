@@ -3289,21 +3289,22 @@ function level44NextDanceRoutine(){
    in random colours and sizes, and fade out the further they get from the record.
    Rings are SVG images, so TV Bro's auto dark mode can't dull them. */
 (function level44VinylPulses(){
- const colours=['#65e7f1','#fff2a8','#ff5bbf','#b98cff'];
- const ring=c=>'url("data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="none" stroke="'+c+'" stroke-width="4.5"/></svg>')+'")';
+ // Not purple/pink: those are the vinyl's own ring colours, so a pulse looked like the record ring flashing.
+ const colours=['#65e7f1','#ffd166','#ff9d5c','#7dffb0'];
+ const ring=c=>'url("data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="none" stroke="'+c+'" stroke-width="1.6"/></svg>')+'")';
  const imgs=colours.map(ring);
  const st=document.createElement('style');
- st.textContent='.music .music-footer{display:none!important}.music .record-rim::before,.music .record-rim::after{display:none!important;animation:none!important}.music .record-rim{position:relative}.music .record-rim .l44-ripple{position:absolute;inset:-4px;border-radius:50%;pointer-events:none;z-index:-1;background-size:100% 100%;opacity:0;will-change:transform,opacity}';
+ st.textContent='html body .music .vinyl-svg .vinyl-spinning>circle:nth-child(6){fill:#ffc94a!important}.music .record-deck .l44-vinyl-ripples>i{display:none!important}.music .music-footer{display:none!important}.music .record-rim::before,.music .record-rim::after{display:none!important;animation:none!important}.music .record-deck .l44-vinyl-ripples .l44-ripple{position:absolute;inset:0;border-radius:50%;pointer-events:none;background-size:100% 100%;opacity:0;will-change:transform,opacity}';
  document.head.appendChild(st);
  const rnd=(a,b)=>a+Math.random()*(b-a);
  function pulse(){
-  document.querySelectorAll('.music .record-rim').forEach(rim=>{
+  document.querySelectorAll('.music .record-deck .l44-vinyl-ripples').forEach(rim=>{
    if(!rim.offsetWidth||rim.querySelectorAll('.l44-ripple').length>6)return;
    const r=document.createElement('span');r.className='l44-ripple';
    r.style.backgroundImage=imgs[Math.floor(Math.random()*imgs.length)];
    rim.appendChild(r);
-   const peak=rnd(.7,1),end=rnd(1.5,2.2);
-   const a=r.animate([{transform:'scale(.97)',opacity:0},{transform:'scale(1.02)',opacity:peak,offset:.08},{transform:'scale('+(1+(end-1)*.4).toFixed(2)+')',opacity:peak*.9,offset:.4},{transform:'scale('+(1+(end-1)*.75).toFixed(2)+')',opacity:peak*.45,offset:.75},{transform:'scale('+end+')',opacity:0}],
+   const peak=rnd(.5,.85),end=rnd(1.4,2);
+   const a=r.animate([{transform:'scale(1.06)',opacity:0},{transform:'scale(1.16)',opacity:peak,offset:.22},{transform:'scale('+(1+(end-1)*.4).toFixed(2)+')',opacity:peak*.9,offset:.4},{transform:'scale('+(1+(end-1)*.75).toFixed(2)+')',opacity:peak*.45,offset:.75},{transform:'scale('+end+')',opacity:0}],
      {duration:rnd(1600,3200),easing:'ease-out'});
    a.onfinish=()=>r.remove();
   });
