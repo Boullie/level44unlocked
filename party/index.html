@@ -3285,4 +3285,36 @@ function level44NextDanceRoutine(){
  // Light periodic re-check of the playlist panel only (a full-page scan caused a small hitch on the Chromecast).
  setInterval(()=>{if(!document.hidden)document.querySelectorAll('.music').forEach(run)},15000);
 })();
+/* Random vinyl pulses (feedback 18/12): instead of the fixed 1.2 s rhythm, rings appear at random moments,
+   in random colours and sizes, and fade out the further they get from the record.
+   Rings are SVG images, so TV Bro's auto dark mode can't dull them. */
+(function level44VinylPulses(){
+ const colours=['#65e7f1','#fff2a8','#ff5bbf','#b98cff'];
+ const ring=c=>'url("data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="none" stroke="'+c+'" stroke-width="4.5"/></svg>')+'")';
+ const imgs=colours.map(ring);
+ const st=document.createElement('style');
+ st.textContent='.music .music-footer{display:none!important}.music .record-rim::before,.music .record-rim::after{display:none!important;animation:none!important}.music .record-rim{position:relative}.music .record-rim .l44-ripple{position:absolute;inset:-4px;border-radius:50%;pointer-events:none;z-index:-1;background-size:100% 100%;opacity:0;will-change:transform,opacity}';
+ document.head.appendChild(st);
+ const rnd=(a,b)=>a+Math.random()*(b-a);
+ function pulse(){
+  document.querySelectorAll('.music .record-rim').forEach(rim=>{
+   if(!rim.offsetWidth||rim.querySelectorAll('.l44-ripple').length>6)return;
+   const r=document.createElement('span');r.className='l44-ripple';
+   r.style.backgroundImage=imgs[Math.floor(Math.random()*imgs.length)];
+   rim.appendChild(r);
+   const peak=rnd(.7,1),end=rnd(1.5,2.2);
+   const a=r.animate([{transform:'scale(.97)',opacity:0},{transform:'scale(1.02)',opacity:peak,offset:.08},{transform:'scale('+(1+(end-1)*.4).toFixed(2)+')',opacity:peak*.9,offset:.4},{transform:'scale('+(1+(end-1)*.75).toFixed(2)+')',opacity:peak*.45,offset:.75},{transform:'scale('+end+')',opacity:0}],
+     {duration:rnd(1600,3200),easing:'ease-out'});
+   a.onfinish=()=>r.remove();
+  });
+ }
+ function next(){
+  if(!document.hidden){
+   pulse();
+   if(Math.random()<.25)setTimeout(pulse,rnd(140,320));          // sometimes a quick double pulse
+  }
+  setTimeout(next,document.hidden?2000:(Math.random()<.2?rnd(1800,3200):rnd(350,1300)));
+ }
+ next();
+})();
 </script></body></html>
