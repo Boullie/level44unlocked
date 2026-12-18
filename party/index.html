@@ -3294,16 +3294,24 @@ function level44NextDanceRoutine(){
  // Not purple/pink: those are the vinyl's own ring colours, so a pulse looked like the record ring flashing.
  const colours=['#65e7f1','#ffd166','#ff9d5c','#7dffb0'];
  const ring=c=>'url("data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="none" stroke="'+c+'" stroke-width="1.6"/></svg>')+'")';
- const imgs=colours.map(ring);
+ const imgs={};colours.concat(['#b98cff','#ff5bbf']).forEach(c=>imgs[c]=ring(c));
+ /* Vinyl ring colours change with every new song (feedback 18/12); outer and inner ring always differ,
+    and pink never sits next to purple (on the TV pink looks purple). */
+ const pairs=[['#b56bff','#ff9d5c'],['#65e7f1','#ff5cb2'],['#ff9d5c','#65e7f1'],['#ff5cb2','#ffc94a'],['#7dffb0','#b56bff'],['#ffc94a','#65e7f1']];
+ let pairIdx=0,lastTrack=null;
+ function setPair(i){pairIdx=i;const m=document.getElementById('music');if(!m)return;m.style.setProperty('--l44-outer',pairs[i][0]);m.style.setProperty('--l44-inner',pairs[i][1])}
+ setPair(0);
+ setInterval(()=>{const t=document.getElementById('track');if(!t)return;const k=t.textContent+'|'+(document.getElementById('artist')||{}).textContent;
+  if(lastTrack!==null&&k!==lastTrack)setPair((pairIdx+1+Math.floor(Math.random()*(pairs.length-1)))%pairs.length);lastTrack=k},1000);
  const st=document.createElement('style');
- st.textContent='html body .music .vinyl-svg .vinyl-spinning>circle:first-child{stroke:#ff9d5c!important}html body .music .vinyl-svg .vinyl-spinning>circle:nth-child(6){fill:#ffc94a!important}.music .record-deck .l44-vinyl-ripples>i{display:none!important}.music .music-footer{display:none!important}.music .record-rim::before,.music .record-rim::after{display:none!important;animation:none!important}.music .record-deck .l44-vinyl-ripples .l44-ripple{position:absolute;inset:0;border-radius:50%;pointer-events:none;background-size:100% 100%;opacity:0;will-change:transform,opacity}';
+ st.textContent='html body .music .vinyl-svg>circle:first-child{stroke:var(--l44-outer,#b56bff)!important}html body .music .vinyl-svg .vinyl-spinning>circle:first-child{stroke:var(--l44-inner,#ff9d5c)!important}html body .music .vinyl-svg .vinyl-spinning>circle:nth-child(6){fill:#ffc94a!important}.music .record-deck .l44-vinyl-ripples>i{display:none!important}.music .music-footer{display:none!important}.music .record-rim::before,.music .record-rim::after{display:none!important;animation:none!important}.music .record-deck .l44-vinyl-ripples .l44-ripple{position:absolute;inset:0;border-radius:50%;pointer-events:none;background-size:100% 100%;opacity:0;will-change:transform,opacity}';
  document.head.appendChild(st);
  const rnd=(a,b)=>a+Math.random()*(b-a);
  function pulse(){
   document.querySelectorAll('.music .record-deck .l44-vinyl-ripples').forEach(rim=>{
    if(!rim.offsetWidth||rim.querySelectorAll('.l44-ripple').length>6)return;
    const r=document.createElement('span');r.className='l44-ripple';
-   r.style.backgroundImage=imgs[Math.floor(Math.random()*imgs.length)];
+   const pool=colours.filter(c=>!pairs[pairIdx].includes(c));r.style.backgroundImage=imgs[pool[Math.floor(Math.random()*pool.length)]];
    rim.appendChild(r);
    const peak=rnd(.5,.85),end=rnd(1.4,2);
    const a=r.animate([{transform:'scale(1.06)',opacity:0},{transform:'scale(1.16)',opacity:peak,offset:.22},{transform:'scale('+(1+(end-1)*.4).toFixed(2)+')',opacity:peak*.9,offset:.4},{transform:'scale('+(1+(end-1)*.75).toFixed(2)+')',opacity:peak*.45,offset:.75},{transform:'scale('+end+')',opacity:0}],
