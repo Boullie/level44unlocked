@@ -2177,10 +2177,12 @@ html.tv-kleur .music .music-meter.level44-ambient-meter i:nth-child(3n):not(:nth
 html.tv-kleur .music .playlist #playlist>.history-entry:first-child{border-left-color:#ffe46b!important}
 </style><style>/* Party TV yellow fix (18/12): saturated yellow looks olive on the party TV; use a light warm yellow everywhere and
    make the audio bars less see-through (20% opacity turned yellow into olive over the blue background). */
-html .music .playlist #playlist>.history-entry:first-child{border-left-color:#fff2a8!important;border-left-width:6px!important}
+html .music .playlist #playlist>.history-entry:first-child{border-left-color:#ffc94a!important;border-left-width:6px!important}
 html .music .playlist #playlist>.history-entry{border-left-width:6px!important}
 html .music .music-meter.level44-ambient-meter i:nth-child(3n):not(:nth-child(4n)){background:#fff2a8!important}
-html .music .music-meter.level44-ambient-meter,html .music.compact .music-meter.level44-ambient-meter,html .compact .music-meter.level44-ambient-meter{opacity:.6!important}
+html .music .music-meter.level44-ambient-meter,html .music.compact .music-meter.level44-ambient-meter,html .compact .music-meter.level44-ambient-meter{opacity:.5!important}
+/* Breathing room between the audio bars and the Previous Hits box (feedback 18/12). */
+html .music .playlist{margin-bottom:var(--l44-meter-gap,0px)!important}
 </style></head><body><h1>★ LEVEL 44 UNLOCKED ★</h1><p class="intro">PARTY TV · ORIGINELE ARCADE LOOK · 20 UNIEKE ACHTERGRONDEN · 50 POWER-UPS</p><main class="layout"><section><div class="tv" id="tv"><canvas id="ambient" width="640" height="360"></canvas><div class="scan"></div><div class="home" id="home"><div class="arcade-corners"><span>★ LEVEL 44 • PARTY ARCADE ★</span><span>● PARTY ONLINE</span></div><div class="hero-stack"><div class="achievement">★ ACHIEVEMENT UNLOCKED ★</div><div class="hero"><div class="topline"><span class="hero-first">LEVEL <span class="age">44</span></span><span class="hero-second">UNLOCKED!</span></div></div><div class="insertcake" id="cakePrompt">INSERT CAKE TO CONTINUE</div></div><div class="message-marquee"><div class="caption"><div class="ticker-track" aria-label="PARTY MESSAGE FEED"><span class="ticker-copy">PARTY MESSAGE FEED ★ PARTY MESSAGE FEED ★ PARTY MESSAGE FEED ★ PARTY MESSAGE FEED ★ </span><span class="ticker-copy" aria-hidden="true">PARTY MESSAGE FEED ★ PARTY MESSAGE FEED ★ PARTY MESSAGE FEED ★ PARTY MESSAGE FEED ★ </span></div></div><div class="insert" id="messagePrompt">✦ INSERT MESSAGE ✦</div><div class="msg" id="message"><div class="name-line"><span class="message-symbol" id="symbolBefore" aria-hidden="true">✦</span><div class="who" id="who"></div><span class="message-symbol" id="symbolAfter" aria-hidden="true">✦</span></div><div class="message-line"><div class="words" id="words"></div></div></div></div><div class="below-feed-prompt" id="belowFeedPrompt">INSERT CAKE TO CONTINUE</div><div class="scanplay"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJQAAACUAQAAAABdRz15AAABS0lEQVR4nM2WQW4kQQgEg5HvyQ/6/8/qHyQvyD3U2LK88sHLSOuqUyMRokigqfD1zOMvE/w/W1X1VPX00FXVS54SmvjiAiW7+N6ghIbK0O7SmgcMTQ/uH/l+bzOG0H4FL0YePFET73iVAn18Duje8EiSQCwrSRLveEokITtGZstLFBsb+0S644EJxiGJlrw3COlMirTrJ77fvFfCJnaQYm3jg5SN2qZpLeNDJ4MKQlnmr9JwiwZgUmJVzw/gvqqZG8PgF+jh6DRdZO30ILLlAMRiz0sIKLJIWPMISuzg2CzrjzxDlBNsadtvmgIqM4hObfWV5CCESMIL3qszSxVgPU+T5FkwVrTU9/w/DNOhBHi1v5x573NRWObvAdUAc92tKZb7xrtNui/f+F98P5+zb4ge3QI06/pL5EhRElj2x9F3/AzSoJW+9cv33T+Au/yGE9/wPgAAAABJRU5ErkJggg==" alt="QR-code voor gastbediening"><div><strong>SCAN &amp; PLAY</strong><span>🎵 Voeg zelf je favoriete nummer toe aan de playlist!<small>💬 Stuur een bericht · ⚡ Drop een power-up</small></span></div></div></div><div class="music" id="music">
 <div class="music-bulbs" aria-hidden="true"></div>
 <div class="music-header"><div class="music-kicker">★ LEVEL 44 ★ PLAYER ONE RADIO ★</div><div class="eyebrow">♫ PARTY PLAYLIST ♫</div><div class="music-subtitle">NOW LOADING THE NEXT BANGER...</div></div>
@@ -3294,7 +3296,7 @@ function level44NextDanceRoutine(){
  const ring=c=>'url("data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="none" stroke="'+c+'" stroke-width="1.6"/></svg>')+'")';
  const imgs=colours.map(ring);
  const st=document.createElement('style');
- st.textContent='html body .music .vinyl-svg .vinyl-spinning>circle:nth-child(6){fill:#ffc94a!important}.music .record-deck .l44-vinyl-ripples>i{display:none!important}.music .music-footer{display:none!important}.music .record-rim::before,.music .record-rim::after{display:none!important;animation:none!important}.music .record-deck .l44-vinyl-ripples .l44-ripple{position:absolute;inset:0;border-radius:50%;pointer-events:none;background-size:100% 100%;opacity:0;will-change:transform,opacity}';
+ st.textContent='html body .music .vinyl-svg .vinyl-spinning>circle:first-child{stroke:#ff9d5c!important}html body .music .vinyl-svg .vinyl-spinning>circle:nth-child(6){fill:#ffc94a!important}.music .record-deck .l44-vinyl-ripples>i{display:none!important}.music .music-footer{display:none!important}.music .record-rim::before,.music .record-rim::after{display:none!important;animation:none!important}.music .record-deck .l44-vinyl-ripples .l44-ripple{position:absolute;inset:0;border-radius:50%;pointer-events:none;background-size:100% 100%;opacity:0;will-change:transform,opacity}';
  document.head.appendChild(st);
  const rnd=(a,b)=>a+Math.random()*(b-a);
  function pulse(){
@@ -3317,5 +3319,19 @@ function level44NextDanceRoutine(){
   setTimeout(next,document.hidden?2000:(Math.random()<.2?rnd(1800,3200):rnd(350,1300)));
  }
  next();
+})();
+/* Keep ~8px between the Previous Hits box and the audio bars (the bars are pinned to the bottom of the panel). */
+(function level44MeterGap(){
+ let gap=0;
+ function fit(){
+  const pl=document.querySelector('#music .playlist'),m=document.querySelector('#music .music-meter');
+  if(pl&&m&&pl.offsetHeight&&m.offsetHeight){
+   const need=Math.round(pl.getBoundingClientRect().bottom-m.getBoundingClientRect().top+8);
+   const next=Math.max(0,Math.min(60,gap+need));
+   if(Math.abs(next-gap)>=1){gap=next;document.documentElement.style.setProperty('--l44-meter-gap',gap+'px')}
+  }
+ }
+ window.addEventListener('resize',()=>setTimeout(fit,200));
+ setInterval(()=>{if(!document.hidden)fit()},1500);fit();
 })();
 </script></body></html>
