@@ -2168,13 +2168,13 @@ body>h1,body>.intro,body>.foot{display:none!important}
  18%,47%,76%,92%{filter:brightness(1.28) saturate(1.4)!important}
 }
 </style><link href="https://fonts.googleapis.com/css2?family=Jersey+10&family=Press+Start+2P&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet"><style>/* QR to the Controller: bigger so guests can scan it from the sofa (feedback 11/12). */
-.tv .home .scanplay img,.tv.split-view .home .scanplay img{width:clamp(72px,9.5vw,170px)!important;height:auto!important}</style><style>/* TV colour mode (only with ?tvkleur=1): no automatic darkening, pure yellow, wider history stripes. */
+.tv .home .scanplay img,.tv.split-view .home .scanplay img{width:clamp(72px,9.5vw,170px)!important;height:auto!important}</style><style>/* TV colour mode (only with ?tvkleur=1): no automatic darkening; yellow uses the vinyl-label tone #ffe46b (pure #ff0 looks dull on this TV), wider history stripes, more opaque audio bars. */
 html.tv-kleur{color-scheme:only light}
-html.tv-kleur .music .music-bulbs,html.tv-kleur .music.compact .music-bulbs,html.tv-kleur .music.showcase .music-bulbs{background:repeating-linear-gradient(90deg,#00ffff 0 10px,transparent 10px 24px,#ff00ff 24px 34px,transparent 34px 48px,#ffff00 48px 58px,transparent 58px 72px)!important;filter:saturate(1.6) brightness(1.2)!important;animation:none!important;opacity:1!important}
+html.tv-kleur .music .music-bulbs,html.tv-kleur .music.compact .music-bulbs,html.tv-kleur .music.showcase .music-bulbs{background:repeating-linear-gradient(90deg,#00ffff 0 10px,transparent 10px 24px,#ff00ff 24px 34px,transparent 34px 48px,#ffe46b 48px 58px,transparent 58px 72px)!important;animation:none!important;opacity:1!important}
 html.tv-kleur .music .playlist #playlist>.history-entry{border-left-width:7px!important}
 html.tv-kleur .music .music-meter.level44-ambient-meter,html.tv-kleur .music.compact .music-meter.level44-ambient-meter,html.tv-kleur .compact .music-meter.level44-ambient-meter{opacity:.85!important}
-html.tv-kleur .music .music-meter.level44-ambient-meter i{filter:saturate(1.5) brightness(1.15)!important}
-html.tv-kleur .music .playlist #playlist>.history-entry:first-child{border-left-color:#ffff00!important}
+html.tv-kleur .music .music-meter.level44-ambient-meter i:nth-child(3n):not(:nth-child(4n)){background:#ffe46b!important}
+html.tv-kleur .music .playlist #playlist>.history-entry:first-child{border-left-color:#ffe46b!important}
 </style></head><body><h1>★ LEVEL 44 UNLOCKED ★</h1><p class="intro">PARTY TV · ORIGINELE ARCADE LOOK · 20 UNIEKE ACHTERGRONDEN · 50 POWER-UPS</p><main class="layout"><section><div class="tv" id="tv"><canvas id="ambient" width="1280" height="720"></canvas><div class="scan"></div><div class="home" id="home"><div class="arcade-corners"><span>★ LEVEL 44 • PARTY ARCADE ★</span><span>● PARTY ONLINE</span></div><div class="hero-stack"><div class="achievement">★ ACHIEVEMENT UNLOCKED ★</div><div class="hero"><div class="topline"><span class="hero-first">LEVEL <span class="age">44</span></span><span class="hero-second">UNLOCKED!</span></div></div><div class="insertcake" id="cakePrompt">INSERT CAKE TO CONTINUE</div></div><div class="message-marquee"><div class="caption"><div class="ticker-track" aria-label="PARTY MESSAGE FEED"><span class="ticker-copy">PARTY MESSAGE FEED ★ PARTY MESSAGE FEED ★ PARTY MESSAGE FEED ★ PARTY MESSAGE FEED ★ </span><span class="ticker-copy" aria-hidden="true">PARTY MESSAGE FEED ★ PARTY MESSAGE FEED ★ PARTY MESSAGE FEED ★ PARTY MESSAGE FEED ★ </span></div></div><div class="insert" id="messagePrompt">✦ INSERT MESSAGE ✦</div><div class="msg" id="message"><div class="name-line"><span class="message-symbol" id="symbolBefore" aria-hidden="true">✦</span><div class="who" id="who"></div><span class="message-symbol" id="symbolAfter" aria-hidden="true">✦</span></div><div class="message-line"><div class="words" id="words"></div></div></div></div><div class="below-feed-prompt" id="belowFeedPrompt">INSERT CAKE TO CONTINUE</div><div class="scanplay"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJQAAACUAQAAAABdRz15AAABS0lEQVR4nM2WQW4kQQgEg5HvyQ/6/8/qHyQvyD3U2LK88sHLSOuqUyMRokigqfD1zOMvE/w/W1X1VPX00FXVS54SmvjiAiW7+N6ghIbK0O7SmgcMTQ/uH/l+bzOG0H4FL0YePFET73iVAn18Duje8EiSQCwrSRLveEokITtGZstLFBsb+0S644EJxiGJlrw3COlMirTrJ77fvFfCJnaQYm3jg5SN2qZpLeNDJ4MKQlnmr9JwiwZgUmJVzw/gvqqZG8PgF+jh6DRdZO30ILLlAMRiz0sIKLJIWPMISuzg2CzrjzxDlBNsadtvmgIqM4hObfWV5CCESMIL3qszSxVgPU+T5FkwVrTU9/w/DNOhBHi1v5x573NRWObvAdUAc92tKZb7xrtNui/f+F98P5+zb4ge3QI06/pL5EhRElj2x9F3/AzSoJW+9cv33T+Au/yGE9/wPgAAAABJRU5ErkJggg==" alt="QR-code voor gastbediening"><div><strong>SCAN &amp; PLAY</strong><span>🎵 Voeg zelf je favoriete nummer toe aan de playlist!<small>💬 Stuur een bericht · ⚡ Drop een power-up</small></span></div></div></div><div class="music" id="music">
 <div class="music-bulbs" aria-hidden="true"></div>
 <div class="music-header"><div class="music-kicker">★ LEVEL 44 ★ PLAYER ONE RADIO ★</div><div class="eyebrow">♫ PARTY PLAYLIST ♫</div><div class="music-subtitle">NOW LOADING THE NEXT BANGER...</div></div>
@@ -3203,16 +3203,38 @@ function level44NextDanceRoutine(){
  /* Keep the current routine name visible until the next playlist opening. */
 }
 
-/* Lamps twinkle at random (feedback 18/12). Older CSS rules force filter:none!important, which also blocks
-   CSS animations, so the brightness is set inline. Never below 88%, so the colours stay vivid. */
+/* Lamps twinkle like Christmas lights (feedback 18/12): every lamp is its own element and blinks on its own.
+   Older CSS rules force filter:none!important (which also blocks CSS animations), so styles are set inline. */
 (function level44Twinkle(){
  const tvColour=document.documentElement.classList.contains('tv-kleur');
+ // TV colour mode uses the vinyl-label yellow: pure #ff0 (no blue) looks dull on the party TV.
+ const colours=tvColour?['#00ffff','#ff00ff','#ffe46b']:['#00f5ff','#ff00c8','#ffea00'];
+ const PITCH=24,SIZE=10;
+ function build(row){
+  const w=Math.round(row.clientWidth);
+  if(!w||row.dataset.l44Width===String(w))return;
+  row.dataset.l44Width=String(w);
+  row.style.setProperty('background','none','important');row.style.setProperty('filter','none','important');
+  if(getComputedStyle(row).position==='static')row.style.setProperty('position','relative','important');
+  row.replaceChildren();
+  const n=Math.max(1,Math.floor((w-SIZE)/PITCH)+1);
+  for(let i=0;i<n;i++){const b=document.createElement('span');const c=colours[i%3];
+   b.style.cssText='position:absolute;top:0;bottom:0;left:'+(i*PITCH)+'px;width:'+SIZE+'px;background:'+c+';transition:opacity .18s ease,box-shadow .18s ease;pointer-events:none';
+   b.dataset.c=c;row.appendChild(b)}
+ }
  function tick(){
-  const bulbs=document.querySelectorAll('.music .music-bulbs');
-  const b=Math.random()<.18?.88+Math.random()*.08:1+Math.random()*.4;
-  const f='brightness('+(tvColour?b*1.15:b).toFixed(2)+') saturate('+(tvColour?1.6:1.35)+')';
-  bulbs.forEach(el=>el.style.setProperty('filter',f,'important'));
-  setTimeout(tick,document.hidden?2000:90+Math.random()*320);
+  document.querySelectorAll('.music .music-bulbs').forEach(row=>{
+   build(row);
+   const bulbs=row.children;
+   for(let k=0;k<2;k++){
+    const b=bulbs[Math.floor(Math.random()*bulbs.length)];if(!b)continue;
+    const r=Math.random();
+    if(r<.4){b.style.opacity=(.25+Math.random()*.3).toFixed(2);b.style.boxShadow='none'}        // blink off
+    else if(r<.7){b.style.opacity='1';b.style.boxShadow='0 0 8px 2px '+b.dataset.c}              // sparkle
+    else{b.style.opacity='1';b.style.boxShadow='none'}                                           // normal
+   }
+  });
+  setTimeout(tick,document.hidden?2000:110+Math.random()*180);
  }
  tick();
 })();
