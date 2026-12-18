@@ -2175,6 +2175,12 @@ html.tv-kleur .music .playlist #playlist>.history-entry{border-left-width:7px!im
 html.tv-kleur .music .music-meter.level44-ambient-meter,html.tv-kleur .music.compact .music-meter.level44-ambient-meter,html.tv-kleur .compact .music-meter.level44-ambient-meter{opacity:.85!important}
 html.tv-kleur .music .music-meter.level44-ambient-meter i:nth-child(3n):not(:nth-child(4n)){background:#ffe46b!important}
 html.tv-kleur .music .playlist #playlist>.history-entry:first-child{border-left-color:#ffe46b!important}
+</style><style>/* Party TV yellow fix (18/12): saturated yellow looks olive on the party TV; use a light warm yellow everywhere and
+   make the audio bars less see-through (20% opacity turned yellow into olive over the blue background). */
+html .music .playlist #playlist>.history-entry:first-child{border-left-color:#fff2a8!important;border-left-width:6px!important}
+html .music .playlist #playlist>.history-entry{border-left-width:6px!important}
+html .music .music-meter.level44-ambient-meter i:nth-child(3n):not(:nth-child(4n)){background:#fff2a8!important}
+html .music .music-meter.level44-ambient-meter,html .music.compact .music-meter.level44-ambient-meter,html .compact .music-meter.level44-ambient-meter{opacity:.6!important}
 </style></head><body><h1>★ LEVEL 44 UNLOCKED ★</h1><p class="intro">PARTY TV · ORIGINELE ARCADE LOOK · 20 UNIEKE ACHTERGRONDEN · 50 POWER-UPS</p><main class="layout"><section><div class="tv" id="tv"><canvas id="ambient" width="1280" height="720"></canvas><div class="scan"></div><div class="home" id="home"><div class="arcade-corners"><span>★ LEVEL 44 • PARTY ARCADE ★</span><span>● PARTY ONLINE</span></div><div class="hero-stack"><div class="achievement">★ ACHIEVEMENT UNLOCKED ★</div><div class="hero"><div class="topline"><span class="hero-first">LEVEL <span class="age">44</span></span><span class="hero-second">UNLOCKED!</span></div></div><div class="insertcake" id="cakePrompt">INSERT CAKE TO CONTINUE</div></div><div class="message-marquee"><div class="caption"><div class="ticker-track" aria-label="PARTY MESSAGE FEED"><span class="ticker-copy">PARTY MESSAGE FEED ★ PARTY MESSAGE FEED ★ PARTY MESSAGE FEED ★ PARTY MESSAGE FEED ★ </span><span class="ticker-copy" aria-hidden="true">PARTY MESSAGE FEED ★ PARTY MESSAGE FEED ★ PARTY MESSAGE FEED ★ PARTY MESSAGE FEED ★ </span></div></div><div class="insert" id="messagePrompt">✦ INSERT MESSAGE ✦</div><div class="msg" id="message"><div class="name-line"><span class="message-symbol" id="symbolBefore" aria-hidden="true">✦</span><div class="who" id="who"></div><span class="message-symbol" id="symbolAfter" aria-hidden="true">✦</span></div><div class="message-line"><div class="words" id="words"></div></div></div></div><div class="below-feed-prompt" id="belowFeedPrompt">INSERT CAKE TO CONTINUE</div><div class="scanplay"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJQAAACUAQAAAABdRz15AAABS0lEQVR4nM2WQW4kQQgEg5HvyQ/6/8/qHyQvyD3U2LK88sHLSOuqUyMRokigqfD1zOMvE/w/W1X1VPX00FXVS54SmvjiAiW7+N6ghIbK0O7SmgcMTQ/uH/l+bzOG0H4FL0YePFET73iVAn18Duje8EiSQCwrSRLveEokITtGZstLFBsb+0S644EJxiGJlrw3COlMirTrJ77fvFfCJnaQYm3jg5SN2qZpLeNDJ4MKQlnmr9JwiwZgUmJVzw/gvqqZG8PgF+jh6DRdZO30ILLlAMRiz0sIKLJIWPMISuzg2CzrjzxDlBNsadtvmgIqM4hObfWV5CCESMIL3qszSxVgPU+T5FkwVrTU9/w/DNOhBHi1v5x573NRWObvAdUAc92tKZb7xrtNui/f+F98P5+zb4ge3QI06/pL5EhRElj2x9F3/AzSoJW+9cv33T+Au/yGE9/wPgAAAABJRU5ErkJggg==" alt="QR-code voor gastbediening"><div><strong>SCAN &amp; PLAY</strong><span>🎵 Voeg zelf je favoriete nummer toe aan de playlist!<small>💬 Stuur een bericht · ⚡ Drop een power-up</small></span></div></div></div><div class="music" id="music">
 <div class="music-bulbs" aria-hidden="true"></div>
 <div class="music-header"><div class="music-kicker">★ LEVEL 44 ★ PLAYER ONE RADIO ★</div><div class="eyebrow">♫ PARTY PLAYLIST ♫</div><div class="music-subtitle">NOW LOADING THE NEXT BANGER...</div></div>
@@ -3208,7 +3214,8 @@ function level44NextDanceRoutine(){
 (function level44Twinkle(){
  const tvColour=document.documentElement.classList.contains('tv-kleur');
  // TV colour mode uses the vinyl-label yellow: pure #ff0 (no blue) looks dull on the party TV.
- const colours=tvColour?['#00ffff','#ff00ff','#ffe46b']:['#00f5ff','#ff00c8','#ffea00'];
+ // Yellow is a light, warm yellow (#fff2a8): saturated yellows show dull/olive on the party TV, light tones show bright.
+ const colours=tvColour?['#00ffff','#ff00ff','#fff2a8']:['#00f5ff','#ff00c8','#fff2a8'];
  const PITCH=24,SIZE=10;
  function build(row){
   const w=Math.round(row.clientWidth);
