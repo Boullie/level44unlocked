@@ -2717,7 +2717,10 @@ function level44RevealPreviousHits(){
 function liveHistoryRender(animate=false){
  const list=$('playlist');if(!list)return;
  const cap=list.closest('.music')?.classList.contains('compact')?3:level44HistoryCapacity();
- const records=liveHistory.slice(0,cap);if(list.closest('.music')?.classList.contains('compact'))list.closest('.playlist')?.style.setProperty('--compact-history-count',String(Math.max(1,records.length)));
+ // Never show the song that is playing now, nor the same song twice in a row (also cleans older stored history).
+ const songKey=x=>(String(x?.title||'')+'|'+String(x?.artist||'')).trim().toLowerCase();
+ const nowKey=songKey(window.level44LastTrack);const records=[];
+ for(const x of liveHistory){const k=songKey(x);if(k===nowKey||(records.length&&songKey(records[records.length-1])===k))continue;records.push(x);if(records.length>=cap)break}if(list.closest('.music')?.classList.contains('compact'))list.closest('.playlist')?.style.setProperty('--compact-history-count',String(Math.max(1,records.length)));
  const markup=records.length?records.map((x,i)=>'<div class="history-entry'+(x.requested?' history-requested':'')+'" data-history-key="'+escapeHtml(x.key||x.title+'|'+x.artist)+'"><span class="history-number">'+String(i+1).padStart(2,'0')+'. </span><div class="history-meta"><span class="history-song">'+escapeHtml(x.title)+'</span><span class="history-artist">'+escapeHtml(x.artist)+'</span></div></div>').join(''):'<div class="history-entry">NOG GEEN VORIGE NUMMERS</div>';
  clearTimeout(level44HistoryAnimationTimer);
  if(!animate||!list.children.length){list.innerHTML=markup;return}
@@ -2759,6 +2762,9 @@ function liveUpdateTrack(d){
  const playKey=d.kind==='track'?id+':'+String(d.startedAt||''):id;
  if(livePlayKey&&playKey!==livePlayKey){livePlayKey=playKey;liveCancelInterruptedWishes()}
  else livePlayKey=playKey;
+ // Same track with a new Spotify timestamp (pause, resume, seek, Jam/Sonos hand-over) is not a new song:
+ // only remember the new play key, so Previous Hits never gets the current song twice.
+ if(playKey!==window.level44RenderedPlayKey&&id===liveTrackId){window.level44RenderedPlayKey=playKey}
  if(playKey!==window.level44RenderedPlayKey){
   if(liveTrackId&&window.level44LastTrack){liveHistory.unshift({...window.level44LastTrack,key:liveTrackId+'|'+Date.now()});liveHistory=liveHistory.slice(0,40);try{sessionStorage.setItem('level44-tv-history',JSON.stringify(liveHistory))}catch(e){}}
   if(liveTrackId)level44AlternatePlaylistSide();
